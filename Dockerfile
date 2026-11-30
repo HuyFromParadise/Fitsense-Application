@@ -13,9 +13,13 @@ RUN mvn clean package -DskipTests
 # Runtime stage
 FROM eclipse-temurin:21-jre
 
+RUN useradd -m -u 1000 user
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
+RUN chown -R user:user /app
+
+USER user
 
 EXPOSE 8080
 

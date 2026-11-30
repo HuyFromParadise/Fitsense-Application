@@ -1,3 +1,13 @@
+---
+title: FitSense Backend
+emoji: 🏃
+colorFrom: yellow
+colorTo: red
+sdk: docker
+app_port: 8080
+pinned: false
+---
+
 # FitSense
 
 Theo dõi sức khỏe: bước chân, cảm biến chuyển động, bài tập GPS, mục tiêu, thống kê, đồng bộ offline.
