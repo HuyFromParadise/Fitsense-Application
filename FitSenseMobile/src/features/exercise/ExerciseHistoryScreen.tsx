@@ -1,19 +1,20 @@
 import { FlashList } from '@shopify/flash-list';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  ChevronLeft,
-  ChevronRight,
   CloudUpload,
   RefreshCw,
+  Search,
   WifiOff,
 } from 'lucide-react-native';
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   Pressable,
   RefreshControl,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,6 +26,7 @@ import {
   ErrorState,
   SkeletonLoader,
 } from '../../components/common';
+import { formatDistanceByUnit, useSettingsStore } from '../../stores/useSettingsStore';
 import { toExerciseCreatePayload } from '../../services/sync/exerciseSync';
 import { tabularNums } from '../../theme';
 import { exerciseApi } from './exerciseApi';
@@ -32,11 +34,17 @@ import { exerciseNative } from './exerciseNative';
 import {
   EXERCISE_TYPE_META,
   formatDateTime,
-  formatDistanceKm,
   formatDuration,
   formatPace,
 } from './exerciseUtils';
 import { ExerciseSummary, ExerciseType } from './types';
+
+const DISTANCE_FILTERS: Array<{ label: string; minMeters: number }> = [
+  { label: 'Tất cả m', minMeters: 0 },
+  { label: '>= 1 km', minMeters: 1000 },
+  { label: '>= 3 km', minMeters: 3000 },
+  { label: '>= 5 km', minMeters: 5000 },
+];
 
 interface ExerciseHistoryScreenProps {
   navigation: any;
@@ -44,9 +52,11 @@ interface ExerciseHistoryScreenProps {
 
 const ExerciseHistoryRow = memo(function ExerciseHistoryRow({
   item,
+  distanceUnit,
   onPress,
 }: {
   item: ExerciseSummary;
+  distanceUnit: 'km' | 'mi';
   onPress: (item: ExerciseSummary) => void;
 }) {
   const { colors, radius, spacing, typography } = useTheme();
@@ -114,7 +124,7 @@ const ExerciseHistoryRow = memo(function ExerciseHistoryRow({
               Quãng đường
             </Text>
             <Text style={[typography.label, tabularNums, { color: colors.text }]}>
-              {formatDistanceKm(item.metrics.distanceM)} km
+              {formatDistanceByUnit(item.metrics.distanceM, distanceUnit)}
             </Text>
           </View>
 
@@ -168,8 +178,10 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
   const { colors, spacing, radius, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
   const [filterType, setFilterType] = useState<ExerciseType | undefined>(undefined);
-  const [page, setPage] = useState(0);
+  const [searchText, setSearchText] = useState('');
+  const [minDistanceM, setMinDistanceM] = useState(0);
   const [localList, setLocalList] = useState<ExerciseSummary[]>([]);
   const [pendingCount, setPendingCount] = useState(0);
   const [syncing, setSyncing] = useState(false);
@@ -214,14 +226,19 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
   }, [loadLocalSessions]);
 
   const {
-    data: remoteData,
+    data: infiniteData,
     isLoading,
     isRefetching,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
     refetch,
     isError,
-  } = useQuery({
-    queryKey: ['exercises', page, filterType],
-    queryFn: () => exerciseApi.getExercises(page, 20, filterType),
+  } = useInfiniteQuery({
+    queryKey: ['exercises', filterType],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) => exerciseApi.getExercises(pageParam, 20, filterType),
+    getNextPageParam: lastPage => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     retry: 1,
   });
 
@@ -265,11 +282,29 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
   }, [loadLocalSessions, refetch]);
 
   const mergedItems = useMemo(() => {
-    const remoteItems = remoteData?.items || [];
+    const remoteItems = infiniteData?.pages.flatMap(p => p.items) || [];
     const remoteIds = new Set(remoteItems.map(it => it.id));
     const localOnly = localList.filter(it => !remoteIds.has(it.id));
-    return [...localOnly, ...remoteItems];
-  }, [remoteData?.items, localList]);
+    const combined = [...localOnly, ...remoteItems];
+    const query = searchText.trim().toLowerCase();
+
+    return combined.filter(item => {
+      if (minDistanceM > 0 && item.metrics.distanceM < minDistanceM) {
+        return false;
+      }
+      if (!query) {
+        return true;
+      }
+      const meta = EXERCISE_TYPE_META[item.type];
+      const dateStr = formatDateTime(item.startedAt).toLowerCase();
+      return (
+        meta.label.toLowerCase().includes(query) ||
+        item.type.toLowerCase().includes(query) ||
+        dateStr.includes(query) ||
+        item.startedAt.toLowerCase().includes(query)
+      );
+    });
+  }, [infiniteData?.pages, localList, searchText, minDistanceM]);
 
   const handleSelectItem = useCallback(
     (item: ExerciseSummary) => {
@@ -285,15 +320,54 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
 
   const renderItem = useCallback(
     ({ item }: { item: ExerciseSummary }) => (
-      <ExerciseHistoryRow item={item} onPress={handleSelectItem} />
+      <ExerciseHistoryRow
+        item={item}
+        distanceUnit={distanceUnit}
+        onPress={handleSelectItem}
+      />
     ),
-    [handleSelectItem],
+    [distanceUnit, handleSelectItem],
   );
+
+  const handleEndReached = useCallback(() => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
     <SafeAreaView
       edges={['bottom']}
       style={[styles.container, { backgroundColor: colors.background }]}>
+      {/* Search Bar */}
+      <View
+        style={{
+          backgroundColor: colors.surface,
+          paddingHorizontal: spacing.md,
+          paddingTop: spacing.sm,
+        }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: spacing.xs,
+            backgroundColor: colors.surfaceAlt,
+            borderColor: colors.border,
+            borderWidth: 1,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.sm,
+          }}>
+          <Search size={16} color={colors.textMuted} />
+          <TextInput
+            value={searchText}
+            onChangeText={setSearchText}
+            placeholder="Tìm theo ngày hoặc môn tập..."
+            placeholderTextColor={colors.textMuted}
+            style={[typography.body, { flex: 1, color: colors.text, paddingVertical: 8 }]}
+          />
+        </View>
+      </View>
+
       {/* Exercise Type Filter Bar */}
       <View
         style={[
@@ -316,10 +390,7 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
               opacity: pressed ? 0.85 : 1,
             },
           ]}
-          onPress={() => {
-            setFilterType(undefined);
-            setPage(0);
-          }}>
+          onPress={() => setFilterType(undefined)}>
           <Text
             style={[
               typography.caption,
@@ -348,10 +419,7 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
                   opacity: pressed ? 0.85 : 1,
                 },
               ]}
-              onPress={() => {
-                setFilterType(type);
-                setPage(0);
-              }}>
+              onPress={() => setFilterType(type)}>
               <Text
                 numberOfLines={1}
                 style={[
@@ -362,6 +430,43 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
                   },
                 ]}>
                 {m.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {/* Minimum Distance Filter Chips */}
+      <View
+        style={{
+          flexDirection: 'row',
+          backgroundColor: colors.surface,
+          borderBottomWidth: 1,
+          borderColor: colors.border,
+          paddingHorizontal: spacing.md,
+          paddingVertical: spacing.xs,
+          gap: spacing.xs,
+        }}>
+        {DISTANCE_FILTERS.map(opt => {
+          const active = minDistanceM === opt.minMeters;
+          return (
+            <Pressable
+              key={opt.minMeters}
+              onPress={() => setMinDistanceM(opt.minMeters)}
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+                borderRadius: radius.pill,
+                backgroundColor: active ? colors.primaryMuted : colors.surfaceAlt,
+                borderColor: active ? colors.primary : colors.border,
+                borderWidth: 1,
+              }}>
+              <Text
+                style={[
+                  typography.caption,
+                  { color: active ? colors.primary : colors.textMuted, fontWeight: '600' },
+                ]}>
+                {opt.label}
               </Text>
             </Pressable>
           );
@@ -431,6 +536,8 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
           data={mergedItems}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
+          onEndReached={handleEndReached}
+          onEndReachedThreshold={0.4}
           contentContainerStyle={{
             padding: spacing.md,
             paddingBottom: Math.max(insets.bottom, spacing.md),
@@ -456,66 +563,9 @@ export const ExerciseHistoryScreen: React.FC<ExerciseHistoryScreenProps> = ({
             )
           }
           ListFooterComponent={
-            remoteData && (remoteData.hasNext || page > 0) ? (
-              <View style={[styles.paginationRow, { paddingVertical: spacing.md }]}>
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={page === 0}
-                  onPress={() => setPage(p => Math.max(0, p - 1))}
-                  style={[
-                    styles.pageBtn,
-                    {
-                      backgroundColor: colors.surface,
-                      borderColor: colors.border,
-                      borderRadius: radius.md,
-                      paddingHorizontal: spacing.md,
-                      paddingVertical: spacing.sm,
-                      gap: spacing.xs,
-                    },
-                    page === 0 ? { opacity: 0.4 } : undefined,
-                  ]}>
-                  <ChevronLeft size={14} color={colors.primary} strokeWidth={2.2} />
-                  <Text
-                    style={[
-                      typography.caption,
-                      { color: colors.primary, fontWeight: '700' },
-                    ]}>
-                    Trang trước
-                  </Text>
-                </Pressable>
-                <Text
-                  style={[
-                    typography.caption,
-                    tabularNums,
-                    { color: colors.textMuted },
-                  ]}>
-                  Trang {page + 1} / {Math.max(1, remoteData.totalPages)}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={!remoteData.hasNext}
-                  onPress={() => setPage(p => p + 1)}
-                  style={[
-                    styles.pageBtn,
-                    {
-                      backgroundColor: colors.surface,
-                      borderColor: colors.border,
-                      borderRadius: radius.md,
-                      paddingHorizontal: spacing.md,
-                      paddingVertical: spacing.sm,
-                      gap: spacing.xs,
-                    },
-                    !remoteData.hasNext ? { opacity: 0.4 } : undefined,
-                  ]}>
-                  <Text
-                    style={[
-                      typography.caption,
-                      { color: colors.primary, fontWeight: '700' },
-                    ]}>
-                    Trang sau
-                  </Text>
-                  <ChevronRight size={14} color={colors.primary} strokeWidth={2.2} />
-                </Pressable>
+            isFetchingNextPage ? (
+              <View style={{ paddingVertical: spacing.md, alignItems: 'center' }}>
+                <ActivityIndicator color={colors.primary} />
               </View>
             ) : undefined
           }

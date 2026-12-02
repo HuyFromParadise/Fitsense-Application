@@ -1,3 +1,4 @@
+import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import {
   Activity,
   Award,
@@ -26,8 +27,10 @@ import {
 import { BarChart, LineChart } from 'react-native-gifted-charts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import type { RootStackParamList } from '../../../app/navigation/types';
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import {
+  Button,
   Card,
   EmptyState,
   MetricTile,
@@ -164,11 +167,14 @@ export function AnalyticsScreen() {
         />
       }>
       {/* Screen Header */}
-      <View>
-        <Text style={[typography.title, { color: colors.text }]}>Thống kê</Text>
-        <Text style={[typography.caption, { color: colors.textMuted }]}>
-          Theo dõi xu hướng vận động và tiến bộ của bạn
-        </Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
+        <View style={{ flex: 1 }}>
+          <Text style={[typography.title, { color: colors.text }]}>Thống kê</Text>
+          <Text style={[typography.caption, { color: colors.textMuted }]}>
+            Theo dõi xu hướng vận động và tiến bộ của bạn
+          </Text>
+        </View>
+        <AnalyticsAiShortcut />
       </View>
 
       {/* Weekly / Monthly Mode Switcher */}
@@ -482,7 +488,70 @@ export function AnalyticsScreen() {
           </View>
         </>
       )}
+
+      <AnalyticsBottomBanner />
     </ScrollView>
+  );
+}
+
+function AnalyticsAiShortcut() {
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const { colors, radius, typography } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => navigation.navigate('AiInsights')}
+      style={({ pressed }) => [
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 6,
+          backgroundColor: colors.primaryMuted,
+          borderColor: colors.primary,
+          borderWidth: 1,
+          borderRadius: radius.pill,
+          paddingHorizontal: 12,
+          paddingVertical: 8,
+          opacity: pressed ? 0.85 : 1,
+        },
+      ]}>
+      <Sparkles size={14} color={colors.primary} strokeWidth={2.2} />
+      <Text style={[typography.caption, { color: colors.primary, fontWeight: '700' }]}>
+        AI Insights
+      </Text>
+    </Pressable>
+  );
+}
+
+function AnalyticsBottomBanner() {
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const { colors, spacing, typography } = useTheme();
+  return (
+    <Card style={{ gap: spacing.sm }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+        <Sparkles size={18} color={colors.primary} strokeWidth={2.2} />
+        <Text style={[typography.heading, { color: colors.text }]}>
+          Khám phá sâu hơn dữ liệu của bạn
+        </Text>
+      </View>
+      <Text style={[typography.body, { color: colors.textMuted }]}>
+        Mở báo cáo phân tích AI cá nhân hóa hoặc xem chi tiết nhật ký bước từng ngày.
+      </Text>
+      <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+        <Button
+          title="Phân tích AI"
+          variant="primary"
+          onPress={() => navigation.navigate('AiInsights')}
+          style={{ flex: 1 }}
+        />
+        <Button
+          title="Nhật ký bước"
+          variant="secondary"
+          onPress={() => navigation.navigate('StepHistory')}
+          style={{ flex: 1 }}
+        />
+      </View>
+    </Card>
   );
 }
 

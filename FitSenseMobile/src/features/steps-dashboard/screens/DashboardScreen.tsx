@@ -1,6 +1,6 @@
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useIsFocused, useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Activity, ChevronRight, Cpu, Target } from 'lucide-react-native';
+import { Activity, Bell, Bot, CalendarDays, ChevronRight, Cpu, Target, Trophy } from 'lucide-react-native';
 import React, { memo, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -92,7 +92,25 @@ export function DashboardScreen() {
             {dateLabel}
           </Text>
         </View>
-        <SyncStatusPill />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+          <SyncStatusPill />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Mở hộp thư thông báo"
+            onPress={() => rootNavigation.navigate('NotificationsInbox')}
+            style={({ pressed }) => [
+              styles.iconBadgeSmall,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+                borderWidth: 1,
+                borderRadius: radius.pill,
+                opacity: pressed ? 0.8 : 1,
+              },
+            ]}>
+            <Bell size={16} color={colors.primary} strokeWidth={2.2} />
+          </Pressable>
+        </View>
       </View>
 
       <SyncErrorBanner />
@@ -192,6 +210,95 @@ export function DashboardScreen() {
           </Card>
         </Pressable>
       </View>
+
+      <View style={[styles.quickRow, { gap: spacing.sm }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Mở FitSense AI Coach"
+          onPress={() => rootNavigation.navigate('AiCoachChat')}
+          style={({ pressed }) => [
+            styles.flex,
+            { opacity: pressed ? 0.85 : 1 },
+          ]}>
+          <Card style={[styles.quickCard, { gap: spacing.sm }]}>
+            <View style={styles.quickHeader}>
+              <View
+                style={[
+                  styles.iconBadgeSmall,
+                  {
+                    backgroundColor: colors.primaryMuted,
+                    borderRadius: radius.sm,
+                  },
+                ]}>
+                <Bot size={16} color={colors.primary} strokeWidth={2} />
+              </View>
+              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2} />
+            </View>
+            <Text style={[typography.label, { color: colors.text }]}>
+              AI Coach
+            </Text>
+            <Text numberOfLines={2} style={[typography.caption, { color: colors.textMuted }]}>
+              Hỏi đáp & lộ trình tập Gemini
+            </Text>
+          </Card>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Mở thử thách cộng đồng"
+          onPress={() => rootNavigation.navigate('ChallengesList')}
+          style={({ pressed }) => [
+            styles.flex,
+            { opacity: pressed ? 0.85 : 1 },
+          ]}>
+          <Card style={[styles.quickCard, { gap: spacing.sm }]}>
+            <View style={styles.quickHeader}>
+              <View
+                style={[
+                  styles.iconBadgeSmall,
+                  {
+                    backgroundColor: colors.primaryMuted,
+                    borderRadius: radius.sm,
+                  },
+                ]}>
+                <Trophy size={16} color={colors.primary} strokeWidth={2} />
+              </View>
+              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2} />
+            </View>
+            <Text style={[typography.label, { color: colors.text }]}>
+              Thử thách
+            </Text>
+            <Text numberOfLines={2} style={[typography.caption, { color: colors.textMuted }]}>
+              Đua top bước chân realtime
+            </Text>
+          </Card>
+        </Pressable>
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Mở nhật ký bước chân"
+        onPress={() => rootNavigation.navigate('StepHistory')}
+        style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }]}>
+        <Card style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <View style={[styles.cardTitleRow, { gap: spacing.sm, flex: 1 }]}>
+            <View
+              style={[
+                styles.iconBadgeSmall,
+                { backgroundColor: colors.primaryMuted, borderRadius: radius.sm },
+              ]}>
+              <CalendarDays size={16} color={colors.primary} strokeWidth={2} />
+            </View>
+            <View style={styles.flex}>
+              <Text style={[typography.label, { color: colors.text }]}>Nhật ký bước hàng ngày</Text>
+              <Text style={[typography.caption, { color: colors.textMuted }]}>
+                Xem chi tiết số bước, calo và % mục tiêu từng ngày
+              </Text>
+            </View>
+          </View>
+          <ChevronRight size={18} color={colors.textMuted} strokeWidth={2} />
+        </Card>
+      </Pressable>
     </ScrollView>
   );
 }

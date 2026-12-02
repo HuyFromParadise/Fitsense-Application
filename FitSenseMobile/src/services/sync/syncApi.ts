@@ -1,6 +1,7 @@
 import type { SyncEntityType, SyncResultStatus } from '../../types/native-interface';
 import { apiClient } from '../api/client';
 import type { ApiEnvelope } from '../api/health';
+import { traceAsync } from '../perf';
 
 export interface SyncOutboundItem {
   entityType: SyncEntityType;
@@ -21,8 +22,14 @@ export async function reconcileItems(
   deviceId: string,
   items: SyncOutboundItem[],
 ): Promise<SyncItemResult[]> {
-  const response = await apiClient.post<
-    ApiEnvelope<{ results: SyncItemResult[]; serverTime: string }>
-  >('/api/sync/reconcile', { deviceId, items });
-  return response.data.data?.results ?? [];
+  return traceAsync(
+    'sync_reconcile_trace',
+    async () => {
+      const response = await apiClient.post<
+        ApiEnvelope<{ results: SyncItemResult[]; serverTime: string }>
+      >('/api/sync/reconcile', { deviceId, items });
+      return response.data.data?.results ?? [];
+    },
+    { item_count: String(items.length) },
+  );
 }
