@@ -164,7 +164,39 @@ class EndToEndIntegrationTest {
                 .andExpect(jsonPath("$.data.totalSteps").value(6200))
                 .andExpect(jsonPath("$.data.totalExerciseCount").value(1));
 
-        // 9. Clean up account
+        // 9. AI Coach & AI Insights endpoints respond with grounded metrics
+        mockMvc.perform(post("/api/ai/chat")
+                        .header("Authorization", DEV_AUTH)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "message": "Hôm nay tôi cần đi thêm bao nhiêu bước?"
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.reply").isNotEmpty())
+                .andExpect(jsonPath("$.data.source").isNotEmpty());
+
+        mockMvc.perform(get("/api/ai/insights")
+                        .header("Authorization", DEV_AUTH)
+                        .param("period", "weekly"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.summary").isNotEmpty())
+                .andExpect(jsonPath("$.data.recommendedGoal.targetValue").isNumber());
+
+        // 10. Admin overview endpoint enforces X-Admin-Key
+        mockMvc.perform(get("/api/admin/overview")
+                        .header("Authorization", DEV_AUTH))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/admin/overview")
+                        .header("Authorization", DEV_AUTH)
+                        .header("X-Admin-Key", "e2e-admin-secret"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.totalUsers").isNumber())
+                .andExpect(jsonPath("$.data.aiMode").value("smart-engine"));
+
+        // 11. Clean up account
         mockMvc.perform(delete("/api/users/me").header("Authorization", DEV_AUTH))
                 .andExpect(status().isNoContent());
     }

@@ -22,3 +22,7 @@ services:
         sync: false
       - key: NOTIFICATIONS_ADMIN_KEY
         generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash

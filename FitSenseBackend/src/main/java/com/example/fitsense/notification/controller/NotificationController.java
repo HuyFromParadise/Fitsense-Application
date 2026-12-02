@@ -3,6 +3,7 @@ package com.example.fitsense.notification.controller;
 import com.example.fitsense.common.exception.ApiException;
 import com.example.fitsense.common.exception.ErrorCode;
 import com.example.fitsense.common.response.ApiResponse;
+import com.example.fitsense.common.security.AdminKeyVerifier;
 import com.example.fitsense.common.security.AuthenticatedUser;
 import com.example.fitsense.common.security.CurrentUser;
 import com.example.fitsense.notification.dto.DeviceRegistrationRequest;
@@ -14,13 +15,10 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -98,13 +96,7 @@ public class NotificationController {
     public ApiResponse<Map<String, Object>> triggerWeeklyReport(
             @RequestHeader(value = "X-Admin-Key", required = false) String providedKey
     ) {
-        if (!StringUtils.hasText(adminTriggerKey)
-                || !StringUtils.hasText(providedKey)
-                || !MessageDigest.isEqual(
-                        adminTriggerKey.getBytes(StandardCharsets.UTF_8),
-                        providedKey.getBytes(StandardCharsets.UTF_8))) {
-            throw new ApiException(ErrorCode.FORBIDDEN, "Admin trigger key required");
-        }
+        AdminKeyVerifier.requireValid(adminTriggerKey, providedKey);
         int count = notificationService.dispatchWeeklyReports();
         return ApiResponse.ok(Map.of("reportsSent", count));
     }

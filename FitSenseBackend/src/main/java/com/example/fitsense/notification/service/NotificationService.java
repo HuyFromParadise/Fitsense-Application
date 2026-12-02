@@ -11,6 +11,7 @@ import com.example.fitsense.notification.repository.NotificationSettingsReposito
 import com.example.fitsense.notification.repository.UserDeviceRepository;
 import com.example.fitsense.user.entity.UserEntity;
 import com.example.fitsense.user.repository.UserRepository;
+import com.google.cloud.firestore.FieldValue;
 import com.google.cloud.firestore.Firestore;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.cloud.FirestoreClient;
@@ -114,6 +115,8 @@ public class NotificationService {
     }
 
     public int sendPushNotification(UUID userId, String title, String body, Map<String, String> dataPayload) {
+        mirrorNotificationToFirestore(userId, title, body, dataPayload);
+
         List<UserDeviceEntity> devices = userDeviceRepository.findByUserId(userId);
         if (devices.isEmpty()) {
             log.debug("No devices registered for user {}", userId);
@@ -266,6 +269,36 @@ public class NotificationService {
                     .set(payload);
         } catch (Exception e) {
             log.warn("Could not mirror notification settings to Firestore for {}: {}", firebaseUid, e.getMessage());
+        }
+    }
+
+    private void mirrorNotificationToFirestore(
+            UUID userId, String title, String body, Map<String, String> dataPayload) {
+        if (FirebaseApp.getApps().isEmpty()) {
+            return;
+        }
+        try {
+            userRepository.findById(userId).ifPresent(user -> {
+                if (user.getFirebaseUid() == null || user.getFirebaseUid().isBlank()) {
+                    return;
+                }
+                Firestore firestore = FirestoreClient.getFirestore();
+                Map<String, Object> docData = new HashMap<>();
+                docData.put("title", title);
+                docData.put("body", body);
+                String type = dataPayload != null ? dataPayload.getOrDefault("type", "INFO") : "INFO";
+                docData.put("type", type);
+                docData.put("data", dataPayload != null ? dataPayload : Map.of());
+                docData.put("read", false);
+                docData.put("createdAt", FieldValue.serverTimestamp());
+
+                firestore.collection("users")
+                        .document(user.getFirebaseUid())
+                        .collection("notifications")
+                        .add(docData);
+            });
+        } catch (Exception e) {
+            log.warn("Could not mirror notification inbox item to Firestore for {}: {}", userId, e.getMessage());
         }
     }
 }

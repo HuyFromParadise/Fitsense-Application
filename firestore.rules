@@ -1,13 +1,349 @@
 rules_version = '2';
 
-// FitSense Firestore Security Rules (Owner: Developer A)
-// Clients can read their own profile and goals; only Backend Firebase Admin SDK may write.
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Firestore structures
+// for the FitSense Android (React Native + Kotlin) and Spring Boot app:
+//
+// Collection: users/{userId} (user root, backend-owned)
+// Document ID: {userId} (Firebase Auth UID)
+// Access: Authenticated owner read-only; all client writes denied.
+//
+// Collection: users/{userId}/profile/{docId} (e.g. docId = 'main')
+// Document ID: {docId}
+// Access: Mirrored by Spring Boot Firebase Admin SDK; owner read-only.
+//
+// Collection: users/{userId}/preferences/{docId} (e.g. docId = 'settings')
+// Document ID: {docId}
+// Access: Mirrored by Spring Boot Firebase Admin SDK; owner read-only.
+//
+// Collection: users/{userId}/ai_chats/{sessionId}/messages/{messageId}
+// Document ID: {messageId}
+// Fields:
+//   - role: string (required, 'user' | 'assistant') - Message sender role
+//   - text: string (required, 1..4000 chars) - Message body
+//   - source: string (optional, 0..40 chars) - Origin tag
+//   - createdAt: timestamp (required, server or client timestamp) - Creation time
+// Access: Owner can read, create, and delete; updates denied.
+//
+// Collection: users/{userId}/notifications/{notificationId}
+// Document ID: {notificationId}
+// Fields:
+//   - read: bool (required on update; only client-mutable field) - Read status flag
+//   - [all other fields]: created by Spring Boot Firebase Admin SDK (immutable to clients)
+// Access: Owner can read, update ONLY 'read', and delete; client create denied.
+//
+// Collection: challenges/{challengeId}
+// Document ID: {challengeId}
+// Fields:
+//   - title: string (required, 3..100 chars) - Challenge title
+//   - description: string (required, 0..300 chars) - Challenge description
+//   - targetSteps: int (required, 500..500000, immutable) - Target step goal
+//   - status: string (required, 'ACTIVE' | 'COMPLETED') - Challenge status
+//   - startDate: string (required, 10..35 chars, YYYY-MM-DD or ISO-8601, immutable) - Start date
+//   - endDate: string (required, 10..35 chars, YYYY-MM-DD or ISO-8601, immutable) - End date
+//   - creatorUid: string (required, 1..128 chars, == auth.uid on create, immutable) - Creator UID
+//   - creatorName: string (required, 1..80 chars, immutable) - Denormalized creator name
+//   - participantCount: int (required, 0..10000) - Joined participant count
+//   - createdAt: timestamp (required, immutable) - Creation timestamp
+// Access: Authenticated users can read and create; creator can update title/description/
+//         status/participantCount and delete; any authenticated user can update ONLY
+//         participantCount by +/-1 when joining/leaving.
+//
+// Collection: challenges/{challengeId}/participants/{participantId}
+// Document ID: {participantId} (must match participant's Firebase Auth UID)
+// Fields:
+//   - uid: string (required, 1..128 chars, == auth.uid == participantId, immutable) - Participant UID
+//   - displayName: string (required, 1..80 chars) - Leaderboard display name
+//   - steps: int (required, 0..500000) - Challenge step total
+//   - distanceKm: number (required, 0..500) - Challenge distance in km
+//   - updatedAt: timestamp (required) - Last sync timestamp
+//   - joinedAt: timestamp (optional, immutable once set) - Join timestamp
+// Access: Authenticated users can read (leaderboard); only matching user can create, update, delete.
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if false;
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
     }
+
+    // Check if authenticated user owns the user-scoped path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if authenticated user owns the document based on its 'uid' field
+    function isDocOwner() {
+      return isAuthenticated() &&
+             resource != null &&
+             'uid' in resource.data &&
+             resource.data.uid == request.auth.uid;
+    }
+
+    // Verify 'uid' field matches authenticated user on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure 'uid' field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             (resource != null && request.resource.data.uid == resource.data.uid);
+    }
+
+    // Validate required fields exist on the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length bounds on the incoming document
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate optional string length bounds when field is present
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() >= minLen &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    // Ensure immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate YYYY-MM-DD or ISO-8601 date string format and strict size bounds
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+             dateStr.size() >= 10 &&
+             dateStr.size() <= 35 &&
+             dateStr.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?)?$');
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAiChatMessage(data) {
+      return hasRequiredFields(['role', 'text', 'createdAt']) &&
+             hasOnlyAllowedFields(['role', 'text', 'source', 'createdAt']) &&
+             data.role is string &&
+             data.role in ['user', 'assistant'] &&
+             validStringLength('text', 1, 4000) &&
+             isValidOptionalString('source', 0, 40) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidNotificationUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']) &&
+             'read' in request.resource.data &&
+             request.resource.data.read is bool;
+    }
+
+    function isValidChallenge(data) {
+      return hasRequiredFields([
+               'title',
+               'description',
+               'targetSteps',
+               'status',
+               'startDate',
+               'endDate',
+               'creatorUid',
+               'creatorName',
+               'participantCount',
+               'createdAt'
+             ]) &&
+             hasOnlyAllowedFields([
+               'title',
+               'description',
+               'targetSteps',
+               'status',
+               'startDate',
+               'endDate',
+               'creatorUid',
+               'creatorName',
+               'participantCount',
+               'createdAt'
+             ]) &&
+             validStringLength('title', 3, 100) &&
+             validStringLength('description', 0, 300) &&
+             data.targetSteps is int &&
+             data.targetSteps >= 500 &&
+             data.targetSteps <= 500000 &&
+             data.status is string &&
+             data.status in ['ACTIVE', 'COMPLETED'] &&
+             isValidDateString(data.startDate) &&
+             isValidDateString(data.endDate) &&
+             validStringLength('creatorUid', 1, 128) &&
+             validStringLength('creatorName', 1, 80) &&
+             data.participantCount is int &&
+             data.participantCount >= 0 &&
+             data.participantCount <= 10000 &&
+             data.createdAt is timestamp;
+    }
+
+    function isChallengeCreator() {
+      return isAuthenticated() &&
+             resource != null &&
+             resource.data.creatorUid == request.auth.uid;
+    }
+
+    function isValidChallengeCreatorUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+               'title',
+               'description',
+               'status',
+               'participantCount'
+             ]) &&
+             areImmutableFieldsUnchanged([
+               'creatorUid',
+               'creatorName',
+               'targetSteps',
+               'startDate',
+               'endDate',
+               'createdAt'
+             ]);
+    }
+
+    function isValidChallengeParticipantCountUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['participantCount']) &&
+             areImmutableFieldsUnchanged([
+               'title',
+               'description',
+               'targetSteps',
+               'status',
+               'startDate',
+               'endDate',
+               'creatorUid',
+               'creatorName',
+               'createdAt'
+             ]) &&
+             resource.data.participantCount is int &&
+             request.resource.data.participantCount is int &&
+             request.resource.data.participantCount >= 0 &&
+             request.resource.data.participantCount <= 10000 &&
+             math.abs(request.resource.data.participantCount - resource.data.participantCount) == 1;
+    }
+
+    function isValidParticipant(data, participantId) {
+      return hasRequiredFields(['uid', 'displayName', 'steps', 'distanceKm', 'updatedAt']) &&
+             hasOnlyAllowedFields(['uid', 'displayName', 'steps', 'distanceKm', 'updatedAt', 'joinedAt']) &&
+             validStringLength('uid', 1, 128) &&
+             data.uid == request.auth.uid &&
+             data.uid == participantId &&
+             validStringLength('displayName', 1, 80) &&
+             data.steps is int &&
+             data.steps >= 0 &&
+             data.steps <= 500000 &&
+             data.distanceKm is number &&
+             data.distanceKm >= 0 &&
+             data.distanceKm <= 500 &&
+             data.updatedAt is timestamp &&
+             (!('joinedAt' in data) || data.joinedAt is timestamp);
+    }
+
+    function isValidParticipantUpdate() {
+      return uidNotModified() &&
+             (!('joinedAt' in resource.data) ||
+              ('joinedAt' in request.resource.data && request.resource.data.joinedAt == resource.data.joinedAt));
+    }
+
+    // ===============================================================
+    // User-Scoped Collections
+    // ===============================================================
+
+    match /users/{userId} {
+      // User root document (backend-owned)
+      allow read: if isOwner(userId);
+      allow write: if false;
+
+      // Mirrored profile documents written by Spring Boot Firebase Admin SDK
+      match /profile/{docId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
+      // Mirrored notification preferences written by Spring Boot Firebase Admin SDK
+      match /preferences/{docId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
+      // Client-managed AI Coach chat messages
+      match /ai_chats/{sessionId}/messages/{messageId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidAiChatMessage(request.resource.data);
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+
+      // Backend-created in-app notifications; owner can read, toggle read, or delete
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+        allow create: if false;
+        allow update: if isOwner(userId) && isValidNotificationUpdate();
+        allow delete: if isOwner(userId);
+      }
+
+      // Preserve legacy read for any other backend-owned docs under users/{userId}
+      match /{document=**} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+    }
+
+    // ===============================================================
+    // Social Challenges & Leaderboard
+    // ===============================================================
+
+    match /challenges/{challengeId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() &&
+                      request.resource.data.creatorUid == request.auth.uid &&
+                      isValidChallenge(request.resource.data);
+      allow update: if isAuthenticated() &&
+                      isValidChallenge(request.resource.data) &&
+                      (
+                        (isChallengeCreator() && isValidChallengeCreatorUpdate()) ||
+                        isValidChallengeParticipantCountUpdate()
+                      );
+      allow delete: if isChallengeCreator();
+
+      match /participants/{participantId} {
+        allow read: if isAuthenticated();
+        allow create: if isOwner(participantId) &&
+                        uidUnchanged() &&
+                        isValidParticipant(request.resource.data, participantId);
+        allow update: if isOwner(participantId) &&
+                        isValidParticipant(request.resource.data, participantId) &&
+                        isValidParticipantUpdate();
+        allow delete: if isOwner(participantId);
+      }
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
 
     match /{document=**} {
       allow read, write: if false;
