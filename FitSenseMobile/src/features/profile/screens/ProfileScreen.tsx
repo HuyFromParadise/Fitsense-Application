@@ -1,3 +1,4 @@
+import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Moon, Smartphone, Sun } from 'lucide-react-native';
 import React, { useState, useEffect } from 'react';
 import {
@@ -12,6 +13,7 @@ import {
   Image,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import type { RootStackParamList } from '../../../app/navigation/types';
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Button, Input, Card, Loading } from '../../../components/common';
 import { useAuthStore } from '../../../stores/useAuthStore';
@@ -21,6 +23,7 @@ import { NotificationSettingsScreen } from '../../notifications/screens/Notifica
 
 export function ProfileScreen() {
   const { colors, spacing, radius, typography, themeMode, setThemeMode } = useTheme();
+  const rootNavigation = useNavigation<NavigationProp<RootStackParamList>>();
   const insets = useSafeAreaInsets();
   const signOut = useAuthStore(state => state.signOut);
   const { profile, loading: profileLoading, refresh, updateProfile, deleteAccount } = useProfile();
@@ -391,12 +394,32 @@ export function ProfileScreen() {
         </View>
       </Card>
 
-      {/* App Settings */}
-      <Card style={{ marginBottom: spacing.md }}>
+      {/* App Settings & Tools */}
+      <Card style={{ marginBottom: spacing.md, gap: spacing.sm }}>
+        <Button
+          title="Cài đặt ứng dụng & Đơn vị đo"
+          variant="primary"
+          onPress={() => rootNavigation.navigate('Settings')}
+        />
+        <Button
+          title="Hộp thư thông báo (Realtime)"
+          variant="secondary"
+          onPress={() => rootNavigation.navigate('NotificationsInbox')}
+        />
         <Button
           title="Cài đặt thông báo & Nhắc nhở"
           variant="secondary"
           onPress={() => setShowNotifications(true)}
+        />
+        <Button
+          title="Quản trị hệ thống (Admin)"
+          variant="ghost"
+          onPress={() => rootNavigation.navigate('AdminPanel')}
+        />
+        <Button
+          title="Hướng dẫn & Giới thiệu FitSense"
+          variant="ghost"
+          onPress={() => rootNavigation.navigate('HelpAbout')}
         />
       </Card>
 

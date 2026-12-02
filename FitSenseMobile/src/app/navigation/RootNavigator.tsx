@@ -8,14 +8,22 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
 
+import { AdminPanelScreen } from '../../features/admin';
+import { AiCoachChatScreen, AiInsightsScreen } from '../../features/ai';
+import { ChallengeDetailScreen, ChallengesListScreen } from '../../features/challenges';
+import { HelpAboutScreen } from '../../features/help';
 import {
   setupExerciseFinishedNotification,
   setupForegroundFcmNotification,
   setupPushTokenSync,
 } from '../../features/notifications';
 import { notificationApi } from '../../features/notifications/notificationApi';
+import { NotificationsInboxScreen } from '../../features/notifications/screens/NotificationsInboxScreen';
+import { NotificationSettingsScreen } from '../../features/notifications/screens/NotificationSettingsScreen';
 import { AnimatedSplashScreen } from '../../features/onboarding';
 import { SensorMonitorScreen } from '../../features/sensors/screens/SensorMonitorScreen';
+import { SettingsScreen } from '../../features/settings';
+import { StepHistoryScreen } from '../../features/steps-dashboard/screens/StepHistoryScreen';
 import { SyncGate } from '../../features/sync/SyncGate';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useTheme } from '../providers/ThemeProvider';
@@ -149,6 +157,56 @@ export function RootNavigator() {
               name="SensorMonitor"
               component={SensorMonitorScreen}
               options={{ headerShown: true, title: 'Sensor Monitor' }}
+            />
+            <Stack.Screen
+              name="AiCoachChat"
+              component={AiCoachChatScreen}
+              options={{ headerShown: true, title: 'FitSense AI Coach' }}
+            />
+            <Stack.Screen
+              name="AiInsights"
+              component={AiInsightsScreen}
+              options={{ headerShown: true, title: 'Phân tích AI Thông minh' }}
+            />
+            <Stack.Screen
+              name="StepHistory"
+              component={StepHistoryScreen}
+              options={{ headerShown: true, title: 'Nhật ký bước chân' }}
+            />
+            <Stack.Screen
+              name="Settings"
+              component={SettingsScreen}
+              options={{ headerShown: true, title: 'Cài đặt ứng dụng' }}
+            />
+            <Stack.Screen
+              name="AdminPanel"
+              component={AdminPanelScreen}
+              options={{ headerShown: true, title: 'Quản trị hệ thống' }}
+            />
+            <Stack.Screen
+              name="HelpAbout"
+              component={HelpAboutScreen}
+              options={{ headerShown: true, title: 'Hướng dẫn & Giới thiệu' }}
+            />
+            <Stack.Screen
+              name="NotificationsInbox"
+              component={NotificationsInboxScreen}
+              options={{ headerShown: true, title: 'Hộp thư thông báo' }}
+            />
+            <Stack.Screen
+              name="NotificationSettings"
+              component={NotificationSettingsScreen}
+              options={{ headerShown: true, title: 'Cài đặt thông báo' }}
+            />
+            <Stack.Screen
+              name="ChallengesList"
+              component={ChallengesListScreen}
+              options={{ headerShown: true, title: 'Thử thách cộng đồng' }}
+            />
+            <Stack.Screen
+              name="ChallengeDetail"
+              component={ChallengeDetailScreen}
+              options={{ headerShown: true, title: 'Chi tiết thử thách' }}
             />
           </Stack.Navigator>
         </NavigationContainer>
