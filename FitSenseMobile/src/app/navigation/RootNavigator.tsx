@@ -5,7 +5,7 @@ import {
   type Theme as NavigationTheme,
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
 
 import {
@@ -24,29 +24,37 @@ import { MainTabs } from './MainTabs';
 import type { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
-const SPLASH_DURATION_MS = 1000;
 const SPLASH_EXIT_MS = 380;
+const SPLASH_BACKDROP_COLOR = '#0B1220';
 
 export function RootNavigator() {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
   const initializing = useAuthStore(state => state.initializing);
-  const [splashDone, setSplashDone] = useState(false);
+  const [shouldPlayIntro, setShouldPlayIntro] = useState(false);
+  const [introFinished, setIntroFinished] = useState(false);
   const [splashDismissed, setSplashDismissed] = useState(false);
+  const hasResolvedInitialAuthRef = useRef(false);
   const splashOpacity = useRef(new Animated.Value(1)).current;
   const splashScale = useRef(new Animated.Value(1)).current;
   const theme = useTheme();
 
+  // Only show the intro video at app launch when the user is not already signed in.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setSplashDone(true);
-    }, SPLASH_DURATION_MS);
-    return () => clearTimeout(timer);
+    if (initializing || hasResolvedInitialAuthRef.current) return;
+    hasResolvedInitialAuthRef.current = true;
+    if (isAuthenticated) {
+      setSplashDismissed(true);
+      return;
+    }
+    setShouldPlayIntro(true);
+  }, [initializing, isAuthenticated]);
+
+  const handleIntroFinish = useCallback(() => {
+    setIntroFinished(true);
   }, []);
 
-  const isReady = !initializing && splashDone;
-
   useEffect(() => {
-    if (!isReady || splashDismissed) return;
+    if (!introFinished || splashDismissed) return;
     let active = true;
     let exitAnim: Animated.CompositeAnimation | null = null;
 
@@ -87,7 +95,7 @@ export function RootNavigator() {
       active = false;
       exitAnim?.stop();
     };
-  }, [isReady, splashDismissed, splashOpacity, splashScale]);
+  }, [introFinished, splashDismissed, splashOpacity, splashScale]);
 
   const navigationTheme: NavigationTheme = useMemo(() => {
     const base = theme.isDark ? DarkTheme : DefaultTheme;
@@ -148,16 +156,22 @@ export function RootNavigator() {
 
       {!splashDismissed ? (
         <Animated.View
-          pointerEvents={isReady ? 'none' : 'auto'}
+          pointerEvents={introFinished ? 'none' : 'auto'}
           style={[
             StyleSheet.absoluteFill,
             styles.splashOverlay,
             {
+              backgroundColor: SPLASH_BACKDROP_COLOR,
               opacity: splashOpacity,
               transform: [{ scale: splashScale }],
             },
           ]}>
-          <AnimatedSplashScreen message="Đang kiểm tra đăng nhập..." />
+          {shouldPlayIntro ? (
+            <AnimatedSplashScreen
+              message="Đang kiểm tra đăng nhập..."
+              onFinish={handleIntroFinish}
+            />
+          ) : null}
         </Animated.View>
       ) : null}
     </View>

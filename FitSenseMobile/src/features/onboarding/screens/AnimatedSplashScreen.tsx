@@ -1,165 +1,175 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Animated,
-  Easing,
+  AppState,
   Image,
+  StatusBar,
   StyleSheet,
   Text,
-  useWindowDimensions,
+  TouchableOpacity,
   View,
+  type AppStateStatus,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Video from 'react-native-video';
 
 import { useTheme } from '../../../app/providers/ThemeProvider';
-import { RunnerAnimation } from '../components/RunnerAnimation';
 
+const INTRO_VIDEO = require('../../../../assets/videos/fitsense_intro.mp4');
 const FITSENSE_LOGO = require('../../../../assets/images/fitsense_logo.jpg');
+const SPLASH_BACKDROP_COLOR = '#0B1220';
+// Slightly longer than the 4.77s video so playback completes naturally, while preventing a hang on decoder stalls.
+const VIDEO_FALLBACK_TIMEOUT_MS = 6500;
+const ERROR_EXIT_DELAY_MS = 1200;
 
 export interface AnimatedSplashScreenProps {
   message?: string;
+  muted?: boolean;
+  onFinish?: () => void;
 }
 
 /**
- * PART A: Animated FitSense Splash Screen
- * - Appears on app launch while initialization completes
- * - Displays centered FitSense logo, "FitSense" title, and tagline "Move Better. Live Healthier."
- * - Displays cute green turtle running on a road with soft dust clouds and moving road markings
- * - No user interaction required; does not block indefinitely
+ * Full-screen intro video splash shown on app launch when unauthenticated.
+ * Falls back cleanly to a branded screen if video playback errors or stalls.
  */
 export function AnimatedSplashScreen({
   message = 'Đang khởi tạo FitSense...',
+  muted = false,
+  onFinish,
 }: AnimatedSplashScreenProps) {
   const { colors, spacing, radius, typography } = useTheme();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
-  const isCompactWidth = width < 380;
+  const [appState, setAppState] = useState<AppStateStatus>(
+    (AppState.currentState as AppStateStatus) || 'active',
+  );
+  const [isVideoReady, setIsVideoReady] = useState(false);
+  const [hasVideoError, setHasVideoError] = useState(false);
+  const hasFinishedRef = useRef(false);
+  const onFinishRef = useRef(onFinish);
+  onFinishRef.current = onFinish;
 
-  const progressPhase = useRef(new Animated.Value(0)).current;
-  const entranceFade = useRef(new Animated.Value(0)).current;
+  const finishOnce = useCallback(() => {
+    if (hasFinishedRef.current) {
+      return;
+    }
+    hasFinishedRef.current = true;
+    onFinishRef.current?.();
+  }, []);
 
   useEffect(() => {
-    Animated.timing(entranceFade, {
-      toValue: 1,
-      duration: 320,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    }).start();
+    const sub = AppState.addEventListener('change', nextState => {
+      setAppState(nextState);
+    });
+    return () => sub.remove();
+  }, []);
 
-    const loop = Animated.loop(
-      Animated.timing(progressPhase, {
-        toValue: 1,
-        duration: 1800,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      }),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [entranceFade, progressPhase]);
+  useEffect(() => {
+    const fallbackTimer = setTimeout(finishOnce, VIDEO_FALLBACK_TIMEOUT_MS);
+    return () => clearTimeout(fallbackTimer);
+  }, [finishOnce]);
 
-  const pulseScale = progressPhase.interpolate({
-    inputRange: [0, 0.5, 1],
-    outputRange: [0.95, 1.05, 0.95],
-  });
+  useEffect(() => {
+    if (!hasVideoError) {
+      return;
+    }
+    const errTimer = setTimeout(finishOnce, ERROR_EXIT_DELAY_MS);
+    return () => clearTimeout(errTimer);
+  }, [hasVideoError, finishOnce]);
 
-  const barTranslateX = progressPhase.interpolate({
-    inputRange: [0, 0.5, 1],
-    outputRange: [-68, 68, -68],
-  });
+  const handleVideoReady = useCallback(() => {
+    setIsVideoReady(true);
+  }, []);
+
+  const handleVideoError = useCallback(() => {
+    setHasVideoError(true);
+  }, []);
+
+  const showFallback = !isVideoReady || hasVideoError;
 
   return (
-    <Animated.View
+    <View
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={`FitSense. Move Better. Live Healthier. ${message}`}
-      style={[
-        styles.root,
-        {
-          backgroundColor: colors.background,
-          opacity: entranceFade,
-        },
-      ]}>
-      {/* Full-screen borderless animated runner background */}
-      <RunnerAnimation fullScreen />
+      style={styles.root}>
+      <StatusBar barStyle="light-content" />
 
-      {/* Foreground brand header & loading footer */}
-      <View
-        pointerEvents="none"
+      {!hasVideoError ? (
+        <Video
+          testID="intro-video"
+          source={INTRO_VIDEO}
+          style={StyleSheet.absoluteFill}
+          resizeMode="cover"
+          muted={muted}
+          volume={1}
+          repeat={false}
+          controls={false}
+          paused={appState !== 'active'}
+          playInBackground={false}
+          ignoreSilentSwitch="ignore"
+          hideShutterView
+          shutterColor={SPLASH_BACKDROP_COLOR}
+          onReadyForDisplay={handleVideoReady}
+          onEnd={finishOnce}
+          onError={handleVideoError}
+        />
+      ) : null}
+
+      {showFallback ? (
+        <View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            styles.fallbackContainer,
+            {
+              paddingTop: insets.top + spacing.xxl,
+              paddingBottom: Math.max(insets.bottom, spacing.xl),
+              paddingHorizontal: spacing.lg,
+            },
+          ]}>
+          <View style={[styles.brandBlock, { gap: spacing.sm }]}>
+            <View
+              style={[
+                styles.logoBadge,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.primary,
+                  borderRadius: radius.lg,
+                },
+              ]}>
+              <Image
+                source={FITSENSE_LOGO}
+                style={styles.logoImage}
+                resizeMode="cover"
+                accessibilityLabel="Logo FitSense"
+              />
+            </View>
+            <Text style={[typography.title, styles.brandName]}>FitSense</Text>
+            <Text style={[typography.heading, styles.taglineText, { color: colors.primary }]}>
+              Move Better. Live Healthier.
+            </Text>
+          </View>
+
+          <Text style={[typography.caption, styles.statusMessage]}>{message}</Text>
+        </View>
+      ) : null}
+
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityLabel="Bỏ qua video giới thiệu"
+        activeOpacity={0.8}
+        onPress={finishOnce}
         style={[
-          styles.foreground,
+          styles.skipButton,
           {
-            paddingTop: insets.top + spacing.xxl,
-            paddingBottom: Math.max(insets.bottom, spacing.xl),
-            paddingHorizontal: spacing.lg,
+            top: insets.top + spacing.sm,
+            right: spacing.md,
+            borderRadius: radius.pill,
+            borderColor: colors.primary,
           },
         ]}>
-        {/* Centered FitSense Logo & Brand Tagline */}
-        <View style={[styles.brandCenterBlock, { gap: spacing.sm }]}>
-          <Animated.View
-            style={[
-              styles.logoBadge,
-              {
-                backgroundColor: colors.surface,
-                borderColor: colors.primary,
-                borderRadius: radius.lg,
-                transform: [{ scale: pulseScale }],
-              },
-            ]}>
-            <Image
-              source={FITSENSE_LOGO}
-              style={styles.logoImage}
-              resizeMode="cover"
-              accessibilityLabel="Logo FitSense"
-            />
-          </Animated.View>
-
-          <Text
-            style={[
-              typography.title,
-              styles.brandName,
-              isCompactWidth ? styles.brandNameCompact : styles.brandNameRegular,
-              { color: colors.text },
-            ]}>
-            FitSense
-          </Text>
-
-          <Text
-            style={[
-              typography.heading,
-              styles.taglineText,
-              { color: colors.primary },
-            ]}>
-            Move Better. Live Healthier.
-          </Text>
-        </View>
-
-        {/* Subtle Loading Indicator */}
-        <View style={[styles.footerSection, { gap: spacing.sm }]}>
-          <View
-            style={[
-              styles.progressTrack,
-              {
-                backgroundColor: colors.surfaceAlt,
-                borderRadius: radius.pill,
-              },
-            ]}>
-            <Animated.View
-              style={[
-                styles.progressThumb,
-                {
-                  backgroundColor: colors.primary,
-                  borderRadius: radius.pill,
-                  transform: [{ translateX: barTranslateX }],
-                },
-              ]}
-            />
-          </View>
-          <Text style={[typography.caption, { color: colors.textMuted }]}>
-            {message}
-          </Text>
-        </View>
-      </View>
-    </Animated.View>
+        <Text style={styles.skipButtonText}>Bỏ qua</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
@@ -168,13 +178,14 @@ export { AnimatedSplashScreen as SplashScreen };
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor: SPLASH_BACKDROP_COLOR,
   },
-  foreground: {
-    flex: 1,
+  fallbackContainer: {
+    backgroundColor: SPLASH_BACKDROP_COLOR,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  brandCenterBlock: {
+  brandBlock: {
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -191,35 +202,28 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   brandName: {
+    fontSize: 34,
     letterSpacing: 0.5,
     textAlign: 'center',
-  },
-  brandNameCompact: {
-    fontSize: 30,
-  },
-  brandNameRegular: {
-    fontSize: 34,
+    color: '#FFFFFF',
   },
   taglineText: {
     textAlign: 'center',
   },
-  mascotSection: {
-    width: '100%',
-    alignItems: 'center',
+  statusMessage: {
+    color: '#9CA3AF',
+    textAlign: 'center',
   },
-  footerSection: {
-    width: '100%',
-    alignItems: 'center',
+  skipButton: {
+    position: 'absolute',
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    backgroundColor: 'rgba(11, 18, 32, 0.65)',
+    borderWidth: 1,
   },
-  progressTrack: {
-    width: 180,
-    height: 6,
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  progressThumb: {
-    width: 66,
-    height: 6,
+  skipButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '600',
   },
 });
