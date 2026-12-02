@@ -16,6 +16,10 @@ import com.example.fitsense.analytics.dto.PeriodAnalyticsResponse;
 import com.example.fitsense.analytics.service.AnalyticsService;
 import com.example.fitsense.common.response.PageResponse;
 import com.example.fitsense.common.security.CurrentUser;
+import com.example.fitsense.exercise.dto.ExerciseMetricsDto;
+import com.example.fitsense.exercise.dto.ExerciseSummaryResponse;
+import com.example.fitsense.exercise.entity.ExerciseStatus;
+import com.example.fitsense.exercise.entity.ExerciseType;
 import com.example.fitsense.exercise.service.ExerciseService;
 import com.example.fitsense.goal.dto.GoalResponse;
 import com.example.fitsense.goal.entity.GoalType;
@@ -141,6 +145,8 @@ class AiServiceTest {
         when(goalService.listActive(authUser)).thenReturn(List.of(
                 GoalResponse.builder().id(UUID.randomUUID()).type(GoalType.DAILY_STEPS).targetValue(8000).enabled(true).build()
         ));
+        when(exerciseService.listSessions(any(), any(), any()))
+                .thenReturn(new PageResponse<>(List.of(), 0, 5, 0, 0, false));
         when(userService.getOrCreateCurrentUser(authUser)).thenReturn(userProfile);
         when(geminiClient.generateText(anyString())).thenReturn(Optional.of("""
                 ```json
@@ -160,5 +166,48 @@ class AiServiceTest {
         assertThat(res.recommendedGoal().type()).isEqualTo(GoalType.DAILY_STEPS);
         assertThat(res.recommendedGoal().targetValue()).isEqualTo(9000.0);
         assertThat(res.actionTips()).containsExactly("Duy trì 9000 bước/ngày", "Uống đủ nước");
+    }
+
+    @Test
+    void getInsights_personalizesRecommendationByUserWorkoutsAndBmi() {
+        UserResponse runnerWithHigherBmi = UserResponse.builder()
+                .id(UUID.randomUUID())
+                .email("runner@fitsense.app")
+                .displayName("Minh Chạy Bộ")
+                .bmi(26.4)
+                .fitnessLevel("intermediate")
+                .build();
+        PeriodAnalyticsResponse current = PeriodAnalyticsResponse.builder()
+                .periodStart(LocalDate.of(2026, 11, 30))
+                .periodEnd(LocalDate.of(2026, 12, 6))
+                .totalSteps(30000)
+                .averageStepsPerDay(10000)
+                .totalDistanceM(22000)
+                .totalCalories(1200)
+                .totalExerciseCount(2)
+                .totalExerciseSeconds(3600)
+                .bestDay(LocalDate.of(2026, 12, 1))
+                .build();
+
+        List<ExerciseSummaryResponse> runs = List.of(
+                new ExerciseSummaryResponse(UUID.randomUUID(), ExerciseType.RUNNING, ExerciseStatus.FINISHED,
+                        Instant.now(), Instant.now(), 0, new ExerciseMetricsDto(5000, 1800, 360.0, 2.77, 360)),
+                new ExerciseSummaryResponse(UUID.randomUUID(), ExerciseType.RUNNING, ExerciseStatus.FINISHED,
+                        Instant.now(), Instant.now(), 0, new ExerciseMetricsDto(4000, 1800, 450.0, 2.22, 290))
+        );
+
+        when(analyticsService.getWeeklyAnalytics(authUser, null, null)).thenReturn(current);
+        when(goalService.listActive(authUser)).thenReturn(List.of());
+        when(userService.getOrCreateCurrentUser(authUser)).thenReturn(runnerWithHigherBmi);
+        when(exerciseService.listSessions(any(), any(), any()))
+                .thenReturn(new PageResponse<>(runs, 0, 5, 2, 1, false));
+        when(geminiClient.generateText(anyString())).thenReturn(Optional.empty());
+
+        AiInsightsResponse res = aiService.getInsights(authUser, "weekly", null);
+
+        assertThat(res.source()).isEqualTo("smart-engine");
+        assertThat(res.summary()).contains("Minh Chạy Bộ").contains("chạy bộ");
+        assertThat(res.recommendedGoal().type()).isEqualTo(GoalType.DAILY_CALORIES);
+        assertThat(res.actionTips()).anyMatch(tip -> tip.contains("BMI 26.4"));
     }
 }

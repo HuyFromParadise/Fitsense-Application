@@ -7,6 +7,7 @@ import com.example.fitsense.ai.dto.AiChatResponse;
 import com.example.fitsense.ai.dto.AiInsightsResponse;
 import com.example.fitsense.analytics.dto.PeriodAnalyticsResponse;
 import com.example.fitsense.analytics.service.AnalyticsService;
+import com.example.fitsense.common.response.PageResponse;
 import com.example.fitsense.common.security.CurrentUser;
 import com.example.fitsense.exercise.dto.ExerciseSummaryResponse;
 import com.example.fitsense.exercise.service.ExerciseService;
@@ -95,6 +96,10 @@ public class AiService {
                 : analyticsService.getWeeklyAnalytics(authUser, null, timezoneId);
         List<GoalResponse> activeGoals = goalService.listActive(authUser);
         UserResponse user = userService.getOrCreateCurrentUser(authUser);
+        PageResponse<ExerciseSummaryResponse> exPage = exerciseService.listSessions(authUser, null, PageRequest.of(0, 5));
+        List<ExerciseSummaryResponse> recentExercises = exPage != null && exPage.items() != null
+                ? exPage.items()
+                : List.of();
 
         int dailyTarget = activeStepTarget(activeGoals);
         long totalPeriodDays = ChronoUnit.DAYS.between(analytics.periodStart(), analytics.periodEnd()) + 1;
@@ -111,20 +116,19 @@ public class AiService {
                 ? (int) Math.min(100, Math.round((projectedTotalSteps * 100.0) / targetTotalSteps))
                 : 0;
 
-        GoalType recType = GoalType.DAILY_STEPS;
-        double recTarget = computeRecommendedDailySteps(currentPace, dailyTarget);
-        String recReason = currentPace >= dailyTarget
-                ? "Bạn đang vượt mục tiêu đều đặn; tăng nhẹ ~10% giúp cải thiện sức bền tim mạch."
-                : "Điều chỉnh mục tiêu vừa sức theo nhịp thực tế hiện tại để duy trì thói quen 7 ngày liên tiếp.";
+        RecommendationPlan plan = buildPersonalizedRecommendation(
+                user, analytics, activeGoals, recentExercises, dailyTarget, currentPace, predictionPct);
 
         String prompt = buildInsightsPrompt(user, monthly ? "monthly" : "weekly",
-                analytics, dailyTarget, predictionPct, projectedTotalSteps, recTarget);
+                analytics, activeGoals, recentExercises, dailyTarget, predictionPct, projectedTotalSteps, plan);
         Optional<String> aiJsonText = geminiClient.generateText(prompt);
 
         if (aiJsonText.isPresent()) {
             AiInsightsResponse parsed = parseGeminiInsights(
                     aiJsonText.get(), monthly ? "monthly" : "weekly",
-                    predictionPct, projectedTotalSteps, recType, recTarget, recReason);
+                    predictionPct, projectedTotalSteps,
+                    plan.type(), plan.targetValue(), plan.reason(),
+                    defaultTips(user, analytics, recentExercises, plan.type(), plan.targetValue()));
             if (parsed != null) {
                 return parsed;
             }
@@ -132,14 +136,72 @@ public class AiService {
 
         return buildFallbackInsights(
                 monthly ? "monthly" : "weekly",
+                user,
                 analytics,
-                dailyTarget,
+                recentExercises,
                 predictionPct,
                 projectedTotalSteps,
-                recType,
-                recTarget,
-                recReason
+                plan.type(),
+                plan.targetValue(),
+                plan.reason()
         );
+    }
+
+    private record RecommendationPlan(GoalType type, double targetValue, String reason) {}
+
+    private RecommendationPlan buildPersonalizedRecommendation(
+            UserResponse user,
+            PeriodAnalyticsResponse analytics,
+            List<GoalResponse> activeGoals,
+            List<ExerciseSummaryResponse> recentExercises,
+            int dailyTarget,
+            double currentPace,
+            int predictionPct
+    ) {
+        String dominantSport = resolveDominantSport(recentExercises);
+        boolean hasEnoughWorkouts = recentExercises.size() >= 2;
+
+        // Tailor goal type per user profile & training pattern when daily step habit is already strong
+        if (hasEnoughWorkouts && predictionPct >= 95 && user.bmi() != null && user.bmi() >= 25.0) {
+            double avgDailyCal = analytics.dailyBreakdown() != null && !analytics.dailyBreakdown().isEmpty()
+                    ? analytics.totalCalories() / Math.max(1, analytics.dailyBreakdown().stream().filter(d -> d.calories() > 0).count())
+                    : 300.0;
+            double calTarget = Math.min(800.0, Math.max(350.0, Math.round((avgDailyCal * 1.15) / 50.0) * 50.0));
+            return new RecommendationPlan(
+                    GoalType.DAILY_CALORIES,
+                    calTarget,
+                    String.format(Locale.US,
+                            "BMI hiện tại của bạn là %.1f và bạn đã duy trì tốt thói quen bước chân; nâng mục tiêu tiêu hao %.0f kcal/ngày kết hợp %s sẽ giúp tối ưu đốt mỡ.",
+                            user.bmi(), calTarget, dominantSportVi(dominantSport)));
+        }
+
+        if (hasEnoughWorkouts && predictionPct >= 95 && analytics.totalExerciseSeconds() > 0) {
+            double currentExMinutes = analytics.totalExerciseSeconds() / 60.0;
+            double minTarget = Math.min(300.0, Math.max(90.0, Math.round((currentExMinutes * 1.15) / 15.0) * 15.0));
+            return new RecommendationPlan(
+                    GoalType.WEEKLY_EXERCISE_DURATION,
+                    minTarget,
+                    String.format(Locale.US,
+                            "Bạn đạt nhịp bước rất tốt (%d%%) và đang tập %s đều đặn; tăng thời lượng tập GPS lên %.0f phút/tuần giúp nâng ngưỡng tim mạch.",
+                            predictionPct, dominantSportVi(dominantSport), minTarget));
+        }
+
+        double recTarget = computeRecommendedDailySteps(currentPace, dailyTarget);
+        String reason;
+        if (currentPace >= dailyTarget) {
+            reason = String.format(Locale.US,
+                    "Nhịp trung bình %.0f bước/ngày đang vượt mốc %d; nâng lên %.0f bước/ngày để bứt phá sức bền.",
+                    currentPace, dailyTarget, recTarget);
+        } else if (recentExercises.isEmpty()) {
+            reason = String.format(Locale.US,
+                    "Chưa có buổi tập GPS gần đây — giữ mục tiêu %.0f bước/ngày vừa sức để xây chuỗi thói quen ổn định.",
+                    recTarget);
+        } else {
+            reason = String.format(Locale.US,
+                    "Kết hợp %s cùng mục tiêu %.0f bước/ngày phù hợp nhịp thực tế hiện tại (%.0f bước/ngày).",
+                    dominantSportVi(dominantSport), recTarget, currentPace);
+        }
+        return new RecommendationPlan(GoalType.DAILY_STEPS, recTarget, reason);
     }
 
     private String buildChatPrompt(
@@ -232,39 +294,80 @@ public class AiService {
             UserResponse user,
             String period,
             PeriodAnalyticsResponse analytics,
+            List<GoalResponse> activeGoals,
+            List<ExerciseSummaryResponse> recentExercises,
             int dailyTarget,
             int predictionPct,
             long projectedTotalSteps,
-            double recommendedDailySteps
+            RecommendationPlan plan
     ) {
         long prevSteps = analytics.previous() != null ? analytics.previous().totalSteps() : 0L;
+        long activeDays = analytics.dailyBreakdown() == null ? 0L : analytics.dailyBreakdown().stream()
+                .filter(d -> d.steps() > 0 || d.exerciseCount() > 0)
+                .count();
+
+        StringBuilder workoutsSb = new StringBuilder();
+        for (ExerciseSummaryResponse ex : recentExercises) {
+            double km = ex.metrics() != null ? ex.metrics().distanceM() / 1000.0 : 0.0;
+            double kcal = ex.metrics() != null ? ex.metrics().calories() : 0.0;
+            long min = ex.metrics() != null ? Math.round(ex.metrics().durationSeconds() / 60.0) : 0L;
+            workoutsSb.append(String.format(Locale.US, "- %s: %.2f km, %d phút, %.0f kcal\n",
+                    dominantSportVi(ex.type().name()), km, min, kcal));
+        }
+
+        StringBuilder goalsSb = new StringBuilder();
+        for (GoalResponse g : activeGoals) {
+            if (g.enabled()) {
+                goalsSb.append(String.format(Locale.US, "%s=%.0f; ", g.type().name(), g.targetValue()));
+            }
+        }
+
         return """
-                Hãy phân tích dữ liệu vận động (%s) của người dùng FitSense và trả về ĐÚNG JSON hợp lệ (không markdown ```):
+                Hãy đóng vai huấn luyện viên FitSense AI phân tích dữ liệu vận động (%s) cho riêng người dùng dưới đây và trả về ĐÚNG 1 JSON hợp lệ (không thêm chữ ngoài JSON, không markdown ```):
                 {
-                  "summary": "2 câu tiếng Việt tóm tắt tiến độ hiện tại",
-                  "trendAssessment": "1 câu so sánh với kỳ trước",
-                  "actionTips": ["Mẹo 1 ngắn gọn", "Mẹo 2 ngắn gọn", "Mẹo 3 ngắn gọn"],
-                  "goalReason": "1 câu giải thích vì sao nên chọn mục tiêu mới"
+                  "summary": "2-3 câu tiếng Việt cá nhân hóa, nhắc trực tiếp tên người dùng, các môn tập gần đây/số km/calo và mức BMI/cân nặng thực tế",
+                  "trendAssessment": "1-2 câu so sánh cụ thể với kỳ trước và ngày nổi bật nhất",
+                  "actionTips": ["Mẹo cá nhân hóa 1 gắn đúng môn tập & BMI", "Mẹo cá nhân hóa 2 gắn với ngày yếu/mục tiêu đang thiếu", "Mẹo cá nhân hóa 3 thực tế, có con số cụ thể"],
+                  "goalReason": "1 câu giải thích vì sao nên chọn mục tiêu %s = %.0f"
                 }
-                Số liệu thật:
-                - Tổng bước kỳ này: %d | Trung bình/ngày: %.1f | Quãng đường: %.2f km | Calo: %.0f | Số buổi tập: %d
-                - Tổng bước kỳ trước: %d
-                - Mục tiêu ngày hiện tại: %d bước | Dự đoán đạt mục tiêu kỳ này: %d%% (~%d bước)
-                - Mức vận động: %s | BMI: %s | Đề xuất bước mới: %.0f
+                Hồ sơ & số liệu THỰC TẾ của người tập:
+                - Tên: %s | Mức độ: %s | BMI: %s | Cân nặng: %s kg
+                - Kỳ này (%s -> %s): Tổng %d bước | TB %.0f bước/ngày | Số ngày hoạt động: %d | Ngày cao nhất: %s
+                - Tổng quãng đường: %.2f km | Calo: %.0f kcal | Số buổi GPS: %d (%d phút)
+                - Tổng bước kỳ trước: %d | Tỷ lệ hoàn thành mục tiêu: %.0f%%
+                - Mục tiêu đang mở: %s
+                - Mục tiêu ngày chính: %d bước | Dự đoán đạt cuối kỳ: %d%% (~%d bước)
+                - Mục tiêu đề xuất mới: %s = %.0f
+                - Chi tiết các buổi tập GPS gần đây:
+                %s
+                Lưu ý: Nội dung PHẢI phản ánh đúng đặc điểm riêng của người dùng này (nếu có chạy bộ/đạp xe hãy phân tích đúng môn đó; nếu BMI cao hoặc thấp hãy nhắc phù hợp; nếu chưa có buổi tập GPS hãy khuyên bắt đầu nhẹ nhàng).
                 """.formatted(
                 period,
+                plan.type().name(),
+                plan.targetValue(),
+                user.displayName() != null ? user.displayName() : "Bạn",
+                user.fitnessLevel() != null ? user.fitnessLevel() : "intermediate",
+                user.bmi() != null ? user.bmi() : "chưa cập nhật",
+                user.weightKg() != null ? user.weightKg() : "chưa rõ",
+                analytics.periodStart(),
+                analytics.periodEnd(),
                 analytics.totalSteps(),
                 analytics.averageStepsPerDay(),
+                activeDays,
+                analytics.bestDay() != null ? analytics.bestDay() : "chưa xác định",
                 analytics.totalDistanceM() / 1000.0,
                 analytics.totalCalories(),
                 analytics.totalExerciseCount(),
+                Math.round(analytics.totalExerciseSeconds() / 60.0),
                 prevSteps,
+                analytics.goalCompletionRate() * 100.0,
+                goalsSb.isEmpty() ? "Chưa đặt" : goalsSb.toString(),
                 dailyTarget,
                 predictionPct,
                 projectedTotalSteps,
-                user.fitnessLevel() != null ? user.fitnessLevel() : "intermediate",
-                user.bmi() != null ? user.bmi() : "N/A",
-                recommendedDailySteps
+                plan.type().name(),
+                plan.targetValue(),
+                workoutsSb.isEmpty() ? "- Chưa ghi nhận buổi tập GPS nào gần đây" : workoutsSb.toString()
         );
     }
 
@@ -275,16 +378,15 @@ public class AiService {
             long projectedTotalSteps,
             GoalType recType,
             double recTarget,
-            String defaultReason
+            String defaultReason,
+            List<String> fallbackTips
     ) {
         try {
             String cleaned = rawText.trim();
-            if (cleaned.startsWith("```")) {
-                int firstNewline = cleaned.indexOf('\n');
-                int lastFence = cleaned.lastIndexOf("```");
-                if (firstNewline > 0 && lastFence > firstNewline) {
-                    cleaned = cleaned.substring(firstNewline + 1, lastFence).trim();
-                }
+            int firstBrace = cleaned.indexOf('{');
+            int lastBrace = cleaned.lastIndexOf('}');
+            if (firstBrace >= 0 && lastBrace > firstBrace) {
+                cleaned = cleaned.substring(firstBrace, lastBrace + 1).trim();
             }
             JsonNode node = jsonMapper.readTree(cleaned);
             String summary = node.path("summary").asString("").trim();
@@ -301,7 +403,7 @@ public class AiService {
                 return null;
             }
             if (tips.isEmpty()) {
-                tips = defaultTips(recTarget);
+                tips = fallbackTips;
             }
             return AiInsightsResponse.builder()
                     .period(period)
@@ -326,8 +428,9 @@ public class AiService {
 
     private AiInsightsResponse buildFallbackInsights(
             String period,
+            UserResponse user,
             PeriodAnalyticsResponse analytics,
-            int dailyTarget,
+            List<ExerciseSummaryResponse> recentExercises,
             int predictionPct,
             long projectedTotalSteps,
             GoalType recType,
@@ -337,13 +440,15 @@ public class AiService {
         String periodVi = "monthly".equals(period) ? "tháng này" : "tuần này";
         String prevVi = "monthly".equals(period) ? "tháng trước" : "tuần trước";
         long prevSteps = analytics.previous() != null ? analytics.previous().totalSteps() : 0L;
+        String displayName = user.displayName() != null ? user.displayName() : "Bạn";
+        String dominantSport = resolveDominantSport(recentExercises);
 
         String trend;
         if (prevSteps == 0 && analytics.totalSteps() == 0) {
             trend = "Chưa có dữ liệu bước chân so sánh với " + prevVi + "; hãy bắt đầu ghi nhận hoạt động hôm nay.";
         } else if (prevSteps == 0) {
-            trend = String.format(Locale.US, "Khởi đầu tích cực: bạn đã tạo mốc %d bước mới so với %s.",
-                    analytics.totalSteps(), prevVi);
+            trend = String.format(Locale.US, "Khởi đầu tích cực: %s đã tạo mốc %d bước mới so với %s.",
+                    displayName, analytics.totalSteps(), prevVi);
         } else {
             long pctChange = Math.round(((analytics.totalSteps() - prevSteps) * 100.0) / prevSteps);
             trend = pctChange >= 0
@@ -353,12 +458,19 @@ public class AiService {
                             Math.abs(pctChange), prevVi, analytics.totalSteps(), prevSteps);
         }
 
+        String bestDayNote = analytics.bestDay() != null
+                ? " Ngày sung sức nhất: " + analytics.bestDay() + "."
+                : "";
+        String workoutNote = recentExercises.isEmpty()
+                ? " Bạn chưa ghi buổi tập GPS nào gần đây."
+                : String.format(Locale.US, " Môn tập chủ lực gần đây là %s (%d buổi GPS).",
+                        dominantSportVi(dominantSport), analytics.totalExerciseCount());
+
         String summary = String.format(Locale.US,
-                "Trong %s bạn đạt %d bước (trung bình %.0f bước/ngày, %.2f km, %.0f kcal) qua %d buổi tập. "
-                        + "Theo nhịp hiện tại, dự đoán bạn sẽ hoàn thành khoảng %d%% mục tiêu kỳ (%d bước).",
-                periodVi, analytics.totalSteps(), analytics.averageStepsPerDay(),
+                "%s đã đạt %d bước trong %s (TB %.0f bước/ngày, %.2f km, %.0f kcal).%s%s Dự đoán đạt %d%% mục tiêu kỳ (~%d bước).",
+                displayName, analytics.totalSteps(), periodVi, analytics.averageStepsPerDay(),
                 analytics.totalDistanceM() / 1000.0, analytics.totalCalories(),
-                analytics.totalExerciseCount(), predictionPct, projectedTotalSteps);
+                workoutNote, bestDayNote, predictionPct, projectedTotalSteps);
 
         return AiInsightsResponse.builder()
                 .period(period)
@@ -371,18 +483,69 @@ public class AiService {
                         .targetValue(recTarget)
                         .reason(recReason)
                         .build())
-                .actionTips(defaultTips(recTarget))
+                .actionTips(defaultTips(user, analytics, recentExercises, recType, recTarget))
                 .source("smart-engine")
                 .generatedAt(Instant.now(clock))
                 .build();
     }
 
-    private List<String> defaultTips(double recTarget) {
-        return List.of(
-                "Chia nhỏ mục tiêu: đi bộ 10–15 phút sau bữa trưa và buổi tối.",
-                String.format(Locale.US, "Giữ nhịp ổn định %.0f bước/ngày để tối ưu sức bền.", recTarget),
-                "Bật nhắc nhở ít vận động trong Cài đặt thông báo để không bỏ lỡ chuỗi ngày tập."
-        );
+    private List<String> defaultTips(
+            UserResponse user,
+            PeriodAnalyticsResponse analytics,
+            List<ExerciseSummaryResponse> recentExercises,
+            GoalType recType,
+            double recTarget
+    ) {
+        List<String> tips = new java.util.ArrayList<>();
+        if (recentExercises.isEmpty()) {
+            tips.add("Thử bắt đầu 2 buổi đi bộ ngoài trời 20 phút ở tab Tập luyện để FitSense phân tích nhịp tim & pace.");
+        } else {
+            String sport = resolveDominantSport(recentExercises);
+            tips.add(String.format(Locale.US,
+                    "Duy trì lịch %s hiện tại (%d buổi) và bổ sung 5 phút giãn cơ sau khi hoàn thành.",
+                    dominantSportVi(sport), recentExercises.size()));
+        }
+
+        if (user.bmi() != null && user.bmi() >= 25.0) {
+            tips.add(String.format(Locale.US,
+                    "Với BMI %.1f, ưu tiên nhịp đi bộ/chạy Zone 2 kéo dài 30–40 phút để tối ưu đốt mỡ an toàn.",
+                    user.bmi()));
+        } else if (user.bmi() != null && user.bmi() < 18.5) {
+            tips.add(String.format(Locale.US,
+                    "Với BMI %.1f, tránh tập sức bền quá sức; bổ sung đủ đạm và giữ buổi tập vừa phải.",
+                    user.bmi()));
+        } else {
+            tips.add(String.format(Locale.US,
+                    "Nhịp trung bình %.0f bước/ngày rất ổn; thêm 10 phút đi bộ sau bữa tối giúp vượt ngưỡng đều đặn.",
+                    analytics.averageStepsPerDay()));
+        }
+
+        tips.add(switch (recType) {
+            case DAILY_CALORIES -> String.format(Locale.US, "Hướng tới tiêu hao %.0f kcal/ngày theo lộ trình đề xuất.", recTarget);
+            case WEEKLY_EXERCISE_DURATION -> String.format(Locale.US, "Tích lũy đủ %.0f phút tập GPS trong tuần này.", recTarget);
+            default -> String.format(Locale.US, "Giữ nhịp ổn định %.0f bước/ngày để tối ưu sức bền.", recTarget);
+        });
+        return tips;
+    }
+
+    private String resolveDominantSport(List<ExerciseSummaryResponse> recentExercises) {
+        if (recentExercises == null || recentExercises.isEmpty()) {
+            return "WALKING";
+        }
+        return recentExercises.stream()
+                .collect(java.util.stream.Collectors.groupingBy(e -> e.type().name(), java.util.stream.Collectors.counting()))
+                .entrySet().stream()
+                .max(java.util.Map.Entry.comparingByValue())
+                .map(java.util.Map.Entry::getKey)
+                .orElse("WALKING");
+    }
+
+    private String dominantSportVi(String sport) {
+        return switch (sport) {
+            case "RUNNING" -> "chạy bộ";
+            case "CYCLING" -> "đạp xe";
+            default -> "đi bộ";
+        };
     }
 
     private int activeStepTarget(List<GoalResponse> activeGoals) {

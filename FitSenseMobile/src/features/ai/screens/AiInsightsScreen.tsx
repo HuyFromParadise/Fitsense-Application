@@ -25,21 +25,41 @@ import {
   ErrorState,
   SkeletonLoader,
 } from '../../../components/common';
+import { useAuthStore } from '../../../stores/useAuthStore';
 import { tabularNums } from '../../../theme';
 import { todayIsoDate } from '../../../utils/date';
 import { goalsApi } from '../../goals/goalsApi';
+import type { GoalType } from '../../goals/types';
 import { aiApi } from '../aiApi';
+
+function formatGoalValueLabel(type: GoalType, targetValue: number): string {
+  const num = targetValue.toLocaleString('vi-VN');
+  switch (type) {
+    case 'DAILY_DISTANCE':
+      return `${num} m / ngày`;
+    case 'DAILY_CALORIES':
+      return `${num} kcal / ngày`;
+    case 'WEEKLY_EXERCISE_DURATION':
+      return `${num} phút / tuần`;
+    case 'WEEKLY_EXERCISE_COUNT':
+      return `${num} buổi / tuần`;
+    case 'DAILY_STEPS':
+    default:
+      return `${num} bước / ngày`;
+  }
+}
 
 export function AiInsightsScreen() {
   const { colors, radius, spacing, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
+  const uid = useAuthStore(state => state.user?.uid ?? 'guest');
 
   const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');
   const [applyingGoal, setApplyingGoal] = useState(false);
 
   const { data, isLoading, isRefetching, isError, refetch } = useQuery({
-    queryKey: ['ai', 'insights', period],
+    queryKey: ['ai', 'insights', uid, period],
     queryFn: () => aiApi.getInsights(period),
     staleTime: 60_000,
   });
@@ -57,7 +77,7 @@ export function AiInsightsScreen() {
       await queryClient.invalidateQueries({ queryKey: ['goals'] });
       Alert.alert(
         'Đã áp dụng mục tiêu AI',
-        `Mục tiêu ${data.recommendedGoal.targetValue.toLocaleString('vi-VN')} bước/ngày đã được tạo.`,
+        `Mục tiêu ${formatGoalValueLabel(data.recommendedGoal.type, data.recommendedGoal.targetValue)} đã được tạo.`,
       );
     } catch (err: any) {
       Alert.alert('Chưa thể tạo mục tiêu', err?.message || 'Vui lòng kiểm tra kết nối và thử lại.');
@@ -212,7 +232,10 @@ export function AiInsightsScreen() {
               </Text>
             </View>
             <Text style={[typography.title, tabularNums, { color: colors.primary }]}>
-              {data.recommendedGoal.targetValue.toLocaleString('vi-VN')} bước / ngày
+              {formatGoalValueLabel(
+                data.recommendedGoal.type,
+                data.recommendedGoal.targetValue,
+              )}
             </Text>
             <Text style={[typography.caption, { color: colors.textMuted }]}>
               {data.recommendedGoal.reason}
