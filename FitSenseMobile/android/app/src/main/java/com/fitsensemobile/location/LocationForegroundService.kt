@@ -47,6 +47,28 @@ class LocationForegroundService : Service(), LocationListener {
 
         private const val MAX_ACCURACY_METERS = 35.0
         private const val MIN_DISTANCE_METERS = 2.0
+        private const val MIN_CALORIE_DISTANCE_METERS = 10.0
+
+        fun computeCalories(
+            exerciseType: String,
+            durationSeconds: Int,
+            distanceM: Double,
+            weightKg: Double = 70.0
+        ): Double {
+            if (distanceM < MIN_CALORIE_DISTANCE_METERS || durationSeconds <= 0) {
+                return 0.0
+            }
+            val safeWeight = if (weightKg > 20.0) weightKg else 70.0
+            val avgSpeedMps = distanceM / durationSeconds
+            val factorPerKgKm = when (exerciseType) {
+                "WALKING" -> 0.65
+                "RUNNING" -> if (avgSpeedMps >= 1.8) 1.036 else 0.65
+                "CYCLING" -> 0.45
+                else -> 0.65
+            }
+            val kcal = (distanceM / 1000.0) * safeWeight * factorPerKgKm
+            return (kcal * 10.0).roundToInt() / 10.0
+        }
 
         @Volatile
         var currentListener: ExerciseServiceListener? = null
@@ -404,16 +426,8 @@ class LocationForegroundService : Service(), LocationListener {
         return (activeMs / 1000L).toInt()
     }
 
-    private fun computeCalories(durationSeconds: Int): Double {
-        val met = when (exerciseType) {
-            "WALKING" -> 3.5
-            "RUNNING" -> 8.5
-            "CYCLING" -> 7.5
-            else -> 5.0
-        }
-        val kcal = met * 70.0 * (durationSeconds / 3600.0)
-        return (kcal * 10.0).roundToInt() / 10.0
-    }
+    private fun computeCalories(durationSeconds: Int): Double =
+        computeCalories(exerciseType, durationSeconds, totalDistanceM)
 
     private fun haversineMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val r = 6371000.0

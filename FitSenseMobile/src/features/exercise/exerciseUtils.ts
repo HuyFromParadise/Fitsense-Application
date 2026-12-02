@@ -29,14 +29,36 @@ export function haversineMeters(
   return R * c;
 }
 
+export const MIN_CALORIE_DISTANCE_METERS = 10;
+
 export function calculateCalories(
   type: ExerciseType,
   durationSeconds: number,
-  weightKg: number | null | undefined = 70
+  weightKg: number | null | undefined = 70,
+  distanceM = 0
 ): number {
+  const safeDistM = Number.isFinite(distanceM) ? Math.max(0, distanceM) : 0;
+  if (safeDistM < MIN_CALORIE_DISTANCE_METERS || durationSeconds <= 0) {
+    return 0;
+  }
+
   const safeWeight = weightKg && weightKg > 20 ? weightKg : 70;
-  const met = EXERCISE_TYPE_META[type]?.met ?? 5.0;
-  const kcal = met * safeWeight * (durationSeconds / 3600);
+  const avgSpeedMps = safeDistM / durationSeconds;
+
+  let factorPerKgKm = 0.65;
+  switch (type) {
+    case 'WALKING':
+      factorPerKgKm = 0.65;
+      break;
+    case 'RUNNING':
+      factorPerKgKm = avgSpeedMps >= 1.8 ? 1.036 : 0.65;
+      break;
+    case 'CYCLING':
+      factorPerKgKm = 0.45;
+      break;
+  }
+
+  const kcal = (safeDistM / 1000) * safeWeight * factorPerKgKm;
   return Math.round(kcal * 10) / 10;
 }
 

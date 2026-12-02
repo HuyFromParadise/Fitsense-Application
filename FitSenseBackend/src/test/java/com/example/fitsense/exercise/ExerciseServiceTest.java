@@ -152,4 +152,47 @@ class ExerciseServiceTest {
                 .isInstanceOf(ApiException.class)
                 .satisfies(ex -> assertThat(((ApiException) ex).getCode()).isEqualTo(ErrorCode.FORBIDDEN));
     }
+
+    @Test
+    void createSession_stationarySession_returnsZeroCalories() {
+        UUID userId = UUID.randomUUID();
+        UUID sessionId = UUID.randomUUID();
+        CurrentUser authUser = new CurrentUser("uid-still", "still@fitsense.app");
+
+        when(userService.getOrCreateCurrentUser(authUser)).thenReturn(
+                UserResponse.builder().id(userId).email("still@fitsense.app").weightKg(new BigDecimal("70.0")).build()
+        );
+        when(sessionRepository.findWithMetricsById(sessionId)).thenReturn(Optional.empty());
+        when(sessionRepository.save(any(ExerciseSessionEntity.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Instant start = Instant.parse("2026-12-02T10:00:00Z");
+        Instant end = Instant.parse("2026-12-02T10:15:00Z");
+
+        ExerciseCreateRequest req = new ExerciseCreateRequest(
+                sessionId,
+                ExerciseType.RUNNING,
+                ExerciseStatus.FINISHED,
+                start,
+                end,
+                0,
+                List.of(
+                        new GpsPointDto(0, 10.776889, 106.700806, 10.0, 0.0, 8.0, start),
+                        new GpsPointDto(1, 10.776895, 106.700810, 10.0, 0.0, 8.0, end)
+                ),
+                null
+        );
+
+        CreateSessionResult result = exerciseService.createSession(authUser, req);
+
+        assertThat(result.created()).isTrue();
+        assertThat(result.summary().metrics().distanceM()).isLessThan(10.0);
+        assertThat(result.summary().metrics().calories()).isZero();
+    }
+
+    @Test
+    void computeCalories_distinguishesStillVsActiveRun() {
+        assertThat(ExerciseService.computeCalories(ExerciseType.RUNNING, 900, 0.0, 70.0)).isZero();
+        assertThat(ExerciseService.computeCalories(ExerciseType.RUNNING, 1500, 5000.0, 70.0)).isEqualTo(362.6);
+        assertThat(ExerciseService.computeCalories(ExerciseType.WALKING, 1800, 2000.0, 70.0)).isEqualTo(91.0);
+    }
 }

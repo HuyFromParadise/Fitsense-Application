@@ -288,19 +288,34 @@ public class ExerciseService {
         }
         double avgSpeed = durationSec > 0 ? distanceM / durationSec : 0.0;
         Double avgPace = distanceM > 0 ? (durationSec / (distanceM / 1000.0)) : null;
-        double met = switch (type) {
-            case WALKING -> 3.5;
-            case RUNNING -> 8.5;
-            case CYCLING -> 7.5;
-        };
-        double calories = met * userWeightKg * (durationSec / 3600.0);
+        double calories = computeCalories(type, durationSec, distanceM, userWeightKg);
 
         entity.setDistanceM(distanceM);
         entity.setDurationSeconds(durationSec);
         entity.setAvgSpeedMps(avgSpeed);
         entity.setAvgPaceSecPerKm(avgPace);
-        entity.setCalories(Math.round(calories * 10.0) / 10.0);
+        entity.setCalories(calories);
         return entity;
+    }
+
+    public static double computeCalories(
+            ExerciseType type,
+            int durationSec,
+            double distanceM,
+            double userWeightKg
+    ) {
+        if (distanceM < 10.0 || durationSec <= 0) {
+            return 0.0;
+        }
+        double safeWeight = userWeightKg > 20.0 ? userWeightKg : 70.0;
+        double avgSpeedMps = distanceM / durationSec;
+        double factor = switch (type) {
+            case WALKING -> 0.65;
+            case RUNNING -> avgSpeedMps >= 1.8 ? 1.036 : 0.65;
+            case CYCLING -> 0.45;
+        };
+        double calories = (distanceM / 1000.0) * safeWeight * factor;
+        return Math.round(calories * 10.0) / 10.0;
     }
 
     private void applyMetricsDto(ExerciseMetricEntity entity, ExerciseMetricsDto dto) {
@@ -308,7 +323,8 @@ public class ExerciseService {
         entity.setDurationSeconds(dto.durationSeconds());
         entity.setAvgPaceSecPerKm(dto.avgPaceSecPerKm());
         entity.setAvgSpeedMps(dto.avgSpeedMps());
-        entity.setCalories(dto.calories());
+        double safeCalories = dto.distanceM() < 10.0 ? 0.0 : dto.calories();
+        entity.setCalories(safeCalories);
     }
 
     private double computeDistanceFromPoints(List<GpsPointDto> points) {

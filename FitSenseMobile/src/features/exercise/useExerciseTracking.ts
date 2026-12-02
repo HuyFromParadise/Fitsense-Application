@@ -157,7 +157,12 @@ export const useExerciseTracking = () => {
                 0,
                 Math.floor((endedMs - finished.startedAtMs - finished.pausedTotalMs) / 1000)
               );
-              const kcal = calculateCalories(finished.type, durSec, weightKg);
+              const kcal = calculateCalories(
+                finished.type,
+                durSec,
+                weightKg,
+                finished.distanceM,
+              );
               const synced = await uploadSessionToServer(
                 finished.sessionId,
                 finished.type,
@@ -367,7 +372,12 @@ export const useExerciseTracking = () => {
         1,
         Math.floor((endedMs - currentStartedAtMs - finalPausedMs) / 1000)
       );
-      const calories = calculateCalories(selectedType, finalDurationSec, weightKg);
+      const calories = calculateCalories(
+        selectedType,
+        finalDurationSec,
+        weightKg,
+        finalDist,
+      );
       const avgSpeed = finalDist / finalDurationSec;
       const avgPace = finalDist > 0 ? finalDurationSec / (finalDist / 1000) : null;
 
@@ -413,7 +423,12 @@ export const useExerciseTracking = () => {
     }
   };
 
-  const calories = calculateCalories(selectedType, elapsedSeconds, weightKg);
+  const calories = calculateCalories(
+    selectedType,
+    elapsedSeconds,
+    weightKg,
+    distanceM,
+  );
   const avgPaceSecPerKm =
     distanceM >= 20 && elapsedSeconds > 0 ? elapsedSeconds / (distanceM / 1000) : null;
 
