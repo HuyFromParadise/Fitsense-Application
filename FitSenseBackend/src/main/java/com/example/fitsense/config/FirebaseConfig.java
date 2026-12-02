@@ -62,7 +62,14 @@ public class FirebaseConfig {
             }
         }
         if (StringUtils.hasText(serviceAccountPath)) {
-            try (InputStream in = new FileInputStream(serviceAccountPath)) {
+            java.nio.file.Path candidate = java.nio.file.Paths.get(serviceAccountPath);
+            if (!java.nio.file.Files.exists(candidate) && serviceAccountPath.startsWith("../")) {
+                java.nio.file.Path rootRelative = java.nio.file.Paths.get(serviceAccountPath.substring(3));
+                if (java.nio.file.Files.exists(rootRelative)) {
+                    candidate = rootRelative;
+                }
+            }
+            try (InputStream in = new FileInputStream(candidate.toFile())) {
                 return GoogleCredentials.fromStream(in);
             }
         }
