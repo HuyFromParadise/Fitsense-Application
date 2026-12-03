@@ -124,6 +124,9 @@ public class ActivityService {
         try {
             List<GoalEntity> goals = goalRepository.findActive(userId, date);
             for (GoalEntity goal : goals) {
+                if (goal.getExerciseType() != null) {
+                    continue;
+                }
                 double target = goal.getTargetValue();
                 boolean crossed = switch (goal.getType()) {
                     case DAILY_STEPS -> prevSteps < target && current.steps() >= target;

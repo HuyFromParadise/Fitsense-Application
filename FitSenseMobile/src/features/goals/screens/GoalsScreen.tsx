@@ -41,12 +41,22 @@ import {
   MetricTile,
   SkeletonLoader,
 } from '../../../components/common';
+import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { useTodayActivity } from '../../../stores/useTodayActivity';
 import { tabularNums } from '../../../theme';
 import { todayIsoDate } from '../../../utils/date';
+import { EXERCISE_TYPE_META } from '../../exercise/exerciseUtils';
+import type { ExerciseType } from '../../exercise/types';
+import {
+  getFitnessLevelSpec,
+  getSportGoalPresets,
+  useProfile,
+  type FitnessLevelSpec,
+} from '../../profile';
 import { CalendarPickerModal } from '../components/CalendarPickerModal';
 import {
   formatGoalProgress,
+  formatGoalTitle,
   GOAL_TYPE_LABEL,
   goalProgress,
 } from '../goalProgress';
@@ -80,9 +90,17 @@ const GOAL_PRESETS: Record<GoalType, string[]> = {
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const countFormatter = new Intl.NumberFormat('vi-VN');
 
+const SPORT_FILTER_OPTIONS: Array<{ key: ExerciseType | null; label: string }> = [
+  { key: null, label: 'Tất cả môn' },
+  { key: 'WALKING', label: EXERCISE_TYPE_META.WALKING.label },
+  { key: 'RUNNING', label: EXERCISE_TYPE_META.RUNNING.label },
+  { key: 'CYCLING', label: EXERCISE_TYPE_META.CYCLING.label },
+];
+
 const formSchema = z
   .object({
     type: z.enum(GOAL_TYPES),
+    exerciseType: z.enum(['WALKING', 'RUNNING', 'CYCLING']).nullable().optional(),
     targetValue: z
       .string()
       .refine(value => Number.isFinite(Number(value)) && Number(value) > 0, 'Giá trị phải lớn hơn 0'),
@@ -102,12 +120,14 @@ function isWeekly(type: GoalType) {
 
 const GoalForm = memo(function GoalForm({
   goal,
+  levelSpec,
   submitting,
   error,
   onSubmit,
   onCancel,
 }: {
   goal: Goal | null;
+  levelSpec: FitnessLevelSpec;
   submitting: boolean;
   error?: string;
   onSubmit: (request: GoalUpsertRequest) => void;
@@ -125,13 +145,15 @@ const GoalForm = memo(function GoalForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
       type: 'DAILY_STEPS',
-      targetValue: '8000',
+      exerciseType: null,
+      targetValue: String(levelSpec.dailyStepGoal),
       startsOn: todayIsoDate(),
       endsOn: '',
     },
   });
 
   const type = watch('type');
+  const selectedSport = watch('exerciseType') ?? null;
   const currentTarget = watch('targetValue');
   const startsOnValue = watch('startsOn');
   const endsOnValue = watch('endsOn');
@@ -140,11 +162,14 @@ const GoalForm = memo(function GoalForm({
   useEffect(() => {
     reset({
       type: goal?.type ?? 'DAILY_STEPS',
-      targetValue: String(goal?.targetValue ?? 8000),
+      exerciseType: goal?.exerciseType ?? null,
+      targetValue: String(goal?.targetValue ?? levelSpec.dailyStepGoal),
       startsOn: goal?.startsOn ?? todayIsoDate(),
       endsOn: goal?.endsOn ?? '',
     });
-  }, [goal, reset]);
+  }, [goal, levelSpec.dailyStepGoal, reset]);
+
+  const activePresets = getSportGoalPresets(type, levelSpec.key, selectedSport) ?? GOAL_PRESETS[type];
 
   return (
     <View style={{ gap: spacing.md }}>
@@ -188,7 +213,19 @@ const GoalForm = memo(function GoalForm({
               key={option}
               accessibilityRole="button"
               accessibilityState={{ selected: isSelected }}
-              onPress={() => setValue('type', option, { shouldValidate: true })}
+              onPress={() => {
+                setValue('type', option, { shouldValidate: true });
+                const nextSport = option === 'DAILY_STEPS' ? null : selectedSport;
+                if (option === 'DAILY_STEPS') {
+                  setValue('exerciseType', null);
+                }
+                if (!goal) {
+                  const presets = getSportGoalPresets(option, levelSpec.key, nextSport);
+                  if (presets[1]) {
+                    setValue('targetValue', presets[1], { shouldValidate: true });
+                  }
+                }
+              }}
               style={({ pressed }) => [
                 styles.chip,
                 {
@@ -219,12 +256,62 @@ const GoalForm = memo(function GoalForm({
         })}
       </View>
 
+      {type !== 'DAILY_STEPS' ? (
+        <View style={{ gap: spacing.xs }}>
+          <Text style={[typography.caption, { color: colors.textMuted }]}>
+            Áp dụng riêng cho môn tập
+          </Text>
+          <View style={styles.chips}>
+            {SPORT_FILTER_OPTIONS.map(opt => {
+              const isSelected = selectedSport === opt.key;
+              return (
+                <Pressable
+                  key={opt.key ?? 'ALL'}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Môn tập ${opt.label}`}
+                  accessibilityState={{ selected: isSelected }}
+                  hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }}
+                  onPress={() => {
+                    setValue('exerciseType', opt.key);
+                    if (!goal) {
+                      const presets = getSportGoalPresets(type, levelSpec.key, opt.key);
+                      if (presets[1]) {
+                        setValue('targetValue', presets[1], { shouldValidate: true });
+                      }
+                    }
+                  }}
+                  style={({ pressed }) => [
+                    styles.chip,
+                    {
+                      borderColor: isSelected ? colors.primary : colors.border,
+                      borderRadius: radius.pill,
+                      backgroundColor: isSelected ? colors.primaryMuted : colors.surfaceAlt,
+                      opacity: pressed ? 0.85 : 1,
+                    },
+                  ]}>
+                  <Text
+                    style={[
+                      typography.caption,
+                      {
+                        color: isSelected ? colors.primary : colors.textMuted,
+                        fontWeight: isSelected ? '700' : '500',
+                      },
+                    ]}>
+                    {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ) : null}
+
       <View style={{ gap: spacing.xs }}>
         <Text style={[typography.caption, { color: colors.textMuted }]}>
-          Gợi ý nhanh
+          Gợi ý nhanh · {levelSpec.tierBadge} ({selectedSport ? EXERCISE_TYPE_META[selectedSport].label : levelSpec.label})
         </Text>
         <View style={[styles.row, { gap: spacing.sm }]}>
-          {GOAL_PRESETS[type].map(preset => {
+          {activePresets.map(preset => {
             const active = currentTarget === preset;
             return (
               <Pressable
@@ -408,6 +495,7 @@ const GoalForm = memo(function GoalForm({
           onPress={handleSubmit(values =>
             onSubmit({
               type: values.type,
+              exerciseType: values.type === 'DAILY_STEPS' ? null : (values.exerciseType ?? null),
               targetValue: Number(values.targetValue),
               startsOn: values.startsOn,
               endsOn: values.endsOn || null,
@@ -439,6 +527,7 @@ const GoalRowItem = memo(function GoalRowItem({
   const isCompleted = progress >= 1;
   const pct = Math.min(100, Math.round(progress * 100));
   const scopeLabel = isWeekly(goal.type) ? 'Hằng tuần' : 'Hằng ngày';
+  const titleText = formatGoalTitle(goal);
 
   return (
     <Card style={{ gap: spacing.md, marginBottom: spacing.md }}>
@@ -462,10 +551,10 @@ const GoalRowItem = memo(function GoalRowItem({
           <Text
             numberOfLines={1}
             style={[typography.heading, { color: colors.text }]}>
-            {GOAL_TYPE_LABEL[goal.type]}
+            {titleText}
           </Text>
           <Text style={[typography.caption, { color: colors.textMuted }]}>
-            {scopeLabel}
+            {scopeLabel}{goal.exerciseType ? ` · Riêng môn ${EXERCISE_TYPE_META[goal.exerciseType].label}` : ''}
           </Text>
         </View>
 
@@ -541,7 +630,7 @@ const GoalRowItem = memo(function GoalRowItem({
         ]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Sửa ${GOAL_TYPE_LABEL[goal.type]}`}
+          accessibilityLabel={`Sửa ${titleText}`}
           onPress={() => onEdit(goal)}
           style={({ pressed }) => [
             styles.actionBtn,
@@ -558,7 +647,7 @@ const GoalRowItem = memo(function GoalRowItem({
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Xóa ${GOAL_TYPE_LABEL[goal.type]}`}
+          accessibilityLabel={`Xóa ${titleText}`}
           onPress={() => onDelete(goal)}
           style={({ pressed }) => [
             styles.actionBtn,
@@ -582,9 +671,14 @@ export function GoalsScreen() {
   const insets = useSafeAreaInsets();
   const daily = useTodayActivity();
   const refreshDaily = useTodayActivity(state => state.refresh);
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
+  const { profile } = useProfile();
+  const levelSpec = getFitnessLevelSpec(profile?.fitnessLevel);
   const { list, create, update, remove } = useGoals();
   const goals = list.data ?? [];
-  const weekly = useWeeklyExerciseTotals(goals.some(goal => isWeekly(goal.type)));
+  const weekly = useWeeklyExerciseTotals(
+    goals.some(goal => isWeekly(goal.type) || Boolean(goal.exerciseType)),
+  );
   const [editing, setEditing] = useState<Goal | null>(null);
   const [showForm, setShowForm] = useState(false);
 
@@ -604,7 +698,7 @@ export function GoalsScreen() {
 
   const confirmDelete = useCallback(
     (goal: Goal) => {
-      Alert.alert('Xóa mục tiêu', `Xóa "${GOAL_TYPE_LABEL[goal.type]}"?`, [
+      Alert.alert('Xóa mục tiêu', `Xóa "${formatGoalTitle(goal)}"?`, [
         { text: 'Hủy', style: 'cancel' },
         { text: 'Xóa', style: 'destructive', onPress: () => remove.mutate(goal.id) },
       ]);
@@ -630,12 +724,12 @@ export function GoalsScreen() {
       <GoalRowItem
         goal={item}
         progress={goalProgress(item, daily, weekly)}
-        progressLabel={formatGoalProgress(item, daily, weekly)}
+        progressLabel={formatGoalProgress(item, daily, weekly, distanceUnit)}
         onEdit={handleEdit}
         onDelete={confirmDelete}
       />
     ),
-    [daily, weekly, handleEdit, confirmDelete],
+    [daily, weekly, distanceUnit, handleEdit, confirmDelete],
   );
 
   const listHeader = (
@@ -718,6 +812,7 @@ export function GoalsScreen() {
       style={[styles.container, { backgroundColor: colors.background }]}>
       <FlashList
         data={list.isLoading || list.isError ? [] : goals}
+        extraData={`${distanceUnit}-${weekly.count}-${weekly.durationSeconds}`}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         keyboardShouldPersistTaps="handled"
@@ -781,6 +876,7 @@ export function GoalsScreen() {
               showsVerticalScrollIndicator={false}>
               <GoalForm
                 goal={editing}
+                levelSpec={levelSpec}
                 submitting={create.isPending || update.isPending}
                 error={(create.error ?? update.error)?.message}
                 onCancel={closeForm}
@@ -840,7 +936,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   presetChip: {
-    minHeight: 36,
+    minHeight: 44,
     borderWidth: 1,
     paddingHorizontal: 14,
     justifyContent: 'center',

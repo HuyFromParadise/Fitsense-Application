@@ -1,10 +1,22 @@
-import { useEffect } from 'react';
-import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
+import { useContext, useEffect } from 'react';
+import {
+  QueryClient,
+  QueryClientContext,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 
 import { LocalDb, Notification } from '../../services/native';
 import type { LocalExerciseRow } from '../../types/native-interface';
 import { goalsApi } from './goalsApi';
-import { sumWeeklyExercises, weekEndMs, weekStartMs, type WeeklyExerciseTotals } from './goalProgress';
+import {
+  createEmptySportMap,
+  sumWeeklyExercises,
+  todayStartMs,
+  weekEndMs,
+  weekStartMs,
+  type WeeklyExerciseTotals,
+} from './goalProgress';
 import type { GoalUpsertRequest } from './types';
 
 const PAGE_SIZE = 100;
@@ -21,7 +33,7 @@ async function loadWeeklyExercises(weekStart: number): Promise<LocalExerciseRow[
   return rows;
 }
 
-export function useWeeklyExerciseTotals(enabled: boolean) {
+export function useWeeklyExerciseTotals(enabled: boolean): WeeklyExerciseTotals {
   const weekStart = weekStartMs();
   const query = useQuery({
     queryKey: ['goals', 'weekly-exercises', weekStart],
@@ -30,21 +42,35 @@ export function useWeeklyExerciseTotals(enabled: boolean) {
     staleTime: 60_000,
   });
 
-  const totals: WeeklyExerciseTotals = query.data
-    ? sumWeeklyExercises(query.data, weekStart, weekEndMs())
-    : { count: 0, durationSeconds: 0 };
+  if (!query.data) {
+    return {
+      count: 0,
+      durationSeconds: 0,
+      bySport: createEmptySportMap(),
+      todayBySport: createEmptySportMap(),
+    };
+  }
 
-  return totals;
+  return sumWeeklyExercises(query.data, weekStart, weekEndMs(), todayStartMs());
 }
 
+const fallbackQueryClient = new QueryClient({
+  defaultOptions: { queries: { retry: false } },
+});
+
 export function useGoals() {
-  const queryClient = useQueryClient();
+  const contextClient = useContext(QueryClientContext);
+  const queryClient = contextClient ?? fallbackQueryClient;
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['goals'] });
 
-  const list = useQuery({
-    queryKey: ['goals', 'list'],
-    queryFn: goalsApi.listGoals,
-  });
+  const list = useQuery(
+    {
+      queryKey: ['goals', 'list'],
+      queryFn: goalsApi.listGoals,
+      enabled: Boolean(contextClient),
+    },
+    queryClient,
+  );
 
   useEffect(() => {
     const dailyStepGoal = list.data?.find(g => g.type === 'DAILY_STEPS' && g.enabled);
@@ -53,19 +79,28 @@ export function useGoals() {
     }
   }, [list.data]);
 
-  const create = useMutation({
-    mutationFn: (request: GoalUpsertRequest) => goalsApi.createGoal(request),
-    onSuccess: invalidate,
-  });
-  const update = useMutation({
-    mutationFn: ({ id, request }: { id: string; request: GoalUpsertRequest }) =>
-      goalsApi.updateGoal(id, request),
-    onSuccess: invalidate,
-  });
-  const remove = useMutation({
-    mutationFn: (id: string) => goalsApi.deleteGoal(id),
-    onSuccess: invalidate,
-  });
+  const create = useMutation(
+    {
+      mutationFn: (request: GoalUpsertRequest) => goalsApi.createGoal(request),
+      onSuccess: invalidate,
+    },
+    queryClient,
+  );
+  const update = useMutation(
+    {
+      mutationFn: ({ id, request }: { id: string; request: GoalUpsertRequest }) =>
+        goalsApi.updateGoal(id, request),
+      onSuccess: invalidate,
+    },
+    queryClient,
+  );
+  const remove = useMutation(
+    {
+      mutationFn: (id: string) => goalsApi.deleteGoal(id),
+      onSuccess: invalidate,
+    },
+    queryClient,
+  );
 
   return { list, create, update, remove };
 }

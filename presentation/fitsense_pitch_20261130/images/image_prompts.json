@@ -1,0 +1,48 @@
+{
+  "project": "fitsense_pitch_20261130",
+  "generated_at": "2026-12-01T00:20:00+07:00",
+  "deck_rendering": "custom",
+  "color_scheme": {
+    "background": "#0E1015",
+    "secondary_bg": "#181C24",
+    "primary": "#FF6B00",
+    "accent": "#FFA94D",
+    "secondary_accent": "#38BDF8",
+    "body_text": "#F3F4F6"
+  },
+  "items": [
+    {
+      "filename": "hero_cover_bg.png",
+      "purpose": "P01 full-bleed athletic tech cover backdrop",
+      "page_role": "hero_page",
+      "text_policy": "none",
+      "aspect_ratio": "16:9",
+      "image_size": "2K",
+      "prompt": "3D isometric illustration in true 30/30/30 projection blended with polished dark digital dashboard surfaces. Deep obsidian background #0E1015 dominates the canvas with elevated matte carbon planes #181C24, vibrant orange #FF6B00 lighting the primary forms, warm amber #FFA94D rim highlights, and scarce telemetry cyan #38BDF8 accents on active nodes. Atmospheric hero backdrop composition: the left 55% of the frame stays deliberately calm, dark, and unbusy in smooth matte obsidian #0E1015 to reserve clean space for an overlaid SVG slide title, while the right 45% showcases sleek 3D isometric curved athletic running track lanes rising in layered slabs, encircled by glowing orange biometric pulse rings, floating translucent dark glass cards with abstract upward sparkline curves, and three tiny cyan sensor beacon dots. Crisp geometric edges, flat tonal shading on shadowed faces, soft 8% elevation shadows, zero clutter. Composed as a 1280x720px image for hero_page use with calm left-side overlay space. Color values (HEX codes like #0E1015 and #FF6B00) and color names are rendering guidance only \u2014 do NOT display HEX codes, color names, or palette labels as visible text anywhere in the image. NO text of any kind anywhere in the image \u2014 no letters, numbers, signs, watermarks, labels, logos, or written symbols.",
+      "alt_text": "Dark obsidian 16:9 athletic tech backdrop with 3D isometric running track and orange telemetry rings on the right",
+      "status": "Generated"
+    },
+    {
+      "filename": "arch_layers_iso.png",
+      "purpose": "P04 four-layer full-stack architecture visual",
+      "page_role": "local",
+      "text_policy": "none",
+      "aspect_ratio": "4:3",
+      "image_size": "1K",
+      "prompt": "3D isometric illustration in true 30/30/30 projection with crisp modular geometric blocks and clean digital dashboard accents. Deep obsidian #0E1015 background field, dark slate #181C24 platform slabs, lit primary faces in vibrant orange #FF6B00, warm amber #FFA94D highlights, and telemetry cyan #38BDF8 vertical data conduits. Custom four-tier vertical isometric platform stack centered with generous breathing room: at the base, a sleek dark hardware sensor wafer with glowing motion wave rings; hovering above it, a rounded dark smartphone glass layer showing abstract orange route lines and step rings; third from bottom, a structured server and cylindrical relational database block in matte carbon and orange; and crowning the top, a luminous cloud sync node with cyan and orange bi-directional vertical light beams linking all four tiers in alignment. Flat solid fills with 15% darker shadowed faces and subtle 8% soft drop shadows between tiers. Composed as an 800x600px image for local use. Color values (HEX codes like #0E1015 and #FF6B00) and color names are rendering guidance only \u2014 do NOT display HEX codes, color names, or palette labels as visible text anywhere in the image. NO text of any kind anywhere in the image \u2014 no letters, numbers, signs, watermarks, labels, logos, or written symbols.",
+      "alt_text": "3D isometric four-tier mobile-to-cloud software architecture stack in obsidian, orange, and cyan",
+      "status": "Generated"
+    },
+    {
+      "filename": "cloud_deploy_iso.png",
+      "purpose": "P10 Docker container, CI/PR workflow, and secret-hygiene visual",
+      "page_role": "local",
+      "text_policy": "none",
+      "aspect_ratio": "4:3",
+      "image_size": "1K",
+      "prompt": "3D isometric illustration in true 30/30/30 projection paired with sleek dark digital UI surfaces. Deep obsidian #0E1015 background, matte slate #181C24 base platform, vibrant orange #FF6B00 container forms, warm amber #FFA94D highlights, and crisp cyan #38BDF8 health-check pulse lines. Custom isometric cloud engineering diorama centered on a dark floating platform: in the center sits a stylized glowing orange shipping-container server cube representing containerized deployment; to the front-left stands a faceted metallic dark-slate security shield with an abstract keyhole emblem guarding small encrypted key blocks; to the back-right floats a clean translucent monitoring panel displaying a smooth green-and-cyan heartbeat waveform line, all linked by neat right-angle glowing conduits on the platform surface. Clean geometric edges, controlled tonal shading, no photorealistic noise. Composed as an 800x600px image for local use. Color values (HEX codes like #0E1015 and #FF6B00) and color names are rendering guidance only \u2014 do NOT display HEX codes, color names, or palette labels as visible text anywhere in the image. NO text of any kind anywhere in the image \u2014 no letters, numbers, signs, watermarks, labels, logos, or written symbols.",
+      "alt_text": "3D isometric cloud container deployment block with security shield and health-check waveform on dark obsidian",
+      "status": "Generated"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <text id="eyebrow" data-pptx-role="header" x="64" y="50" font-size="18" font-weight="bold" fill="#EA580C">07  ·  MOBILE FEATURE EXPANSION</text>
+
+  <g id="slide-title" data-pptx-bounds="64 64 1152 72">
+    <text x="64" y="112" font-size="44" font-weight="bold" fill="#111827">Nine New Screens Complete Core User Flows</text>
+    <line x1="64" y1="132" x2="1216" y2="132" stroke="#E5E7EB" stroke-width="1.5"/>
+  </g>
+
+  <g id="pillar-ai" data-pptx-bounds="64 156 556 196">
+    <rect x="64" y="156" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <use data-icon="tabler-outline/sparkles" x="86" y="176" width="28" height="28" fill="#EA580C" stroke-width="2"/>
+    <text x="126" y="198" font-size="24" font-weight="bold" fill="#111827">AI Coaching &amp; Insights (2)</text>
+    <line x1="86" y1="220" x2="598" y2="220" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="86" y="256" font-size="24" fill="#1F2937">• AiCoachChatScreen: telemetry Q&amp;A<tspan x="86" dy="38">• AiInsightsScreen: per-uid cards</tspan><tspan x="86" dy="38" fill="#475569">• Built-in km/mi display formatting</tspan></text>
+  </g>
+
+  <g id="pillar-social" data-pptx-bounds="660 156 556 196">
+    <rect x="660" y="156" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <use data-icon="tabler-outline/trophy" x="682" y="176" width="28" height="28" fill="#EA580C" stroke-width="2"/>
+    <text x="722" y="198" font-size="24" font-weight="bold" fill="#111827">Realtime Social &amp; Inbox (3)</text>
+    <line x1="682" y1="220" x2="1194" y2="220" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="682" y="256" font-size="24" fill="#1F2937">• ChallengesList &amp; ChallengeDetail<tspan x="682" dy="38">• Live Firestore leaderboard updates</tspan><tspan x="682" dy="38" fill="#475569">• NotificationsInbox cursor pagination</tspan></text>
+  </g>
+
+  <g id="pillar-discovery" data-pptx-bounds="64 372 556 196">
+    <rect x="64" y="372" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <use data-icon="tabler-outline/map" x="86" y="392" width="28" height="28" fill="#111827" stroke-width="2"/>
+    <text x="126" y="414" font-size="24" font-weight="bold" fill="#111827">History &amp; Workout Filters (1+)</text>
+    <line x1="86" y1="436" x2="598" y2="436" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="86" y="472" font-size="24" fill="#1F2937">• StepHistoryScreen (7d / 30d / All)<tspan x="86" dy="38">• Exercise search &amp; ≥1/3/5 km chips</tspan><tspan x="86" dy="38" fill="#475569">• useInfiniteQuery scroll pagination</tspan></text>
+  </g>
+
+  <g id="pillar-system" data-pptx-bounds="660 372 556 196">
+    <rect x="660" y="372" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <use data-icon="tabler-outline/settings" x="682" y="392" width="28" height="28" fill="#111827" stroke-width="2"/>
+    <text x="722" y="414" font-size="24" font-weight="bold" fill="#111827">Settings, Admin &amp; Intro (3+)</text>
+    <line x1="682" y1="436" x2="1194" y2="436" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="682" y="472" font-size="24" fill="#1F2937">• Settings (theme, units, DEV API)<tspan x="682" dy="38">• AdminPanel (X-Admin-Key) &amp; Help</tspan><tspan x="682" dy="38" fill="#475569">• 4.8s unauthenticated intro video</tspan></text>
+  </g>
+
+  <g id="nav-summary" data-pptx-bounds="64 588 1152 68">
+    <rect x="64" y="588" width="1152" height="68" rx="4" fill="#F4F6F8" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="88" y="630" font-size="24" fill="#111827"><tspan font-weight="bold" fill="#EA580C">22 Feature Screens:</tspan> 3 Auth + 5 Tabs (+ Exercise Stack) + 11 Stack (+ 2 Splash).</text>
+  </g>
+
+  <text id="footer-team" data-pptx-role="footer" x="64" y="690" font-size="18" fill="#6B7280">FitSense  ·  Phạm Văn Huy &amp; Hoàng Anh Kiệt</text>
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">07 / 11</text>
+</svg>

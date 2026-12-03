@@ -154,6 +154,9 @@ export function SettingsScreen() {
               return (
                 <Pressable
                   key={opt.key}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Giao diện ${opt.label}`}
+                  accessibilityState={{ selected: active }}
                   onPress={() => setThemeMode(opt.key)}
                   style={[
                     styles.choicePill,
@@ -195,6 +198,9 @@ export function SettingsScreen() {
               return (
                 <Pressable
                   key={opt.key}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Đơn vị ${opt.label}`}
+                  accessibilityState={{ selected: active }}
                   onPress={() => setDistanceUnit(opt.key)}
                   style={[
                     styles.choicePill,
@@ -269,6 +275,9 @@ export function SettingsScreen() {
               return (
                 <Pressable
                   key={opt.key}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Máy chủ ${opt.label}`}
+                  accessibilityState={{ selected: active }}
                   onPress={() => {
                     setServerEnv(opt.key);
                     setHealthText(null);
@@ -359,6 +368,7 @@ const styles = StyleSheet.create({
   choicePill: {
     flex: 1,
     minWidth: 96,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -373,6 +383,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   envCard: {
+    minHeight: 48,
+    justifyContent: 'center',
     borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 10,

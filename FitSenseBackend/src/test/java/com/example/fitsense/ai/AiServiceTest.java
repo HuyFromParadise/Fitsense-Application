@@ -210,4 +210,53 @@ class AiServiceTest {
         assertThat(res.recommendedGoal().type()).isEqualTo(GoalType.DAILY_CALORIES);
         assertThat(res.actionTips()).anyMatch(tip -> tip.contains("BMI 26.4"));
     }
+
+    @Test
+    void getInsights_andChat_differentiateByFitnessLevel() {
+        UserResponse beginner = UserResponse.builder()
+                .id(UUID.randomUUID())
+                .email("b@fitsense.app")
+                .displayName("An")
+                .fitnessLevel("beginner")
+                .build();
+        UserResponse advanced = UserResponse.builder()
+                .id(UUID.randomUUID())
+                .email("a@fitsense.app")
+                .displayName("Huy")
+                .fitnessLevel("advanced")
+                .build();
+        PeriodAnalyticsResponse lightWeek = PeriodAnalyticsResponse.builder()
+                .periodStart(LocalDate.of(2026, 11, 30))
+                .periodEnd(LocalDate.of(2026, 12, 6))
+                .totalSteps(15000)
+                .averageStepsPerDay(5000)
+                .totalDistanceM(10500)
+                .totalCalories(500)
+                .totalExerciseCount(0)
+                .totalExerciseSeconds(0)
+                .build();
+
+        when(analyticsService.getWeeklyAnalytics(authUser, null, null)).thenReturn(lightWeek);
+        when(goalService.listActive(authUser)).thenReturn(List.of());
+        when(exerciseService.listSessions(any(), any(), any()))
+                .thenReturn(new PageResponse<>(List.of(), 0, 5, 0, 0, false));
+        when(geminiClient.generateText(anyString())).thenReturn(Optional.empty());
+        when(activityService.getDaily(authUser, null, null))
+                .thenReturn(DailyActivityResponse.empty(LocalDate.of(2026, 12, 2), "UTC"));
+
+        when(userService.getOrCreateCurrentUser(authUser)).thenReturn(beginner);
+        AiInsightsResponse beginnerInsights = aiService.getInsights(authUser, "weekly", null);
+        AiChatResponse beginnerChat = aiService.chat(authUser, new AiChatRequest("Lên lịch tập giúp tôi", null));
+
+        when(userService.getOrCreateCurrentUser(authUser)).thenReturn(advanced);
+        AiInsightsResponse advancedInsights = aiService.getInsights(authUser, "weekly", null);
+        AiChatResponse advancedChat = aiService.chat(authUser, new AiChatRequest("Lên lịch tập giúp tôi", null));
+
+        assertThat(beginnerInsights.recommendedGoal().targetValue())
+                .isLessThan(advancedInsights.recommendedGoal().targetValue());
+        assertThat(beginnerInsights.actionTips().get(0)).contains("Mới bắt đầu");
+        assertThat(advancedInsights.actionTips().get(0)).contains("Nâng cao");
+        assertThat(beginnerChat.reply()).contains("3 buổi/tuần");
+        assertThat(advancedChat.reply()).contains("5 buổi/tuần");
+    }
 }

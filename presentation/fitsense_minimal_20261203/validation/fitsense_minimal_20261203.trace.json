@@ -1,0 +1,4654 @@
+{
+  "output": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\exports\\fitsense_minimal_20261203.pptx",
+  "slide_count": 11,
+  "project_contract": {
+    "mode": "strict"
+  },
+  "slides": [
+    {
+      "slide_num": 1,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\01_cover.svg",
+      "page_role": "cover",
+      "summary": {
+        "converted": 3,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 2,
+        "package_files": 0,
+        "relationships": 2,
+        "animation_targets": 2
+      },
+      "preprocess": [
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "id": "top-accent",
+          "data-pptx-role": "decoration",
+          "shape_id": 2,
+          "bounds_emu": [
+            0,
+            0,
+            12192000,
+            38100
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            602742,
+            863600,
+            6275348,
+            1127633
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "image",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1409700,
+            1333500,
+            2133600
+          ],
+          "output_geometry": "picture",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 5,
+          "bounds_emu": [
+            609600,
+            1409700,
+            1333500,
+            2133600
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            1504950,
+            1327150,
+            4404112,
+            2374900
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            596646,
+            2457450,
+            6956833,
+            3413379
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            609600,
+            3867150,
+            7429500,
+            3876675
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            609600,
+            3857625,
+            1295400,
+            3886200
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            602742,
+            4197350,
+            3298054,
+            4461383
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            597408,
+            4489450,
+            5807913,
+            4958842
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            600456,
+            5067300,
+            5436553,
+            5419344
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            600456,
+            5467350,
+            7521233,
+            5819394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "cover-hero",
+          "data-pptx-bounds": "64 84 780 564",
+          "shape_id": 14,
+          "bounds_emu": [
+            596646,
+            863600,
+            7521233,
+            5819394
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            8534400,
+            609600,
+            11582400,
+            6286500
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "image",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            8963025,
+            838200,
+            11153775,
+            5753100
+          ],
+          "output_geometry": "picture",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            8963025,
+            838200,
+            11153775,
+            5753100
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 18,
+          "bounds_emu": [
+            8801216,
+            5930900,
+            11315584,
+            6194933
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "cover-device-preview",
+          "data-pptx-bounds": "896 64 320 596",
+          "shape_id": 19,
+          "bounds_emu": [
+            8534400,
+            609600,
+            11582400,
+            6286500
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 2,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\02_problem_and_upgrade_scope.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 7,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 0,
+        "relationships": 0,
+        "animation_targets": 4
+      },
+      "preprocess": [
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3182302,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10239097,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            590550,
+            1631950,
+            1279091,
+            2451100
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            1473708,
+            1593850,
+            5369509,
+            2444242
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            6353556,
+            1606550,
+            10316497,
+            2320544
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            609600,
+            2857500,
+            11582400,
+            2867025
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "gap-calorie",
+          "data-pptx-bounds": "64 162 1152 148",
+          "shape_id": 10,
+          "bounds_emu": [
+            590550,
+            1593850,
+            11582400,
+            2867025
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            590550,
+            3213100,
+            1279091,
+            4032250
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            1473708,
+            3175000,
+            5729112,
+            4025392
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            6353556,
+            3187700,
+            10537347,
+            3901694
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            609600,
+            4438650,
+            11582400,
+            4448175
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "gap-ai",
+          "data-pptx-bounds": "64 328 1152 148",
+          "shape_id": 15,
+          "bounds_emu": [
+            590550,
+            3175000,
+            11582400,
+            4448175
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            590550,
+            4794250,
+            1279091,
+            5613400
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            1473708,
+            4756150,
+            5316413,
+            5606542
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 18,
+          "bounds_emu": [
+            6353556,
+            4768850,
+            9928540,
+            5482844
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 19,
+          "bounds_emu": [
+            609600,
+            6019800,
+            11582400,
+            6029325
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "gap-ux-dx",
+          "data-pptx-bounds": "64 494 1152 148",
+          "shape_id": 20,
+          "bounds_emu": [
+            590550,
+            4756150,
+            11582400,
+            6029325
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 21,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 22,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 3,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\03_system_architecture.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 10,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 0,
+        "relationships": 0,
+        "animation_targets": 7
+      },
+      "preprocess": [
+        {
+          "action": "expand-use-data-icons",
+          "count": 7
+        },
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3180190,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10144983,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            1543050,
+            3771900,
+            5162550
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            609600,
+            1543050,
+            3771900,
+            2076450
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            781050,
+            1722912,
+            1009650,
+            1857281
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            781050,
+            1722912,
+            1009650,
+            1857281
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            1085850,
+            1695450,
+            1276350,
+            1885950
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            1085850,
+            1695450,
+            1276350,
+            1885950
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            1352550,
+            1688916,
+            1581150,
+            1892513
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            1352550,
+            1688916,
+            1581150,
+            1892513
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            1667256,
+            1657350,
+            3226855,
+            2009394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            609600,
+            2076450,
+            3771900,
+            2085975
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            771906,
+            2209800,
+            3697565,
+            2561844
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            771906,
+            2597150,
+            3271418,
+            4396994
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            774192,
+            4749800,
+            2992270,
+            5013833
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "tier-mobile",
+          "data-pptx-bounds": "64 162 332 380",
+          "shape_id": 16,
+          "bounds_emu": [
+            609600,
+            1543050,
+            3771900,
+            5162550
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            3867150,
+            3200400,
+            4419600,
+            3200401
+          ],
+          "output_geometry": "preset",
+          "preset": "line",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 18,
+          "bounds_emu": [
+            3938742,
+            3340100,
+            4367057,
+            3604133
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "flow-mobile-backend",
+          "data-pptx-bounds": "398 308 76 68",
+          "shape_id": 19,
+          "bounds_emu": [
+            3867150,
+            3200400,
+            4419600,
+            3604133
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 20,
+          "bounds_emu": [
+            4533900,
+            1543050,
+            7696200,
+            5162550
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 21,
+          "bounds_emu": [
+            4533900,
+            1543050,
+            7696200,
+            2076450
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 22,
+          "bounds_emu": [
+            4704374,
+            1688089,
+            4934925,
+            1893311
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 22,
+          "bounds_emu": [
+            4704374,
+            1688089,
+            4934925,
+            1893311
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 23,
+          "bounds_emu": [
+            5010150,
+            1709795,
+            5238750,
+            1868310
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 23,
+          "bounds_emu": [
+            5010150,
+            1709795,
+            5238750,
+            1868310
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 24,
+          "bounds_emu": [
+            5343906,
+            1657350,
+            6822642,
+            2009394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 25,
+          "bounds_emu": [
+            4533900,
+            2076450,
+            7696200,
+            2085975
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 26,
+          "bounds_emu": [
+            4696206,
+            2209800,
+            7565732,
+            2561844
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 27,
+          "bounds_emu": [
+            4696206,
+            2597150,
+            7138706,
+            4396994
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 28,
+          "bounds_emu": [
+            4698492,
+            4749800,
+            6821953,
+            5013833
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "tier-backend",
+          "data-pptx-bounds": "476 162 332 380",
+          "shape_id": 29,
+          "bounds_emu": [
+            4533900,
+            1543050,
+            7696200,
+            5162550
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 30,
+          "bounds_emu": [
+            7791450,
+            3200400,
+            8343900,
+            3200401
+          ],
+          "output_geometry": "preset",
+          "preset": "line",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 31,
+          "bounds_emu": [
+            7796794,
+            3340100,
+            8357606,
+            3604133
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "flow-backend-cloud",
+          "data-pptx-bounds": "810 308 76 68",
+          "shape_id": 32,
+          "bounds_emu": [
+            7791450,
+            3200400,
+            8357606,
+            3604133
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 33,
+          "bounds_emu": [
+            8458200,
+            1543050,
+            11582400,
+            5162550
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 34,
+          "bounds_emu": [
+            8458200,
+            1543050,
+            11582400,
+            2076450
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 35,
+          "bounds_emu": [
+            8651967,
+            1676400,
+            8835990,
+            1905000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 35,
+          "bounds_emu": [
+            8651967,
+            1676400,
+            8835990,
+            1905000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 36,
+          "bounds_emu": [
+            8934450,
+            1676400,
+            9163050,
+            1905000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 36,
+          "bounds_emu": [
+            8934450,
+            1676400,
+            9163050,
+            1905000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 37,
+          "bounds_emu": [
+            9268206,
+            1657350,
+            10568417,
+            2009394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 38,
+          "bounds_emu": [
+            8458200,
+            2076450,
+            11582400,
+            2085975
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 39,
+          "bounds_emu": [
+            8620506,
+            2209800,
+            11018940,
+            2561844
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 40,
+          "bounds_emu": [
+            8620506,
+            2597150,
+            11170973,
+            4396994
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 41,
+          "bounds_emu": [
+            8622792,
+            4749800,
+            10853207,
+            5013833
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "tier-cloud",
+          "data-pptx-bounds": "888 162 328 380",
+          "shape_id": 42,
+          "bounds_emu": [
+            8458200,
+            1543050,
+            11582400,
+            5162550
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 43,
+          "bounds_emu": [
+            609600,
+            5410200,
+            11582400,
+            6210300
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 44,
+          "bounds_emu": [
+            829056,
+            5657850,
+            10246452,
+            6009894
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "arch-summary-bar",
+          "data-pptx-bounds": "64 568 1152 84",
+          "shape_id": 45,
+          "bounds_emu": [
+            609600,
+            5410200,
+            11582400,
+            6210300
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 46,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 47,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 4,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\04_calorie_parity_fix.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 7,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 1,
+        "package_files": 0,
+        "relationships": 1,
+        "animation_targets": 4
+      },
+      "preprocess": [],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3502464,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10896389,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "calorie-parity-matrix",
+          "data-pptx-bounds": "64 158 812 380",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            1504950,
+            8343900,
+            5124450
+          ],
+          "output_geometry": "native-object",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            609600,
+            5334000,
+            8343900,
+            6248400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            810006,
+            5467350,
+            6709704,
+            5819394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            810006,
+            5829300,
+            7960101,
+            6181344
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "met-formula-bar",
+          "data-pptx-bounds": "64 560 812 96",
+          "shape_id": 10,
+          "bounds_emu": [
+            609600,
+            5334000,
+            8343900,
+            6248400
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            8667750,
+            1466850,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "image",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            9182100,
+            1638300,
+            11068050,
+            5867400
+          ],
+          "output_geometry": "picture",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            9182100,
+            1638300,
+            11068050,
+            5867400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            9043141,
+            5949950,
+            11207010,
+            6213983
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "gps-workout-shot",
+          "data-pptx-bounds": "910 154 306 502",
+          "shape_id": 15,
+          "bounds_emu": [
+            8667750,
+            1466850,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 16,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 17,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 5,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\05_gemini_ai_personalization.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 8,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 1,
+        "package_files": 0,
+        "relationships": 1,
+        "animation_targets": 5
+      },
+      "preprocess": [
+        {
+          "action": "expand-use-data-icons",
+          "count": 3
+        },
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3963039,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10598844,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            762000,
+            1841500,
+            850900,
+            1943100
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            673100,
+            1841500,
+            762000,
+            1943100
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            825499,
+            1790700,
+            876299,
+            1879600
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            762000,
+            1714500,
+            850900,
+            1794510
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            647700,
+            1790700,
+            698500,
+            1879600
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            673100,
+            1714500,
+            762000,
+            1885950
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            647700,
+            1714500,
+            876299,
+            1943100
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            1092708,
+            1638300,
+            6851112,
+            2812542
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            609600,
+            2838450,
+            8343900,
+            2847975
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "ai-step-context",
+          "data-pptx-bounds": "64 162 812 146",
+          "shape_id": 15,
+          "bounds_emu": [
+            609600,
+            1638300,
+            8343900,
+            2847975
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            647700,
+            3289300,
+            863599,
+            3492499
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            647700,
+            3289300,
+            863599,
+            3492499
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            1092708,
+            3200400,
+            7020596,
+            4374642
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 18,
+          "bounds_emu": [
+            609600,
+            4400550,
+            8343900,
+            4410075
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "ai-step-model",
+          "data-pptx-bounds": "64 326 812 146",
+          "shape_id": 19,
+          "bounds_emu": [
+            609600,
+            3200400,
+            8343900,
+            4410075
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 20,
+          "bounds_emu": [
+            647700,
+            4851400,
+            876299,
+            4953000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 21,
+          "bounds_emu": [
+            647700,
+            4953000,
+            876299,
+            5054600
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 22,
+          "bounds_emu": [
+            698500,
+            4902200,
+            708025,
+            4911725
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 23,
+          "bounds_emu": [
+            698500,
+            5003799,
+            708025,
+            5013324
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 24,
+          "bounds_emu": [
+            647700,
+            4851400,
+            876299,
+            5054600
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 25,
+          "bounds_emu": [
+            1092708,
+            4762500,
+            6623769,
+            5936742
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 26,
+          "bounds_emu": [
+            609600,
+            6057900,
+            8343900,
+            6067425
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "ai-step-resilience",
+          "data-pptx-bounds": "64 490 812 164",
+          "shape_id": 27,
+          "bounds_emu": [
+            609600,
+            4762500,
+            8343900,
+            6067425
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 28,
+          "bounds_emu": [
+            8667750,
+            1466850,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "image",
+          "decision": "native",
+          "shape_id": 29,
+          "bounds_emu": [
+            9182100,
+            1638300,
+            11068050,
+            5867400
+          ],
+          "output_geometry": "picture",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 30,
+          "bounds_emu": [
+            9182100,
+            1638300,
+            11068050,
+            5867400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 31,
+          "bounds_emu": [
+            8872820,
+            5949950,
+            11377329,
+            6213983
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "profile-telemetry-shot",
+          "data-pptx-bounds": "910 154 306 502",
+          "shape_id": 32,
+          "bounds_emu": [
+            8667750,
+            1466850,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 33,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 34,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 6,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\06_step_history_live_sync.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 8,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 1,
+        "package_files": 0,
+        "relationships": 1,
+        "animation_targets": 5
+      },
+      "preprocess": [
+        {
+          "action": "expand-use-data-icons",
+          "count": 2
+        },
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3044275,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            11133257,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            1466850,
+            3524250,
+            6248400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "image",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            1123950,
+            1638300,
+            3009900,
+            5867400
+          ],
+          "output_geometry": "picture",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            1123950,
+            1638300,
+            3009900,
+            5867400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            1071776,
+            5949950,
+            3062074,
+            6213983
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "step-history-shot",
+          "data-pptx-bounds": "64 154 306 502",
+          "shape_id": 10,
+          "bounds_emu": [
+            609600,
+            1466850,
+            3524250,
+            6248400
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            3945636,
+            1651000,
+            9831059,
+            2296414
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            3953256,
+            2305050,
+            10356543,
+            2657094
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            3962400,
+            2838450,
+            11582400,
+            2847975
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "sync-kpi-hero",
+          "data-pptx-bounds": "416 162 800 148",
+          "shape_id": 14,
+          "bounds_emu": [
+            3945636,
+            1651000,
+            11582400,
+            2847975
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            4000500,
+            3289300,
+            4229099,
+            3492499
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            4000500,
+            3289300,
+            4229099,
+            3492499
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            4426458,
+            3200400,
+            9882896,
+            4374642
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            3962400,
+            4419600,
+            11582400,
+            4429125
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "sync-today-pull",
+          "data-pptx-bounds": "416 326 800 148",
+          "shape_id": 18,
+          "bounds_emu": [
+            3962400,
+            3200400,
+            11582400,
+            4429125
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 19,
+          "bounds_emu": [
+            4000500,
+            4838700,
+            4229099,
+            5067299
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 20,
+          "bounds_emu": [
+            4114800,
+            4889500,
+            4152900,
+            4991100
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 21,
+          "bounds_emu": [
+            4000500,
+            4838700,
+            4229099,
+            5067299
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 22,
+          "bounds_emu": [
+            4426458,
+            4762500,
+            10584340,
+            5936742
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 23,
+          "bounds_emu": [
+            3962400,
+            6076950,
+            11582400,
+            6086475
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "sync-hardware-notes",
+          "data-pptx-bounds": "416 490 800 164",
+          "shape_id": 24,
+          "bounds_emu": [
+            3962400,
+            4762500,
+            11582400,
+            6086475
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 25,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 26,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 7,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\07_new_screens_and_ux.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 9,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 0,
+        "relationships": 0,
+        "animation_targets": 5
+      },
+      "preprocess": [
+        {
+          "action": "expand-use-data-icons",
+          "count": 4
+        },
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3729474,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10072510,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            1485900,
+            5905500,
+            3352800
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            852488,
+            1720850,
+            1041401,
+            1898651
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            852488,
+            1720850,
+            1041401,
+            1898651
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            1191006,
+            1657350,
+            4238681,
+            2009394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            819150,
+            2095500,
+            5695950,
+            2105025
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            810006,
+            2159000,
+            4586478,
+            3234944
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "pillar-ai",
+          "data-pptx-bounds": "64 156 556 196",
+          "shape_id": 11,
+          "bounds_emu": [
+            609600,
+            1485900,
+            5905500,
+            3352800
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            6286500,
+            1485900,
+            11582400,
+            3352800
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            6584950,
+            1909763,
+            6673850,
+            1919288
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            6629400,
+            1865313,
+            6638925,
+            1909763
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            6573838,
+            1720850,
+            6684963,
+            1730375
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            6573838,
+            1720850,
+            6684963,
+            1865313
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            6529388,
+            1754188,
+            6573838,
+            1798638
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 18,
+          "bounds_emu": [
+            6684963,
+            1754188,
+            6729413,
+            1798638
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 19,
+          "bounds_emu": [
+            6529388,
+            1720850,
+            6729413,
+            1919288
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 20,
+          "bounds_emu": [
+            6867906,
+            1657350,
+            10034385,
+            2009394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 21,
+          "bounds_emu": [
+            6496050,
+            2095500,
+            11372850,
+            2105025
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 22,
+          "bounds_emu": [
+            6486906,
+            2159000,
+            10336439,
+            3234944
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "pillar-social",
+          "data-pptx-bounds": "660 156 556 196",
+          "shape_id": 23,
+          "bounds_emu": [
+            6286500,
+            1485900,
+            11582400,
+            3352800
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 24,
+          "bounds_emu": [
+            609600,
+            3543300,
+            5905500,
+            5410200
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 25,
+          "bounds_emu": [
+            852488,
+            3778250,
+            1052514,
+            3956051
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 26,
+          "bounds_emu": [
+            919163,
+            3778250,
+            928688,
+            3922713
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 27,
+          "bounds_emu": [
+            985838,
+            3811588,
+            995363,
+            3956051
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 28,
+          "bounds_emu": [
+            852488,
+            3778250,
+            1052514,
+            3956051
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 29,
+          "bounds_emu": [
+            1191006,
+            3714750,
+            4735581,
+            4066794
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 30,
+          "bounds_emu": [
+            819150,
+            4152900,
+            5695950,
+            4162425
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 31,
+          "bounds_emu": [
+            810006,
+            4216400,
+            4430070,
+            5292344
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "pillar-discovery",
+          "data-pptx-bounds": "64 372 556 196",
+          "shape_id": 32,
+          "bounds_emu": [
+            609600,
+            3543300,
+            5905500,
+            5410200
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 33,
+          "bounds_emu": [
+            6286500,
+            3543300,
+            11582400,
+            5410200
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 34,
+          "bounds_emu": [
+            6524509,
+            3762259,
+            6734291,
+            3972041
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 35,
+          "bounds_emu": [
+            6596063,
+            3833813,
+            6662738,
+            3900488
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 36,
+          "bounds_emu": [
+            6524509,
+            3762259,
+            6734291,
+            3972041
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 37,
+          "bounds_emu": [
+            6867906,
+            3714750,
+            10193335,
+            4066794
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 38,
+          "bounds_emu": [
+            6496050,
+            4152900,
+            11372850,
+            4162425
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 39,
+          "bounds_emu": [
+            6486906,
+            4216400,
+            10197541,
+            5292344
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "pillar-system",
+          "data-pptx-bounds": "660 372 556 196",
+          "shape_id": 40,
+          "bounds_emu": [
+            6286500,
+            3543300,
+            11582400,
+            5410200
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 41,
+          "bounds_emu": [
+            609600,
+            5600700,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 42,
+          "bounds_emu": [
+            829056,
+            5772150,
+            9399417,
+            6124194
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "nav-summary",
+          "data-pptx-bounds": "64 588 1152 68",
+          "shape_id": 43,
+          "bounds_emu": [
+            609600,
+            5600700,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 44,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 45,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 8,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\08_cloud_security_dx.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 7,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 0,
+        "relationships": 0,
+        "animation_targets": 3
+      },
+      "preprocess": [
+        {
+          "action": "expand-use-data-icons",
+          "count": 2
+        },
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            4389653,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10335001,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            642411,
+            1676400,
+            881588,
+            1904999
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 6,
+          "bounds_emu": [
+            642411,
+            1676400,
+            881588,
+            1904999
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            1035558,
+            1574800,
+            4875992,
+            2044192
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            609600,
+            2114550,
+            5791200,
+            2124075
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            600456,
+            2362200,
+            4562094,
+            3361944
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            600456,
+            3524250,
+            4963950,
+            4523994
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            600456,
+            4686300,
+            5009556,
+            5686044
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "security-col",
+          "data-pptx-bounds": "64 166 544 484",
+          "shape_id": 12,
+          "bounds_emu": [
+            600456,
+            1574800,
+            5791200,
+            5686044
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "id": "col-divider",
+          "data-pptx-role": "decoration",
+          "shape_id": 13,
+          "bounds_emu": [
+            6096000,
+            1581150,
+            6105525,
+            6153150
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            6464300,
+            1841499,
+            6515100,
+            1892299
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            6464300,
+            1689100,
+            6515100,
+            1739900
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            6591300,
+            1689100,
+            6642100,
+            1739900
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 17,
+          "bounds_emu": [
+            6489700,
+            1739900,
+            6499225,
+            1841500
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 18,
+          "bounds_emu": [
+            6515100,
+            1778000,
+            6616700,
+            1866900
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "path",
+          "decision": "native",
+          "shape_id": 19,
+          "bounds_emu": [
+            6578600,
+            1778000,
+            6654800,
+            1816100
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "shape_id": 20,
+          "bounds_emu": [
+            6464300,
+            1689100,
+            6654800,
+            1892299
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 21,
+          "bounds_emu": [
+            6826758,
+            1574800,
+            10606372,
+            2044192
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 22,
+          "bounds_emu": [
+            6400800,
+            2114550,
+            11582400,
+            2124075
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 23,
+          "bounds_emu": [
+            6391656,
+            2362200,
+            10146594,
+            3361944
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 24,
+          "bounds_emu": [
+            6391656,
+            3524250,
+            10648988,
+            4523994
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 25,
+          "bounds_emu": [
+            6391656,
+            4686300,
+            10409575,
+            5686044
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "dx-col",
+          "data-pptx-bounds": "672 166 544 484",
+          "shape_id": 26,
+          "bounds_emu": [
+            6391656,
+            1574800,
+            11582400,
+            5686044
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 27,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 28,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 9,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\09_quality_verification.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 6,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 3,
+        "relationships": 1,
+        "animation_targets": 3
+      },
+      "preprocess": [
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3853023,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            10382330,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "qa-suite-bars",
+          "data-pptx-bounds": "64 156 1152 380",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            1485900,
+            11582400,
+            5105400
+          ],
+          "output_geometry": "native-object",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 7,
+          "bounds_emu": [
+            609600,
+            5257800,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            978408,
+            5429250,
+            2358055,
+            6222492
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            3352800,
+            5410200,
+            3362325,
+            6096000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            3721608,
+            5429250,
+            5472373,
+            6222492
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            6096000,
+            5410200,
+            6105525,
+            6096000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            6464808,
+            5429250,
+            8443568,
+            6222492
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 13,
+          "bounds_emu": [
+            8839200,
+            5410200,
+            8848725,
+            6096000
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            9208008,
+            5429250,
+            10754885,
+            6222492
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "qa-live-probes",
+          "data-pptx-bounds": "64 552 1152 104",
+          "shape_id": 15,
+          "bounds_emu": [
+            609600,
+            5257800,
+            11582400,
+            6248400
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 16,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 17,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 10,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\10_production_roadmap.svg",
+      "page_role": "content",
+      "summary": {
+        "converted": 5,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 0,
+        "relationships": 0,
+        "animation_targets": 2
+      },
+      "preprocess": [],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "eyebrow",
+          "data-pptx-role": "header",
+          "shape_id": 2,
+          "bounds_emu": [
+            602742,
+            311150,
+            3354951,
+            575183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            592836,
+            660400,
+            11075611,
+            1305814
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            609600,
+            1257300,
+            11582400,
+            1266825
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "slide-title",
+          "data-pptx-bounds": "64 64 1152 72",
+          "shape_id": 5,
+          "bounds_emu": [
+            592836,
+            660400,
+            11582400,
+            1305814
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "release-checklist-table",
+          "data-pptx-bounds": "64 162 1152 468",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            1543050,
+            11582400,
+            6000750
+          ],
+          "output_geometry": "native-object",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "footer-team",
+          "data-pptx-role": "footer",
+          "shape_id": 7,
+          "bounds_emu": [
+            602742,
+            6407150,
+            4161669,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 8,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    },
+    {
+      "slide_num": 11,
+      "svg": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\11_closing_takeaway.svg",
+      "page_role": "ending",
+      "summary": {
+        "converted": 7,
+        "skipped": 0,
+        "promoted_backgrounds": 1,
+        "media_files": 0,
+        "package_files": 0,
+        "relationships": 0,
+        "animation_targets": 3
+      },
+      "preprocess": [
+        {
+          "action": "flatten-positional-tspans",
+          "text_flow": "preserve",
+          "merge_paragraphs": true
+        }
+      ],
+      "events": [
+        {
+          "tag": "rect",
+          "decision": "native-background",
+          "reason": "promoted-full-canvas-rect-to-bgPr"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "id": "top-accent",
+          "data-pptx-role": "decoration",
+          "shape_id": 2,
+          "bounds_emu": [
+            0,
+            0,
+            12192000,
+            38100
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 3,
+          "bounds_emu": [
+            602742,
+            844550,
+            2788864,
+            1108583
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 4,
+          "bounds_emu": [
+            590550,
+            1206500,
+            9401160,
+            2616200
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "closing-headline",
+          "data-pptx-bounds": "64 80 1152 190",
+          "shape_id": 5,
+          "bounds_emu": [
+            590550,
+            844550,
+            9401160,
+            2616200
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "id": "closing-rule",
+          "data-pptx-role": "decoration",
+          "shape_id": 6,
+          "bounds_emu": [
+            609600,
+            2724150,
+            11582400,
+            2733675
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "id": "closing-rule-accent",
+          "data-pptx-role": "decoration",
+          "shape_id": 7,
+          "bounds_emu": [
+            609600,
+            2714625,
+            1295400,
+            2743200
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 8,
+          "bounds_emu": [
+            590550,
+            3327400,
+            3233402,
+            4927600
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 9,
+          "bounds_emu": [
+            4114800,
+            3086100,
+            4124325,
+            4591050
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 10,
+          "bounds_emu": [
+            4438650,
+            3327400,
+            7439315,
+            4927600
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "line",
+          "decision": "native",
+          "shape_id": 11,
+          "bounds_emu": [
+            7962900,
+            3086100,
+            7972425,
+            4591050
+          ],
+          "output_geometry": "custom",
+          "fidelity": "visual-only",
+          "geometry_source": "svg-authored"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 12,
+          "bounds_emu": [
+            8286750,
+            3327400,
+            11241443,
+            4927600
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "closing-pillars",
+          "data-pptx-bounds": "64 316 1152 184",
+          "shape_id": 13,
+          "bounds_emu": [
+            590550,
+            3086100,
+            11241443,
+            4927600
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "rect",
+          "decision": "native",
+          "shape_id": 14,
+          "bounds_emu": [
+            609600,
+            5029200,
+            11582400,
+            6210300
+          ],
+          "output_geometry": "preset",
+          "preset": "roundRect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 15,
+          "bounds_emu": [
+            902208,
+            5213350,
+            7273602,
+            6063742
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "shape_id": 16,
+          "bounds_emu": [
+            8567765,
+            5467350,
+            11286744,
+            5819394
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        },
+        {
+          "tag": "g",
+          "decision": "native",
+          "id": "closing-team",
+          "data-pptx-bounds": "64 528 1152 124",
+          "shape_id": 17,
+          "bounds_emu": [
+            609600,
+            5029200,
+            11582400,
+            6210300
+          ],
+          "output_geometry": "group",
+          "fidelity": "visual-only"
+        },
+        {
+          "tag": "text",
+          "decision": "native",
+          "id": "page-num",
+          "data-pptx-role": "page-number",
+          "shape_id": 18,
+          "bounds_emu": [
+            11013266,
+            6407150,
+            11589258,
+            6671183
+          ],
+          "output_geometry": "preset",
+          "preset": "rect",
+          "fidelity": "native-normalized"
+        }
+      ],
+      "motion": {
+        "carrier": "direct",
+        "logical_count": 1,
+        "effect": "fade",
+        "effect_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+        "fallback_effect": null,
+        "fallback_effect_namespace": null,
+        "duration_ms": 400,
+        "speed": null,
+        "advance_on_click": true,
+        "advance_after_ms": null,
+        "effect_attributes": {},
+        "canonical_effect": "fade",
+        "effect_options": {
+          "style": "smoothly"
+        },
+        "sound_relationship_id": null,
+        "sound_name": null,
+        "fallback_sound_relationship_id": null,
+        "fallback_sound_name": null
+      },
+      "animation": {
+        "timing_count": 0,
+        "trigger": null,
+        "rows": [],
+        "audio_target_ids": []
+      }
+    }
+  ]
+}

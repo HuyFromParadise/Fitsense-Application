@@ -58,7 +58,7 @@ public class AiService {
                 .listSessions(authUser, null, PageRequest.of(0, 3))
                 .items();
 
-        int stepTarget = activeStepTarget(activeGoals);
+        int stepTarget = activeStepTarget(activeGoals, user.fitnessLevel());
         AiChatResponse.MetricsSnapshot snapshot = AiChatResponse.MetricsSnapshot.builder()
                 .todaySteps(today.steps())
                 .todayDistanceKm(round2(today.distanceM() / 1000.0))
@@ -101,7 +101,7 @@ public class AiService {
                 ? exPage.items()
                 : List.of();
 
-        int dailyTarget = activeStepTarget(activeGoals);
+        int dailyTarget = activeStepTarget(activeGoals, user.fitnessLevel());
         long totalPeriodDays = ChronoUnit.DAYS.between(analytics.periodStart(), analytics.periodEnd()) + 1;
         LocalDate today = LocalDate.now(clock);
         long elapsedDays = Math.max(1L, Math.min(totalPeriodDays,
@@ -186,20 +186,21 @@ public class AiService {
                             predictionPct, dominantSportVi(dominantSport), minTarget));
         }
 
-        double recTarget = computeRecommendedDailySteps(currentPace, dailyTarget);
+        double recTarget = computeRecommendedDailySteps(currentPace, dailyTarget, user.fitnessLevel());
+        String levelVi = fitnessLevelLabelVi(user.fitnessLevel());
         String reason;
         if (currentPace >= dailyTarget) {
             reason = String.format(Locale.US,
-                    "Nhịp trung bình %.0f bước/ngày đang vượt mốc %d; nâng lên %.0f bước/ngày để bứt phá sức bền.",
-                    currentPace, dailyTarget, recTarget);
+                    "Với mức %s, nhịp %.0f bước/ngày đang vượt mốc %d; nâng lên %.0f bước/ngày để tối ưu tiến bộ.",
+                    levelVi, currentPace, dailyTarget, recTarget);
         } else if (recentExercises.isEmpty()) {
             reason = String.format(Locale.US,
-                    "Chưa có buổi tập GPS gần đây — giữ mục tiêu %.0f bước/ngày vừa sức để xây chuỗi thói quen ổn định.",
-                    recTarget);
+                    "Phù hợp mức %s: chưa có buổi GPS gần đây — duy trì %.0f bước/ngày kèm %s.",
+                    levelVi, recTarget, fitnessLevelWorkoutPlanVi(user.fitnessLevel()));
         } else {
             reason = String.format(Locale.US,
-                    "Kết hợp %s cùng mục tiêu %.0f bước/ngày phù hợp nhịp thực tế hiện tại (%.0f bước/ngày).",
-                    dominantSportVi(dominantSport), recTarget, currentPace);
+                    "Mức %s kết hợp %s cùng mục tiêu %.0f bước/ngày phù hợp nhịp thực tế (%.0f bước/ngày).",
+                    levelVi, dominantSportVi(dominantSport), recTarget, currentPace);
         }
         return new RecommendationPlan(GoalType.DAILY_STEPS, recTarget, reason);
     }
@@ -222,16 +223,17 @@ public class AiService {
         return """
                 Bạn là FitSense AI Coach — huấn luyện viên sức khỏe cá nhân thân thiện, ngắn gọn (tối đa 5 câu tiếng Việt).
                 Dữ liệu thật của người dùng:
-                - Tên: %s | BMI: %s | Mức độ: %s
+                - Tên: %s | BMI: %s | Mức độ: %s (%s)
                 - Hôm nay: %d bước / mục tiêu %d bước (%.2f km, %.0f kcal, %d phút vận động)
                 - Buổi tập gần đây:
                 %s
                 Câu hỏi người dùng: "%s"
-                Hãy trả lời thực tế, bám sát đúng các con số trên, không bịa số liệu khác.
+                Hãy trả lời thực tế, đúng cấp độ vận động của người tập và bám sát đúng các con số trên, không bịa số liệu khác.
                 """.formatted(
                 user.displayName() != null ? user.displayName() : "Bạn",
                 user.bmi() != null ? user.bmi() : "chưa có",
-                user.fitnessLevel() != null ? user.fitnessLevel() : "chưa rõ",
+                fitnessLevelLabelVi(user.fitnessLevel()),
+                fitnessLevelWorkoutPlanVi(user.fitnessLevel()),
                 today.steps(),
                 stepTarget,
                 today.distanceM() / 1000.0,
@@ -280,14 +282,15 @@ public class AiService {
         }
 
         String recentLine = recentExercises.isEmpty()
-                ? "Bạn chưa ghi buổi tập GPS nào gần đây — thử mở tab Tập luyện cho một buổi đi bộ 20 phút."
+                ? "Bạn chưa ghi buổi tập GPS nào gần đây — thử mở tab Tập luyện theo chế độ: " + fitnessLevelWorkoutPlanVi(user.fitnessLevel()) + "."
                 : String.format(Locale.US, "Buổi gần nhất của bạn là %s (%.2f km).",
                 recentExercises.get(0).type(),
                 recentExercises.get(0).metrics() != null ? recentExercises.get(0).metrics().distanceM() / 1000.0 : 0.0);
 
         return String.format(Locale.US,
-                "Tổng quan hôm nay: %d/%d bước (%.0f kcal). %s Gợi ý 3 ngày tới: xen kẽ 1 ngày đi bộ nhanh 30 phút, 1 ngày chạy nhẹ hoặc đạp xe, và 1 ngày vận động phục hồi.",
-                today.steps(), stepTarget, today.calories(), recentLine);
+                "Tổng quan hôm nay (%s): %d/%d bước (%.0f kcal). %s Chế độ khuyến nghị cho cấp độ của bạn: %s.",
+                fitnessLevelLabelVi(user.fitnessLevel()), today.steps(), stepTarget, today.calories(),
+                recentLine, fitnessLevelWorkoutPlanVi(user.fitnessLevel()));
     }
 
     private String buildInsightsPrompt(
@@ -318,7 +321,8 @@ public class AiService {
         StringBuilder goalsSb = new StringBuilder();
         for (GoalResponse g : activeGoals) {
             if (g.enabled()) {
-                goalsSb.append(String.format(Locale.US, "%s=%.0f; ", g.type().name(), g.targetValue()));
+                String sportScope = g.exerciseType() != null ? " (" + dominantSportVi(g.exerciseType().name()) + ")" : "";
+                goalsSb.append(String.format(Locale.US, "%s%s=%.0f; ", g.type().name(), sportScope, g.targetValue()));
             }
         }
 
@@ -497,13 +501,22 @@ public class AiService {
             double recTarget
     ) {
         List<String> tips = new java.util.ArrayList<>();
+        String level = normalizeFitnessLevel(user.fitnessLevel());
         if (recentExercises.isEmpty()) {
-            tips.add("Thử bắt đầu 2 buổi đi bộ ngoài trời 20 phút ở tab Tập luyện để FitSense phân tích nhịp tim & pace.");
+            tips.add("Chế độ " + fitnessLevelLabelVi(level) + ": thử bắt đầu với " + fitnessLevelWorkoutPlanVi(level) + " ở tab Tập luyện.");
         } else {
             String sport = resolveDominantSport(recentExercises);
-            tips.add(String.format(Locale.US,
-                    "Duy trì lịch %s hiện tại (%d buổi) và bổ sung 5 phút giãn cơ sau khi hoàn thành.",
-                    dominantSportVi(sport), recentExercises.size()));
+            tips.add(switch (level) {
+                case "beginner" -> String.format(Locale.US,
+                        "Cấp 1 (Mới bắt đầu): giữ đều %d buổi %s nhẹ nhàng 20–25 phút, ưu tiên bảo vệ khớp.",
+                        recentExercises.size(), dominantSportVi(sport));
+                case "advanced" -> String.format(Locale.US,
+                        "Cấp 3 (Nâng cao): từ nền %d buổi %s, có thể xen 1 buổi chạy tempo hoặc đạp xe 45–60 phút để tăng ngưỡng tim mạch.",
+                        recentExercises.size(), dominantSportVi(sport));
+                default -> String.format(Locale.US,
+                        "Cấp 2 (Trung bình): duy trì %d buổi %s 30–40 phút/buổi và giãn cơ 5 phút sau khi kết thúc.",
+                        recentExercises.size(), dominantSportVi(sport));
+            });
         }
 
         if (user.bmi() != null && user.bmi() >= 25.0) {
@@ -515,15 +528,23 @@ public class AiService {
                     "Với BMI %.1f, tránh tập sức bền quá sức; bổ sung đủ đạm và giữ buổi tập vừa phải.",
                     user.bmi()));
         } else {
-            tips.add(String.format(Locale.US,
-                    "Nhịp trung bình %.0f bước/ngày rất ổn; thêm 10 phút đi bộ sau bữa tối giúp vượt ngưỡng đều đặn.",
-                    analytics.averageStepsPerDay()));
+            tips.add(switch (level) {
+                case "beginner" -> String.format(Locale.US,
+                        "Nhịp %.0f bước/ngày đang khởi đầu tốt; đi bộ thêm 10 phút sau bữa ăn để chạm mốc 6.000 bước nhẹ nhàng.",
+                        analytics.averageStepsPerDay());
+                case "advanced" -> String.format(Locale.US,
+                        "Nhịp %.0f bước/ngày: giữ cường độ cao 5–6 buổi/tuần và dành 1 ngày phục hồi chủ động.",
+                        analytics.averageStepsPerDay());
+                default -> String.format(Locale.US,
+                        "Nhịp trung bình %.0f bước/ngày rất ổn; thêm 10–15 phút đi bộ nhanh giúp đạt chuẩn 8.500 bước đều đặn.",
+                        analytics.averageStepsPerDay());
+            });
         }
 
         tips.add(switch (recType) {
             case DAILY_CALORIES -> String.format(Locale.US, "Hướng tới tiêu hao %.0f kcal/ngày theo lộ trình đề xuất.", recTarget);
             case WEEKLY_EXERCISE_DURATION -> String.format(Locale.US, "Tích lũy đủ %.0f phút tập GPS trong tuần này.", recTarget);
-            default -> String.format(Locale.US, "Giữ nhịp ổn định %.0f bước/ngày để tối ưu sức bền.", recTarget);
+            default -> String.format(Locale.US, "Giữ nhịp ổn định %.0f bước/ngày theo cấp độ %s.", recTarget, fitnessLevelLabelVi(level));
         });
         return tips;
     }
@@ -548,19 +569,61 @@ public class AiService {
         };
     }
 
-    private int activeStepTarget(List<GoalResponse> activeGoals) {
+    private String normalizeFitnessLevel(String level) {
+        if (level == null) return "intermediate";
+        return switch (level.toLowerCase(Locale.ROOT)) {
+            case "beginner", "advanced" -> level.toLowerCase(Locale.ROOT);
+            default -> "intermediate";
+        };
+    }
+
+    private String fitnessLevelLabelVi(String level) {
+        return switch (normalizeFitnessLevel(level)) {
+            case "beginner" -> "Cấp 1 – Mới bắt đầu";
+            case "advanced" -> "Cấp 3 – Nâng cao";
+            default -> "Cấp 2 – Trung bình";
+        };
+    }
+
+    private String fitnessLevelWorkoutPlanVi(String level) {
+        return switch (normalizeFitnessLevel(level)) {
+            case "beginner" -> "3 buổi/tuần đi bộ nhẹ 20–25 phút (pace 9'00\"–11'00\"/km)";
+            case "advanced" -> "5 buổi/tuần chạy tốc độ / đạp xe 45–60 phút (pace 4'30\"–6'15\"/km)";
+            default -> "4 buổi/tuần đi bộ nhanh hoặc chạy Zone 2 35 phút (pace 6'30\"–8'00\"/km)";
+        };
+    }
+
+    private int defaultStepGoalForLevel(String fitnessLevel) {
+        if (fitnessLevel == null) {
+            return DEFAULT_STEP_GOAL;
+        }
+        return switch (fitnessLevel.toLowerCase(Locale.ROOT)) {
+            case "beginner" -> 6000;
+            case "intermediate" -> 8500;
+            case "advanced" -> 12000;
+            default -> DEFAULT_STEP_GOAL;
+        };
+    }
+
+    private int activeStepTarget(List<GoalResponse> activeGoals, String fitnessLevel) {
         return activeGoals.stream()
                 .filter(g -> g.enabled() && g.type() == GoalType.DAILY_STEPS && g.targetValue() > 0)
                 .mapToInt(g -> (int) Math.round(g.targetValue()))
                 .findFirst()
-                .orElse(DEFAULT_STEP_GOAL);
+                .orElse(defaultStepGoalForLevel(fitnessLevel));
     }
 
-    private double computeRecommendedDailySteps(double currentPace, int currentTarget) {
+    private double computeRecommendedDailySteps(double currentPace, int currentTarget, String fitnessLevel) {
+        int floor = switch (normalizeFitnessLevel(fitnessLevel)) {
+            case "beginner" -> 4500;
+            case "advanced" -> 9000;
+            default -> 6000;
+        };
         if (currentPace <= 0) {
-            return Math.max(4000, currentTarget);
+            return Math.max(floor, currentTarget);
         }
-        double raw = currentPace >= currentTarget ? currentTarget * 1.1 : Math.max(4000, currentPace * 1.15);
+        double growth = "advanced".equals(normalizeFitnessLevel(fitnessLevel)) ? 1.12 : 1.08;
+        double raw = currentPace >= currentTarget ? currentTarget * 1.1 : Math.max(floor, currentPace * growth);
         return Math.min(20000, Math.round(raw / 500.0) * 500.0);
     }
 

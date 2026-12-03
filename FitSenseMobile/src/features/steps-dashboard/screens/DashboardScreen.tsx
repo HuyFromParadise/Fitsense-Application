@@ -1,8 +1,8 @@
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useIsFocused, useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Activity, Bell, Bot, CalendarDays, ChevronRight, Cpu, Target, Trophy } from 'lucide-react-native';
-import React, { memo, useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Activity, Bell, Bot, CalendarDays, ChevronRight, Cpu, Trophy } from 'lucide-react-native';
+import React, { memo, useCallback, useEffect, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { MainTabParamList, RootStackParamList } from '../../../app/navigation/types';
@@ -10,9 +10,13 @@ import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Button, Card, SyncStatusPill } from '../../../components/common';
 import { Exercise } from '../../../services/native';
 import { syncManager } from '../../../services/sync';
+import { formatDistanceByUnit, useSettingsStore } from '../../../stores/useSettingsStore';
 import { useSyncStatus } from '../../../stores/useSyncStatus';
+import { useTodayActivity } from '../../../stores/useTodayActivity';
 import { tabularNums } from '../../../theme';
 import type { ExerciseActiveSession } from '../../../types/native-interface';
+import { useGoals } from '../../goals/useGoals';
+import { getFitnessLevelSpec } from '../../profile/fitnessLevels';
 import { useProfile } from '../../profile/useProfile';
 import { StepHeroCounter } from '../components/StepHeroCounter';
 
@@ -57,8 +61,16 @@ export function DashboardScreen() {
   const rootNavigation = useNavigation<NavigationProp<RootStackParamList>>();
   const isFocused = useIsFocused();
 
-  const { profile } = useProfile();
+  const { profile, refresh: refreshProfile } = useProfile();
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
+  const { list: goalsQuery } = useGoals();
+  const levelSpec = getFitnessLevelSpec(profile?.fitnessLevel);
+  const activeDailyGoal = goalsQuery.data?.find(
+    goal => goal.type === 'DAILY_STEPS' && goal.enabled,
+  )?.targetValue;
+  const dailyStepGoal = activeDailyGoal ?? levelSpec.dailyStepGoal;
 
+  const [refreshing, setRefreshing] = useState(false);
   const [activeSession, setActiveSession] = useState<ExerciseActiveSession | null>(null);
   useEffect(() => {
     if (!isFocused) return;
@@ -67,13 +79,80 @@ export function DashboardScreen() {
       .catch(() => setActiveSession(null));
   }, [isFocused]);
 
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await Promise.allSettled([
+        refreshProfile(),
+        useTodayActivity.getState().refresh(),
+        goalsQuery.refetch(),
+        Exercise.getActiveSession()
+          .then(setActiveSession)
+          .catch(() => setActiveSession(null)),
+        syncManager.retryFailed().catch(() => {}),
+      ]);
+    } finally {
+      setRefreshing(false);
+    }
+  }, [refreshProfile, goalsQuery]);
+
   const greeting = profile?.displayName
     ? `Xin chào, ${profile.displayName}`
     : 'Hoạt động hôm nay';
   const dateLabel = todayDateFormatter.format(new Date());
 
+  const quickShortcuts: Array<{
+    key: string;
+    title: string;
+    subtitle: string;
+    accessibilityLabel: string;
+    icon: React.ReactNode;
+    onPress: () => void;
+  }> = [
+    {
+      key: 'ai-coach',
+      title: 'AI Coach',
+      subtitle: 'Hỏi đáp & lộ trình tập Gemini',
+      accessibilityLabel: 'Mở FitSense AI Coach',
+      icon: <Bot size={16} color={colors.primary} strokeWidth={2} />,
+      onPress: () => rootNavigation.navigate('AiCoachChat'),
+    },
+    {
+      key: 'step-history',
+      title: 'Nhật ký bước hàng ngày',
+      subtitle: 'Số bước, calo và % mục tiêu từng ngày',
+      accessibilityLabel: 'Mở nhật ký bước chân',
+      icon: <CalendarDays size={16} color={colors.primary} strokeWidth={2} />,
+      onPress: () => rootNavigation.navigate('StepHistory'),
+    },
+    {
+      key: 'challenges',
+      title: 'Thử thách',
+      subtitle: 'Đua top bước chân realtime',
+      accessibilityLabel: 'Mở thử thách cộng đồng',
+      icon: <Trophy size={16} color={colors.primary} strokeWidth={2} />,
+      onPress: () => rootNavigation.navigate('ChallengesList'),
+    },
+    {
+      key: 'sensor-monitor',
+      title: 'Sensor Monitor',
+      subtitle: 'Cảm biến gia tốc & con quay',
+      accessibilityLabel: 'Mở Sensor Monitor',
+      icon: <Cpu size={16} color={colors.primary} strokeWidth={2} />,
+      onPress: () => rootNavigation.navigate('SensorMonitor'),
+    },
+  ];
+
   return (
     <ScrollView
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={handleRefresh}
+          tintColor={colors.primary}
+          colors={[colors.primary]}
+        />
+      }
       contentContainerStyle={{
         padding: spacing.lg,
         paddingTop: insets.top + spacing.lg,
@@ -97,9 +176,10 @@ export function DashboardScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Mở hộp thư thông báo"
+            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
             onPress={() => rootNavigation.navigate('NotificationsInbox')}
             style={({ pressed }) => [
-              styles.iconBadgeSmall,
+              styles.bellButton,
               {
                 backgroundColor: colors.surface,
                 borderColor: colors.border,
@@ -108,14 +188,14 @@ export function DashboardScreen() {
                 opacity: pressed ? 0.8 : 1,
               },
             ]}>
-            <Bell size={16} color={colors.primary} strokeWidth={2.2} />
+            <Bell size={18} color={colors.primary} strokeWidth={2.2} />
           </Pressable>
         </View>
       </View>
 
       <SyncErrorBanner />
 
-      <StepHeroCounter profile={profile} />
+      <StepHeroCounter profile={profile} dailyGoalSteps={dailyStepGoal} />
 
       <Card style={{ gap: spacing.md }}>
         <View style={[styles.cardTitleRow, { gap: spacing.sm }]}>
@@ -135,8 +215,8 @@ export function DashboardScreen() {
             </Text>
             <Text style={[typography.caption, tabularNums, { color: colors.textMuted }]}>
               {activeSession
-                ? `Đang tập ${activeSession.type} · ${Math.round(activeSession.distanceM)} m`
-                : 'Bắt đầu một buổi chạy hoặc đi bộ để ghi lộ trình.'}
+                ? `Đang tập ${activeSession.type} · ${formatDistanceByUnit(activeSession.distanceM, distanceUnit)}`
+                : `${levelSpec.tierBadge} · ${levelSpec.recommendedModeTitle} (${levelSpec.recommendedDurationMin}p)`}
             </Text>
           </View>
         </View>
@@ -147,158 +227,43 @@ export function DashboardScreen() {
         />
       </Card>
 
-      <View style={[styles.quickRow, { gap: spacing.sm }]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Mở mục tiêu"
-          onPress={() => navigation.navigate('Goals')}
-          style={({ pressed }) => [
-            styles.flex,
-            { opacity: pressed ? 0.85 : 1 },
-          ]}>
-          <Card style={[styles.quickCard, { gap: spacing.sm }]}>
-            <View style={styles.quickHeader}>
-              <View
-                style={[
-                  styles.iconBadgeSmall,
-                  {
-                    backgroundColor: colors.primaryMuted,
-                    borderRadius: radius.sm,
-                  },
-                ]}>
-                <Target size={16} color={colors.primary} strokeWidth={2} />
-              </View>
-              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2} />
-            </View>
-            <Text style={[typography.label, { color: colors.text }]}>
-              Mục tiêu
-            </Text>
-            <Text numberOfLines={2} style={[typography.caption, { color: colors.textMuted }]}>
-              Theo dõi chỉ tiêu ngày & tuần
-            </Text>
-          </Card>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Mở Sensor Monitor"
-          onPress={() => rootNavigation.navigate('SensorMonitor')}
-          style={({ pressed }) => [
-            styles.flex,
-            { opacity: pressed ? 0.85 : 1 },
-          ]}>
-          <Card style={[styles.quickCard, { gap: spacing.sm }]}>
-            <View style={styles.quickHeader}>
-              <View
-                style={[
-                  styles.iconBadgeSmall,
-                  {
-                    backgroundColor: colors.primaryMuted,
-                    borderRadius: radius.sm,
-                  },
-                ]}>
-                <Cpu size={16} color={colors.primary} strokeWidth={2} />
-              </View>
-              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2} />
-            </View>
-            <Text style={[typography.label, { color: colors.text }]}>
-              Sensor Monitor
-            </Text>
-            <Text numberOfLines={2} style={[typography.caption, { color: colors.textMuted }]}>
-              Cảm biến gia tốc & con quay
-            </Text>
-          </Card>
-        </Pressable>
-      </View>
-
-      <View style={[styles.quickRow, { gap: spacing.sm }]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Mở FitSense AI Coach"
-          onPress={() => rootNavigation.navigate('AiCoachChat')}
-          style={({ pressed }) => [
-            styles.flex,
-            { opacity: pressed ? 0.85 : 1 },
-          ]}>
-          <Card style={[styles.quickCard, { gap: spacing.sm }]}>
-            <View style={styles.quickHeader}>
-              <View
-                style={[
-                  styles.iconBadgeSmall,
-                  {
-                    backgroundColor: colors.primaryMuted,
-                    borderRadius: radius.sm,
-                  },
-                ]}>
-                <Bot size={16} color={colors.primary} strokeWidth={2} />
-              </View>
-              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2} />
-            </View>
-            <Text style={[typography.label, { color: colors.text }]}>
-              AI Coach
-            </Text>
-            <Text numberOfLines={2} style={[typography.caption, { color: colors.textMuted }]}>
-              Hỏi đáp & lộ trình tập Gemini
-            </Text>
-          </Card>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Mở thử thách cộng đồng"
-          onPress={() => rootNavigation.navigate('ChallengesList')}
-          style={({ pressed }) => [
-            styles.flex,
-            { opacity: pressed ? 0.85 : 1 },
-          ]}>
-          <Card style={[styles.quickCard, { gap: spacing.sm }]}>
-            <View style={styles.quickHeader}>
-              <View
-                style={[
-                  styles.iconBadgeSmall,
-                  {
-                    backgroundColor: colors.primaryMuted,
-                    borderRadius: radius.sm,
-                  },
-                ]}>
-                <Trophy size={16} color={colors.primary} strokeWidth={2} />
-              </View>
-              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2} />
-            </View>
-            <Text style={[typography.label, { color: colors.text }]}>
-              Thử thách
-            </Text>
-            <Text numberOfLines={2} style={[typography.caption, { color: colors.textMuted }]}>
-              Đua top bước chân realtime
-            </Text>
-          </Card>
-        </Pressable>
-      </View>
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Mở nhật ký bước chân"
-        onPress={() => rootNavigation.navigate('StepHistory')}
-        style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }]}>
-        <Card style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <View style={[styles.cardTitleRow, { gap: spacing.sm, flex: 1 }]}>
+      <Card style={styles.shortcutGroupCard}>
+        {quickShortcuts.map((item, index) => (
+          <Pressable
+            key={item.key}
+            accessibilityRole="button"
+            accessibilityLabel={item.accessibilityLabel}
+            onPress={item.onPress}
+            style={({ pressed }) => [
+              styles.shortcutRow,
+              {
+                paddingHorizontal: spacing.md,
+                paddingVertical: spacing.sm,
+                borderTopWidth: index > 0 ? StyleSheet.hairlineWidth : 0,
+                borderTopColor: colors.border,
+                opacity: pressed ? 0.75 : 1,
+              },
+            ]}>
             <View
               style={[
                 styles.iconBadgeSmall,
-                { backgroundColor: colors.primaryMuted, borderRadius: radius.sm },
+                {
+                  backgroundColor: colors.primaryMuted,
+                  borderRadius: radius.sm,
+                },
               ]}>
-              <CalendarDays size={16} color={colors.primary} strokeWidth={2} />
+              {item.icon}
             </View>
             <View style={styles.flex}>
-              <Text style={[typography.label, { color: colors.text }]}>Nhật ký bước hàng ngày</Text>
-              <Text style={[typography.caption, { color: colors.textMuted }]}>
-                Xem chi tiết số bước, calo và % mục tiêu từng ngày
+              <Text style={[typography.label, { color: colors.text }]}>{item.title}</Text>
+              <Text numberOfLines={1} style={[typography.caption, { color: colors.textMuted }]}>
+                {item.subtitle}
               </Text>
             </View>
-          </View>
-          <ChevronRight size={18} color={colors.textMuted} strokeWidth={2} />
-        </Card>
-      </Pressable>
+            <ChevronRight size={18} color={colors.textMuted} strokeWidth={2} />
+          </Pressable>
+        ))}
+      </Card>
     </ScrollView>
   );
 }
@@ -334,16 +299,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  quickRow: {
-    flexDirection: 'row',
+  bellButton: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  quickCard: {
-    flex: 1,
+  shortcutGroupCard: {
+    padding: 0,
+    overflow: 'hidden',
   },
-  quickHeader: {
+  shortcutRow: {
+    minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 12,
   },
   iconBadgeSmall: {
     width: 32,

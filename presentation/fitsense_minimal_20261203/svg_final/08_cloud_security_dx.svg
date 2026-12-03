@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <text id="eyebrow" data-pptx-role="header" x="64" y="50" font-size="18" font-weight="bold" fill="#EA580C">08  ·  SECURITY &amp; DEVELOPER WORKFLOW</text>
+
+  <g id="slide-title" data-pptx-bounds="64 64 1152 72">
+    <text x="64" y="112" font-size="44" font-weight="bold" fill="#111827">Hardened Firestore Rules and Safe Dev Config</text>
+    <line x1="64" y1="132" x2="1216" y2="132" stroke="#E5E7EB" stroke-width="1.5" />
+  </g>
+
+  <g id="security-col" data-pptx-bounds="64 166 544 484">
+    
+  <g transform="translate(64, 172) scale(1.33333)" fill="none" stroke="#EA580C" stroke-width="2">
+    <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+  </g>
+    <text x="110" y="196" font-size="32" font-weight="bold" fill="#111827">Cloud Security (fir-eius4)</text>
+    <line x1="64" y1="222" x2="608" y2="222" stroke="#E5E7EB" stroke-width="1.5" />
+
+    <text font-size="24" font-weight="bold" fill="#111827" x="64" y="272">352-Line Deployed firestore.rules</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="308">Owns ai_chats, notifications, challenges</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="340">&amp; participants with strict default deny.</text><text font-size="24" font-weight="bold" fill="#111827" x="64" y="394">3 Composite Firestore Indexes</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="430">Deployed in firestore.indexes.json for</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="462">startAfter inbox &amp; live leaderboard queries.</text><text font-size="24" font-weight="bold" fill="#111827" x="64" y="516">Telemetry &amp; Admin Key Guards</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="552">@react-native-firebase/perf traceAsync +</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="584">X-Admin-Key gate on /api/admin/overview.</text></g>
+
+  <line id="col-divider" data-pptx-role="decoration" x1="640" y1="166" x2="640" y2="646" stroke="#E5E7EB" stroke-width="1.5" />
+
+  <g id="dx-col" data-pptx-bounds="672 166 544 484">
+    
+  <g transform="translate(672, 172) scale(1.33333)" fill="none" stroke="#111827" stroke-width="2">
+    <path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path d="M15 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path d="M7 8l0 8" />
+    <path d="M9 18h6a2 2 0 0 0 2 -2v-5" />
+    <path d="M14 14l3 -3l3 3" />
+  </g>
+    <text x="718" y="196" font-size="32" font-weight="bold" fill="#111827">Safe Local DX (abd2e41)</text>
+    <line x1="672" y1="222" x2="1216" y2="222" stroke="#E5E7EB" stroke-width="1.5" />
+
+    <text font-size="24" font-weight="bold" fill="#111827" x="672" y="272">Zero-Leak .env Auto-Loader</text><text font-size="24" font-weight="normal" fill="#475569" x="672" y="308">FitSenseBackend reads local .env and</text><text font-size="24" font-weight="normal" fill="#475569" x="672" y="340">gitignored secrets/ credentials safely.</text><text font-size="24" font-weight="bold" fill="#111827" x="672" y="394">__DEV__ Emulator Auto-Routing</text><text font-size="24" font-weight="normal" fill="#475569" x="672" y="430">useSettingsStore selects 10.0.2.2:8080</text><text font-size="24" font-weight="normal" fill="#475569" x="672" y="462">automatically on Android emulator builds.</text><text font-size="24" font-weight="bold" fill="#111827" x="672" y="516">Seeded Emulator Dataset</text><text font-size="24" font-weight="normal" fill="#475569" x="672" y="552">14 daily rows, GPS workouts &amp; 3 active</text><text font-size="24" font-weight="normal" fill="#475569" x="672" y="584">goals synced across MySQL &amp; Firestore.</text></g>
+
+  <text id="footer-team" data-pptx-role="footer" x="64" y="690" font-size="18" fill="#6B7280">FitSense  ·  Phạm Văn Huy &amp; Hoàng Anh Kiệt</text>
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">08 / 11</text>
+</svg>

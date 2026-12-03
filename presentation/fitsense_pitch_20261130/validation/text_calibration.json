@@ -1,0 +1,131 @@
+{
+  "roles": {
+    "body": {
+      "family": "Segoe UI",
+      "size": 24.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.9,
+      "latin_chars_per_100px": 8.9,
+      "caps_chars_per_100px": 7.5,
+      "digits_chars_per_100px": 7.3,
+      "citation_chars_per_100px": 8.5,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 2193.6,
+        "slide": "P09",
+        "text": "Android Native Kotlin (15/15 passed): :…"
+      }
+    },
+    "title": {
+      "family": "Trebuchet MS",
+      "size": 42.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.2,
+      "latin_chars_per_100px": 5.0,
+      "caps_chars_per_100px": 4.3,
+      "digits_chars_per_100px": 4.3,
+      "citation_chars_per_100px": 4.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1320.3,
+        "slide": "P08",
+        "text": "Nine Integrated Modules Backed by Eight…"
+      }
+    },
+    "subtitle": {
+      "family": "Trebuchet MS",
+      "size": 32.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.9,
+      "latin_chars_per_100px": 6.5,
+      "caps_chars_per_100px": 5.7,
+      "digits_chars_per_100px": 5.6,
+      "citation_chars_per_100px": 6.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 2501.0,
+        "slide": "P11",
+        "text": "While all 134 automated checks and emul…"
+      }
+    },
+    "annotation": {
+      "family": "Segoe UI",
+      "size": 18.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.2,
+      "latin_chars_per_100px": 11.8,
+      "caps_chars_per_100px": 10.0,
+      "digits_chars_per_100px": 9.7,
+      "citation_chars_per_100px": 11.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "code": {
+      "family": "Consolas",
+      "size": 16.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.9,
+      "latin_chars_per_100px": 10.6,
+      "caps_chars_per_100px": 10.1,
+      "digits_chars_per_100px": 10.7,
+      "citation_chars_per_100px": 10.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "footnote": {
+      "family": "Segoe UI",
+      "size": 15.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 6.3,
+      "latin_chars_per_100px": 14.3,
+      "caps_chars_per_100px": 12.1,
+      "digits_chars_per_100px": 11.7,
+      "citation_chars_per_100px": 13.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "hero": {
+      "family": "Segoe UI",
+      "size": 56.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.7,
+      "latin_chars_per_100px": 3.8,
+      "caps_chars_per_100px": 3.2,
+      "digits_chars_per_100px": 3.1,
+      "citation_chars_per_100px": 3.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "lead": {
+      "family": "Segoe UI",
+      "size": 26.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.6,
+      "latin_chars_per_100px": 8.2,
+      "caps_chars_per_100px": 6.9,
+      "digits_chars_per_100px": 6.7,
+      "citation_chars_per_100px": 7.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "card_heading": {
+      "family": "Trebuchet MS",
+      "size": 20.0,
+      "weight": "bold",
+      "cjk_chars_per_100px": 4.7,
+      "latin_chars_per_100px": 10.1,
+      "caps_chars_per_100px": 8.7,
+      "digits_chars_per_100px": 8.1,
+      "citation_chars_per_100px": 9.5,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "spec_lock.md",
+  "generated_at": "2026-11-30T17:37:01Z",
+  "notes": [
+    "role hero (56px, at least twice body) has no hero_family and uses body_family; declare hero_family if it is display type",
+    "rates for card_heading are measured at bold weight"
+  ]
+}

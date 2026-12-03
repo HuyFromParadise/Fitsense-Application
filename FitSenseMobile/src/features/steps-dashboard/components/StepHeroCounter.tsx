@@ -15,10 +15,12 @@ import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Button, Card, MetricTile } from '../../../components/common';
 import { LocalDb } from '../../../services/native';
 import { syncManager } from '../../../services/sync';
+import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { useTodayActivity } from '../../../stores/useTodayActivity';
 import { tabularNums } from '../../../theme';
 import type { StepSnapshotRow } from '../../../types/native-interface';
 import { deviceTimeZone } from '../../../utils/date';
+import { formatDistanceValue } from '../../exercise/exerciseUtils';
 import { dashboardMetrics } from '../dashboardMetrics';
 import { useStepCounter } from '../useStepCounter';
 
@@ -100,6 +102,7 @@ const GoalRing = memo(function GoalRing({
 
 export interface StepHeroCounterProps {
   profile: Parameters<typeof dashboardMetrics>[1];
+  dailyGoalSteps?: number;
 }
 
 /**
@@ -108,9 +111,11 @@ export interface StepHeroCounterProps {
  */
 export const StepHeroCounter = memo(function StepHeroCounter({
   profile,
+  dailyGoalSteps,
 }: StepHeroCounterProps) {
   const { colors, radius, spacing, typography } = useTheme();
   const isFocused = useIsFocused();
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
 
   const { snapshot, status, permission, requestPermission, isListening } = useStepCounter();
   const storedSteps = useTodayActivity(state => state.steps);
@@ -123,7 +128,10 @@ export const StepHeroCounter = memo(function StepHeroCounter({
   }, [isFocused, refreshActivity]);
 
   const steps = snapshot?.stepsToday ?? storedSteps;
-  const metrics = useMemo(() => dashboardMetrics(steps, profile), [steps, profile]);
+  const metrics = useMemo(
+    () => dashboardMetrics(steps, profile, dailyGoalSteps),
+    [steps, profile, dailyGoalSteps],
+  );
 
   const snapshotRef = useRef(snapshot);
   snapshotRef.current = snapshot;
@@ -261,8 +269,8 @@ export const StepHeroCounter = memo(function StepHeroCounter({
         <MetricTile
           icon={<MapPin size={14} color={colors.primary} strokeWidth={2} />}
           label="Quãng đường"
-          value={(metrics.distanceM / 1000).toFixed(2)}
-          unit="km"
+          value={formatDistanceValue(metrics.distanceM, distanceUnit)}
+          unit={distanceUnit}
           style={styles.flex}
         />
         <MetricTile

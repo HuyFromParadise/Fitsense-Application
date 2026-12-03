@@ -69,7 +69,7 @@ export function MainTabs() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           borderTopWidth: StyleSheet.hairlineWidth,
-          minHeight: 64,
+          minHeight: 68,
           paddingTop: spacing.xs,
           paddingBottom: spacing.sm,
         },
@@ -82,7 +82,7 @@ export function MainTabs() {
         tabBarLabel: ({ focused, color, children }) => (
           <Text
             adjustsFontSizeToFit
-            minimumFontScale={0.75}
+            minimumFontScale={0.85}
             numberOfLines={2}
             style={[
               styles.tabLabel,
@@ -114,8 +114,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tabLabel: {
-    fontSize: 11,
-    lineHeight: 14,
+    fontSize: 12,
+    lineHeight: 15,
     textAlign: 'center',
   },
 });

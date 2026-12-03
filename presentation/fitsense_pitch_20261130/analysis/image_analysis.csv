@@ -1,0 +1,12 @@
+No,Filename,Width,Height,AspectRatio,PixelAspectRatio,SourceDisplayRatio,RatioSource,Format,HasTransparentPixels,UsageCount,DisplayRatioVariants,AssetKind,SvgRenderable,PptxNativeSupported,SizeKB,Category
+1,app_dashboard_light.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,185.4,Portrait
+2,app_goals_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,96.7,Portrait
+3,app_gps_workout_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,596.0,Portrait
+4,app_login_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,112.0,Portrait
+5,app_profile_theme_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,198.7,Portrait
+6,arch_layers_iso.png,1200,896,1.34,1.34,,native,PNG,False,1,,bitmap,True,True,939.9,Standard landscape
+7,cloud_deploy_iso.png,1200,896,1.34,1.34,,native,PNG,False,1,,bitmap,True,True,642.8,Standard landscape
+8,fitsense_app_icon.jpeg,1024,1024,1.00,1.00,,native,JPEG,False,1,,bitmap,True,True,198.4,Near square
+9,fitsense_logo.jpg,1024,1024,1.00,1.00,,native,JPEG,False,1,,bitmap,True,True,47.4,Near square
+10,hero_cover_bg.png,1376,768,1.79,1.79,,native,PNG,False,1,,bitmap,True,True,846.5,Wide landscape
+11,intro_turtle_mascot.png,720,1280,0.56,0.56,,native,PNG,False,1,,bitmap,True,True,436.8,Portrait

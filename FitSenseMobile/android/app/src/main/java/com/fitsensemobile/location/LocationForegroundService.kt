@@ -61,9 +61,23 @@ class LocationForegroundService : Service(), LocationListener {
             val safeWeight = if (weightKg > 20.0) weightKg else 70.0
             val avgSpeedMps = distanceM / durationSeconds
             val factorPerKgKm = when (exerciseType) {
-                "WALKING" -> 0.65
-                "RUNNING" -> if (avgSpeedMps >= 1.8) 1.036 else 0.65
-                "CYCLING" -> 0.45
+                "WALKING" -> when {
+                    avgSpeedMps < 1.2 -> 0.55
+                    avgSpeedMps < 1.65 -> 0.65
+                    else -> 0.78
+                }
+                "RUNNING" -> when {
+                    avgSpeedMps < 1.8 -> 0.65
+                    avgSpeedMps < 3.0 -> 1.00
+                    avgSpeedMps < 3.8 -> 1.08
+                    else -> 1.16
+                }
+                "CYCLING" -> when {
+                    avgSpeedMps < 4.5 -> 0.38
+                    avgSpeedMps < 6.5 -> 0.48
+                    avgSpeedMps < 8.5 -> 0.58
+                    else -> 0.68
+                }
                 else -> 0.65
             }
             val kcal = (distanceM / 1000.0) * safeWeight * factorPerKgKm

@@ -1,13 +1,37 @@
+import type { DistanceUnit } from '../../stores/useSettingsStore';
 import type { TodayActivity } from '../../stores/useTodayActivity';
 import type { LocalExerciseRow } from '../../types/native-interface';
+import { EXERCISE_TYPE_META, formatDistanceValue } from '../exercise/exerciseUtils';
+import type { ExerciseType } from '../exercise/types';
 import type { Goal } from './types';
+
+export interface SportExerciseTotals {
+  count: number;
+  durationSeconds: number;
+  distanceM: number;
+  calories: number;
+}
 
 export interface WeeklyExerciseTotals {
   count: number;
   durationSeconds: number;
+  bySport?: Record<ExerciseType, SportExerciseTotals>;
+  todayBySport?: Record<ExerciseType, SportExerciseTotals>;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+function emptySportBucket(): SportExerciseTotals {
+  return { count: 0, durationSeconds: 0, distanceM: 0, calories: 0 };
+}
+
+export function createEmptySportMap(): Record<ExerciseType, SportExerciseTotals> {
+  return {
+    WALKING: emptySportBucket(),
+    RUNNING: emptySportBucket(),
+    CYCLING: emptySportBucket(),
+  };
+}
 
 /** Thứ Hai 00:00 giờ địa phương của tuần hiện tại. */
 export function weekStartMs(now: Date = new Date()): number {
@@ -22,28 +46,55 @@ export function weekEndMs(now: Date = new Date()): number {
   return weekStartMs(now) + 7 * DAY_MS;
 }
 
-/** Chỉ tính buổi đã kết thúc trong tuần hiện tại. */
+export function todayStartMs(now: Date = new Date()): number {
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  return start.getTime();
+}
+
+/** Chỉ tính buổi đã kết thúc trong tuần hiện tại (và tách riêng theo từng môn & hôm nay). */
 export function sumWeeklyExercises(
   rows: LocalExerciseRow[],
   weekStart: number,
   weekEnd: number = weekStart + 7 * DAY_MS,
+  dayStart: number = todayStartMs(),
+  dayEnd: number = dayStart + DAY_MS,
 ): WeeklyExerciseTotals {
-  return rows.reduce<WeeklyExerciseTotals>(
-    (totals, row) => {
-      if (row.status !== 'FINISHED') return totals;
-      if (row.startedAtMs < weekStart || row.startedAtMs >= weekEnd) return totals;
-      return {
-        count: totals.count + 1,
-        durationSeconds: totals.durationSeconds + row.durationSeconds,
-      };
-    },
-    { count: 0, durationSeconds: 0 },
-  );
+  const bySport = createEmptySportMap();
+  const todayBySport = createEmptySportMap();
+  let count = 0;
+  let durationSeconds = 0;
+
+  for (const row of rows) {
+    if (row.status !== 'FINISHED') continue;
+    const sport = row.type;
+    if (row.startedAtMs >= weekStart && row.startedAtMs < weekEnd) {
+      count += 1;
+      durationSeconds += row.durationSeconds;
+      const bucket = bySport[sport];
+      if (bucket) {
+        bucket.count += 1;
+        bucket.durationSeconds += row.durationSeconds;
+        bucket.distanceM += row.distanceM;
+        bucket.calories += row.calories;
+      }
+    }
+    if (row.startedAtMs >= dayStart && row.startedAtMs < dayEnd) {
+      const todayBucket = todayBySport[sport];
+      if (todayBucket) {
+        todayBucket.count += 1;
+        todayBucket.durationSeconds += row.durationSeconds;
+        todayBucket.distanceM += row.distanceM;
+        todayBucket.calories += row.calories;
+      }
+    }
+  }
+
+  return { count, durationSeconds, bySport, todayBySport };
 }
 
 /**
- * Tỉ lệ 0..1. Đơn vị target: bước, mét, kcal, phút, số buổi
- * (WEEKLY_EXERCISE_DURATION dùng phút vì UI hiển thị phút).
+ * Tỉ lệ 0..1. Nếu mục tiêu gắn `exerciseType`, chỉ tính theo các buổi tập của đúng môn đó.
  */
 export function goalProgress(
   goal: Goal,
@@ -52,18 +103,22 @@ export function goalProgress(
 ): number {
   if (goal.targetValue <= 0) return 0;
 
+  const sport = goal.exerciseType ?? null;
+  const todaySport = sport ? weekly.todayBySport?.[sport] : undefined;
+  const weekSport = sport ? weekly.bySport?.[sport] : undefined;
+
   const current = (() => {
     switch (goal.type) {
       case 'DAILY_STEPS':
         return daily.steps;
       case 'DAILY_DISTANCE':
-        return daily.distanceM;
+        return sport ? (todaySport?.distanceM ?? 0) : daily.distanceM;
       case 'DAILY_CALORIES':
-        return daily.calories;
+        return sport ? (todaySport?.calories ?? 0) : daily.calories;
       case 'WEEKLY_EXERCISE_DURATION':
-        return weekly.durationSeconds / 60;
+        return (sport ? (weekSport?.durationSeconds ?? 0) : weekly.durationSeconds) / 60;
       case 'WEEKLY_EXERCISE_COUNT':
-        return weekly.count;
+        return sport ? (weekSport?.count ?? 0) : weekly.count;
     }
   })();
 
@@ -78,22 +133,43 @@ export const GOAL_TYPE_LABEL: Record<Goal['type'], string> = {
   WEEKLY_EXERCISE_COUNT: 'Số buổi tập mỗi tuần',
 };
 
+export function formatGoalTitle(goal: Pick<Goal, 'type' | 'exerciseType'>): string {
+  const base = GOAL_TYPE_LABEL[goal.type];
+  if (!goal.exerciseType || goal.type === 'DAILY_STEPS') {
+    return base;
+  }
+  return `${base} · ${EXERCISE_TYPE_META[goal.exerciseType].label}`;
+}
+
 export function formatGoalProgress(
   goal: Goal,
   daily: TodayActivity,
   weekly: WeeklyExerciseTotals,
+  unit: DistanceUnit = 'km',
 ): string {
   const target = goal.targetValue;
+  const sport = goal.exerciseType ?? null;
+  const todaySport = sport ? weekly.todayBySport?.[sport] : undefined;
+  const weekSport = sport ? weekly.bySport?.[sport] : undefined;
+
   switch (goal.type) {
     case 'DAILY_STEPS':
       return `${Math.round(daily.steps).toLocaleString()} / ${target.toLocaleString()} bước`;
-    case 'DAILY_DISTANCE':
-      return `${(daily.distanceM / 1000).toFixed(2)} / ${(target / 1000).toFixed(1)} km`;
-    case 'DAILY_CALORIES':
-      return `${Math.round(daily.calories)} / ${target.toLocaleString()} kcal`;
-    case 'WEEKLY_EXERCISE_DURATION':
-      return `${Math.round(weekly.durationSeconds / 60)} / ${target.toLocaleString()} phút`;
-    case 'WEEKLY_EXERCISE_COUNT':
-      return `${weekly.count} / ${target.toLocaleString()} buổi`;
+    case 'DAILY_DISTANCE': {
+      const distM = sport ? (todaySport?.distanceM ?? 0) : daily.distanceM;
+      return `${formatDistanceValue(distM, unit)} / ${formatDistanceValue(target, unit)} ${unit}`;
+    }
+    case 'DAILY_CALORIES': {
+      const cal = sport ? (todaySport?.calories ?? 0) : daily.calories;
+      return `${Math.round(cal)} / ${target.toLocaleString()} kcal`;
+    }
+    case 'WEEKLY_EXERCISE_DURATION': {
+      const durSec = sport ? (weekSport?.durationSeconds ?? 0) : weekly.durationSeconds;
+      return `${Math.round(durSec / 60)} / ${target.toLocaleString()} phút`;
+    }
+    case 'WEEKLY_EXERCISE_COUNT': {
+      const count = sport ? (weekSport?.count ?? 0) : weekly.count;
+      return `${count} / ${target.toLocaleString()} buổi`;
+    }
   }
 }

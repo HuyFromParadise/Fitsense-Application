@@ -1,5 +1,6 @@
 package com.example.fitsense.goal.dto;
 
+import com.example.fitsense.exercise.entity.ExerciseType;
 import com.example.fitsense.goal.entity.GoalEntity;
 import com.example.fitsense.goal.entity.GoalType;
 import java.time.Instant;
@@ -11,6 +12,7 @@ import lombok.Builder;
 public record GoalResponse(
         UUID id,
         GoalType type,
+        ExerciseType exerciseType,
         double targetValue,
         LocalDate startsOn,
         LocalDate endsOn,
@@ -21,6 +23,7 @@ public record GoalResponse(
         return GoalResponse.builder()
                 .id(goal.getId())
                 .type(goal.getType())
+                .exerciseType(goal.getExerciseType())
                 .targetValue(goal.getTargetValue())
                 .startsOn(goal.getStartsOn())
                 .endsOn(goal.getEndsOn())

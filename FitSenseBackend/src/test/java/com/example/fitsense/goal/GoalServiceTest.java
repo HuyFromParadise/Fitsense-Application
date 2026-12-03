@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import com.example.fitsense.common.exception.ApiException;
 import com.example.fitsense.common.exception.ErrorCode;
 import com.example.fitsense.common.security.CurrentUser;
+import com.example.fitsense.exercise.entity.ExerciseType;
 import com.example.fitsense.goal.dto.GoalResponse;
 import com.example.fitsense.goal.dto.GoalUpsertRequest;
 import com.example.fitsense.goal.entity.GoalEntity;
@@ -174,6 +175,37 @@ class GoalServiceTest {
                 .isInstanceOf(ApiException.class)
                 .satisfies(ex -> assertThat(((ApiException) ex).getCode()).isEqualTo(ErrorCode.FORBIDDEN));
         verify(goalRepository, never()).delete(any());
+    }
+
+    @Test
+    void create_persistsSportScopedGoalAndRejectsCyclingSteps() {
+        stubUser(UUID.randomUUID());
+        when(goalRepository.save(any(GoalEntity.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        GoalResponse cyclingGoal = goalService.create(
+                AUTH_USER,
+                new GoalUpsertRequest(
+                        GoalType.DAILY_DISTANCE,
+                        15000.0,
+                        TODAY,
+                        null,
+                        true,
+                        ExerciseType.CYCLING));
+
+        assertThat(cyclingGoal.exerciseType()).isEqualTo(ExerciseType.CYCLING);
+        assertThat(cyclingGoal.targetValue()).isEqualTo(15000.0);
+
+        assertThatThrownBy(() -> goalService.create(
+                AUTH_USER,
+                new GoalUpsertRequest(
+                        GoalType.DAILY_STEPS,
+                        8000.0,
+                        TODAY,
+                        null,
+                        true,
+                        ExerciseType.CYCLING)))
+                .isInstanceOf(ApiException.class)
+                .satisfies(ex -> assertThat(((ApiException) ex).getCode()).isEqualTo(ErrorCode.VALIDATION_ERROR));
     }
 
     @Test

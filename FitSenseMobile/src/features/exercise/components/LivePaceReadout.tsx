@@ -4,12 +4,13 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { MetricTile } from '../../../components/common';
+import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
 import {
-  formatDistanceKm,
+  formatDistanceValue,
   formatDuration,
-  formatPace,
-  formatSpeedKmh,
+  formatPaceForUnit,
+  formatSpeedForUnit,
 } from '../exerciseUtils';
 
 export interface LivePaceReadoutProps {
@@ -32,6 +33,9 @@ export const LivePaceReadout = memo(function LivePaceReadout({
   calories,
 }: LivePaceReadoutProps) {
   const { colors, spacing, typography } = useTheme();
+  const distanceUnit = useSettingsStore((s) => s.distanceUnit);
+  const paceUnitLabel = distanceUnit === 'mi' ? '/mi' : '/km';
+  const speedUnitLabel = distanceUnit === 'mi' ? 'mph' : 'km/h';
 
   return (
     <View>
@@ -57,22 +61,22 @@ export const LivePaceReadout = memo(function LivePaceReadout({
         <MetricTile
           icon={<Route size={14} color={colors.primary} strokeWidth={2} />}
           label="Quãng đường"
-          value={formatDistanceKm(distanceM)}
-          unit="km"
+          value={formatDistanceValue(distanceM, distanceUnit)}
+          unit={distanceUnit}
           style={styles.metricCard}
         />
         <MetricTile
           icon={<Gauge size={14} color={colors.primary} strokeWidth={2} />}
           label="Pace TB"
-          value={formatPace(avgPaceSecPerKm)}
-          unit="/km"
+          value={formatPaceForUnit(avgPaceSecPerKm, distanceUnit)}
+          unit={paceUnitLabel}
           style={styles.metricCard}
         />
         <MetricTile
           icon={<Zap size={14} color={colors.primary} strokeWidth={2} />}
           label="Tốc độ"
-          value={formatSpeedKmh(currentSpeedMps)}
-          unit="km/h"
+          value={formatSpeedForUnit(currentSpeedMps, distanceUnit)}
+          unit={speedUnitLabel}
           style={styles.metricCard}
         />
         <MetricTile

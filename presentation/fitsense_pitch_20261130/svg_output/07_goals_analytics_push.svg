@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="Segoe UI">
+  <defs>
+    <filter id="goalsPhoneShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E1015" />
+  <line id="header-rule" data-pptx-role="decoration" x1="60" y1="154" x2="1220" y2="154" stroke="#2A3140" stroke-width="1" />
+
+  <!-- Page Header -->
+  <g id="p07-header" data-pptx-bounds="56 30 1168 126">
+    <rect x="60" y="36" width="474" height="28" rx="14" fill="#202632" stroke="#2A3140" stroke-width="1" />
+    <circle cx="78" cy="50" r="5" fill="#22C55E" />
+    <text x="92" y="55" font-family="Consolas" font-size="14" font-weight="bold" fill="#22C55E" letter-spacing="0.8">PART 03 · MODULES F3, F4, F7 &amp; F9 — HABIT LOOP</text>
+    <text x="60" y="96" font-family="Trebuchet MS" font-size="40" font-weight="bold" fill="#F3F4F6">Closing the Habit Loop: Personal Goals,
+      <tspan x="60" dy="42">Timezone Analytics &amp; Dual Notifications</tspan>
+    </text>
+    <text x="730" y="138" font-size="16" fill="#9CA3AF">Targets, charts &amp; nudges reinforce daily consistency.</text>
+  </g>
+
+  <!-- Left Phone Specimen: Goals Screen Dark (no-crop 1080x2424 -> 199.6 x 448) -->
+  <g id="p07-phone-goals" data-pptx-bounds="56 160 272 498">
+    <rect x="62" y="164" width="260" height="490" rx="28" fill="#181C24" stroke="#22C55E" stroke-width="2" filter="url(#goalsPhoneShadow)" />
+    <image href="../images/app_goals_dark.png" x="92.2" y="176" width="199.6" height="448" preserveAspectRatio="xMidYMid meet" />
+    <text x="192" y="642" font-family="Consolas" font-size="14" font-weight="bold" fill="#22C55E" text-anchor="middle">Goals Tab · Personal Targets</text>
+  </g>
+
+  <!-- Step 1: Personal Fitness Goals (F7) -->
+  <g id="p07-step-goals" data-pptx-bounds="344 160 820 142">
+    <g id="p07-goals-shape" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snipRoundRect" data-pptx-frame="348 164 812 134" fill="#181C24" stroke="#22C55E" stroke-width="1.5">
+<path d="M 370.33 164 L 1137.67 164 L 1160 186.33 L 1160 298 L 348 298 L 348 186.33 A 22.33 22.33 0 0 1 370.33 164 Z" />
+</g>
+    <use data-icon="tabler-outline/target" x="372" y="182" width="28" height="28" fill="#22C55E" stroke-width="2" />
+    <text x="410" y="203" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#F3F4F6">1. Personal Fitness Goals (Module F7)</text>
+    <text x="372" y="234" font-size="17" fill="#F3F4F6">
+      <tspan x="372" dy="0">Create, edit, and track <tspan font-family="Consolas" font-size="15" fill="#22C55E">DAILY_STEPS</tspan>, distance, and workout-frequency</tspan>
+      <tspan x="372" dy="25" fill="#9CA3AF">targets backed by <tspan font-family="Consolas" font-size="15" fill="#38BDF8">V2__goals.sql</tspan> and live dashboard completion rings.</tspan>
+    </text>
+  </g>
+
+  <g id="p07-arrow-12" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="downArrow" data-pptx-frame="736 304 36 20" fill="#FF6B00" stroke="none">
+<path d="M 736 314 L 745 314 L 745 304 L 763 304 L 763 314 L 772 314 L 754 324 Z" />
+</g>
+
+  <!-- Step 2: Timezone-Aware Analytics (F3) -->
+  <g id="p07-step-analytics" data-pptx-bounds="344 326 820 142">
+    <g id="p07-analytics-shape" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snipRoundRect" data-pptx-frame="348 330 812 134" fill="#181C24" stroke="#38BDF8" stroke-width="1.5">
+<path d="M 370.33 330 L 1137.67 330 L 1160 352.33 L 1160 464 L 348 464 L 348 352.33 A 22.33 22.33 0 0 1 370.33 330 Z" />
+</g>
+    <use data-icon="tabler-outline/chart-bar" x="372" y="348" width="28" height="28" fill="#38BDF8" stroke-width="2" />
+    <text x="410" y="369" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#F3F4F6">2. Timezone-Aware Weekly &amp; Monthly Analytics (Module F3)</text>
+    <text x="372" y="400" font-size="17" fill="#F3F4F6">
+      <tspan x="372" dy="0"><tspan font-family="Consolas" font-size="15" fill="#38BDF8">/api/analytics/weekly</tspan> and <tspan font-family="Consolas" font-size="15" fill="#38BDF8">/monthly</tspan> aggregate steps, distance, and</tspan>
+      <tspan x="372" dy="25" fill="#9CA3AF">calories using the user's <tspan font-family="Consolas" font-size="15" fill="#FFA94D">timezoneId</tspan> so midnight boundaries stay accurate.</tspan>
+    </text>
+  </g>
+
+  <g id="p07-arrow-23" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="downArrow" data-pptx-frame="736 470 36 20" fill="#38BDF8" stroke="none">
+<path d="M 736 480 L 745 480 L 745 470 L 763 470 L 763 480 L 772 480 L 754 490 Z" />
+</g>
+
+  <!-- Step 3: Dual Notification Channels (F4 & F9) -->
+  <g id="p07-step-notifications" data-pptx-bounds="344 492 820 164">
+    <g id="p07-push-shape" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snipRoundRect" data-pptx-frame="348 496 812 156" fill="#181C24" stroke="#FF6B00" stroke-width="1.5">
+<path d="M 374 496 L 1134 496 L 1160 522 L 1160 652 L 348 652 L 348 522 A 26 26 0 0 1 374 496 Z" />
+</g>
+    <use data-icon="tabler-outline/bell" x="372" y="514" width="28" height="28" fill="#FF6B00" stroke-width="2" />
+    <text x="410" y="535" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#FF6B00">3. Server FCM Push (F4) &amp; Local Scheduled Reminders (F9)</text>
+    <text x="372" y="566" font-size="16" fill="#F3F4F6">
+      <tspan x="372" dy="0">• <tspan font-weight="bold" fill="#FFA94D">Server Push (F4):</tspan> <tspan font-family="Consolas" font-size="15" fill="#38BDF8">V3__notification_settings.sql</tspan> + Firestore mirror;</tspan>
+      <tspan x="372" dy="23" fill="#9CA3AF">  sends goal-achieved FCM alerts &amp; <tspan font-family="Consolas" font-size="14" fill="#FFA94D">X-Admin-Key</tspan> weekly summary reports</tspan>
+      <tspan x="372" dy="24">• <tspan font-weight="bold" fill="#22C55E">Local Reminders (F9):</tspan> <tspan font-family="Consolas" font-size="15" fill="#22C55E">DailyReminderWorker</tspan> + <tspan font-family="Consolas" font-size="15" fill="#22C55E">BootReceiver</tspan> across reboots</tspan>
+    </text>
+  </g>
+
+  <!-- Feedback Return Arrow Closing the Habit Loop -->
+  <g id="p07-loop-arrow" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="bentUpArrow" data-pptx-frame="1174 210 44 400" fill="#FFA94D" stroke="none" fill-opacity="0.85">
+<path d="M 1174 599 L 1201.5 599 L 1201.5 221 L 1196 221 L 1207 210 L 1218 221 L 1212.5 221 L 1212.5 610 L 1174 610 Z" />
+</g>
+
+  <!-- Page Footer -->
+  <g id="p07-footer" data-pptx-bounds="56 666 1168 32" fill="#9CA3AF" font-size="15">
+    <text x="60" y="688">Closed-loop engagement: personal targets feed analytics and dual online/offline nudges</text>
+    <text x="1220" y="688" font-family="Consolas" text-anchor="end">07 / 11</text>
+  </g>
+</svg>

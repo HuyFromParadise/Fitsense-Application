@@ -33,11 +33,13 @@ import {
   Button,
   Card,
   EmptyState,
+  ErrorState,
   MetricTile,
   SkeletonLoader,
 } from '../../../components/common';
+import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
-import { formatDistanceKm, formatDuration } from '../../exercise';
+import { formatDistanceValue, formatDuration } from '../../exercise';
 import { useAnalytics } from '../useAnalytics';
 
 type ChartMetric = 'distance' | 'steps' | 'calories';
@@ -62,16 +64,22 @@ export function AnalyticsScreen() {
     canGoNext,
     data,
     isLoading,
+    isError,
     isRefetching,
     isOfflineFallback,
     refetch,
   } = useAnalytics();
 
+  const distanceUnit = useSettingsStore((s) => s.distanceUnit);
   const [chartMetric, setChartMetric] = useState<ChartMetric>('distance');
+  const chartUnitLabel =
+    chartMetric === 'distance' ? distanceUnit : chartMetric === 'steps' ? 'bước' : 'kcal';
 
   const chartData = useMemo(() => {
     const rows = data?.dailyBreakdown ?? [];
     if (rows.length === 0) return [];
+
+    const distanceDivisor = distanceUnit === 'mi' ? 1609.344 : 1000;
 
     return rows.map((row, index) => {
       const value =
@@ -79,7 +87,7 @@ export function AnalyticsScreen() {
           ? row.steps
           : chartMetric === 'calories'
             ? Math.round(row.calories)
-            : Number((row.distanceM / 1000).toFixed(2));
+            : Number((row.distanceM / distanceDivisor).toFixed(2));
 
       const showLabel =
         mode === 'weekly' ||
@@ -94,7 +102,7 @@ export function AnalyticsScreen() {
           chartMetric === 'calories' ? colors.warning : colors.primary,
       };
     });
-  }, [data, chartMetric, mode, colors]);
+  }, [data, chartMetric, mode, colors, distanceUnit]);
 
   const comparison = useMemo(() => {
     if (!data || !data.previous) return null;
@@ -118,7 +126,7 @@ export function AnalyticsScreen() {
       return {
         text: `Khởi đầu tuyệt vời! Bạn đang có tiến bộ mới về ${unitLabel} so với ${periodLabel} trước.`,
         positive: true,
-        kind: 'sparkle' as const,
+        kind: 'milestone' as const,
       };
     }
 
@@ -281,6 +289,15 @@ export function AnalyticsScreen() {
           </View>
           <SkeletonLoader width="100%" height={240} />
         </View>
+      ) : isError && !data ? (
+        <Card>
+          <ErrorState
+            message="Không thể tải dữ liệu thống kê lúc này. Vui lòng kiểm tra kết nối và thử lại."
+            onRetry={() => {
+              refetch();
+            }}
+          />
+        </Card>
       ) : !data ? (
         <Card>
           <EmptyState
@@ -308,7 +325,7 @@ export function AnalyticsScreen() {
                 ) : comparison.kind === 'down' ? (
                   <TrendingDown size={18} color={colors.warning} strokeWidth={2.2} />
                 ) : (
-                  <Sparkles size={18} color={colors.primary} strokeWidth={2.2} />
+                  <Award size={18} color={colors.primary} strokeWidth={2.2} />
                 )}
               </View>
               <Text
@@ -327,8 +344,8 @@ export function AnalyticsScreen() {
             <MetricTile
               icon={<Route size={14} color={colors.primary} strokeWidth={2} />}
               label="Quãng đường"
-              value={formatDistanceKm(data.totalDistanceM)}
-              unit="km"
+              value={formatDistanceValue(data.totalDistanceM, distanceUnit)}
+              unit={distanceUnit}
               style={styles.kpiCard}
             />
             <MetricTile
@@ -358,7 +375,7 @@ export function AnalyticsScreen() {
             <View style={[styles.chartHeader, { gap: spacing.sm }]}>
               <View style={styles.flex}>
                 <Text style={[typography.heading, { color: colors.text }]}>
-                  Xu hướng {mode === 'weekly' ? 'tuần' : 'tháng'}
+                  Xu hướng {mode === 'weekly' ? 'tuần' : 'tháng'} ({chartUnitLabel})
                 </Text>
                 {data.bestDay ? (
                   <View style={[styles.bestDayRow, { gap: spacing.xs }]}>
@@ -380,11 +397,18 @@ export function AnalyticsScreen() {
                 {(['distance', 'steps', 'calories'] as ChartMetric[]).map(m => {
                   const active = chartMetric === m;
                   const label =
-                    m === 'distance' ? 'Km' : m === 'steps' ? 'Bước' : 'Calo';
+                    m === 'distance'
+                      ? distanceUnit === 'mi'
+                        ? 'Dặm'
+                        : 'Km'
+                      : m === 'steps'
+                        ? 'Bước'
+                        : 'Calo';
                   return (
                     <Pressable
                       key={m}
                       accessibilityRole="button"
+                      accessibilityLabel={`Xem biểu đồ theo ${label}`}
                       accessibilityState={{ selected: active }}
                       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                       style={({ pressed }) => [
@@ -500,9 +524,12 @@ function AnalyticsAiShortcut() {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel="Mở phân tích AI"
+      hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
       onPress={() => navigation.navigate('AiInsights')}
       style={({ pressed }) => [
         {
+          minHeight: 44,
           flexDirection: 'row',
           alignItems: 'center',
           gap: 6,
@@ -510,7 +537,7 @@ function AnalyticsAiShortcut() {
           borderColor: colors.primary,
           borderWidth: 1,
           borderRadius: radius.pill,
-          paddingHorizontal: 12,
+          paddingHorizontal: 14,
           paddingVertical: 8,
           opacity: pressed ? 0.85 : 1,
         },
@@ -623,9 +650,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   metricChip: {
-    minHeight: 36,
+    minHeight: 44,
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
   },
   chartWrapper: {
     alignItems: 'center',

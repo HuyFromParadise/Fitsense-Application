@@ -1,0 +1,64 @@
+{
+  "primary_language": "en-US",
+  "canvas": "ppt169",
+  "audience": "Project reviewers, instructors, and technical evaluators assessing FitSense (2-member team: Phạm Văn Huy & Hoàng Anh Kiệt)",
+  "communication_intent": "Present the updated FitSense system concisely, explain key engineering fixes (stationary calories, personalized Gemini 3.5 AI) and 9 new screens, report verified tests, and clarify remaining pre-production steps in a minimalist, distraction-free deck",
+  "audience_outcome": "Reviewers quickly grasp the 3-tier mobile-backend-cloud architecture, verify the engineering improvements and real UI evidence, and trust the honest test coverage and deployment roadmap",
+  "core_message": "FitSense combines native Android activity/GPS tracking, Spring Boot + MySQL sync, Firebase realtime features, and personalized Gemini 3.5 AI coaching—validated on feature/weekend-upgrade with 161 passing unit/integration tests and clean cross-layer calorie parity",
+  "delivery_context": "Primary: 10-minute presenter-led live demo & defense by Phạm Văn Huy and Hoàng Anh Kiệt; Secondary: clean standalone review deck read after presentation",
+  "artifact_afterlife": "Capstone evaluation record and clean engineering reference accompanying branch feature/weekend-upgrade",
+  "content_divergence": "",
+  "delivery_purpose": "presentation",
+  "page_count": "10-11",
+  "mode": "pyramid",
+  "visual_style": "custom",
+  "visual_style_behavior": "Combine editorial column structure, section eyebrows, and thin horizontal separator rules with swiss-minimal whitespace so text hierarchy, tabular evidence, and genuine screenshots lead cleanly without heavy card boxes or ornament.",
+  "color": {
+    "name": "Clean Paper & Muted Orange",
+    "palette": {
+      "background": "#FFFFFF",
+      "secondary_bg": "#F4F6F8",
+      "primary": "#111827",
+      "accent": "#EA580C",
+      "secondary_accent": "#475569",
+      "body_text": "#1F2937"
+    }
+  },
+  "icons": "tabler-outline",
+  "typography": {
+    "name": "Segoe UI Concord",
+    "heading": {
+      "css": "sans-serif",
+      "primary": "Segoe UI",
+      "sample_primary": ""
+    },
+    "body": {
+      "css": "sans-serif",
+      "primary": "Segoe UI",
+      "sample_primary": ""
+    },
+    "body_size": 32,
+    "sizes": {
+      "title": 56,
+      "subtitle": 44,
+      "annotation": 24
+    },
+    "note": "",
+    "body_size_unit": "px"
+  },
+  "image_usage": [
+    "provided"
+  ],
+  "image_notes": "Use the 4 genuine Android emulator screenshots (app_dashboard_light.png, app_step_history_dark.png, app_gps_workout_dark.png, app_profile_theme_dark.png) and fitsense_app_icon.jpeg cleanly without distortion or decorative neon effects. Render system architecture, cross-layer bug fixes, AI pipeline flow, and test verification metrics as clean native vectors and tables.",
+  "proactive_speaker_notes": true,
+  "proactive_custom_animations": false,
+  "proactive_narration_audio": false,
+  "generation_mode": "continuous",
+  "refine_spec": false,
+  "design_spec_depth": "complete",
+  "stage": "final",
+  "status": "confirmed",
+  "stage1_sha256": "c279d9607ea1f173ee64c4e883cc2f901da95bd5ae7e783fef7c1e536f0b349b",
+  "selection_sha256": "cd7ec950401a5d0167122366be7f0c4922fa13e0fa3242a8d35ee8e7aaf80dc4",
+  "confirmed_at": "2026-12-03T00:45:55"
+}

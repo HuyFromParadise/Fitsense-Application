@@ -23,13 +23,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../app/providers/ThemeProvider';
 import { Button, Card } from '../../components/common';
+import { useSettingsStore } from '../../stores/useSettingsStore';
 import { tabularNums } from '../../theme';
+import { useGoals } from '../goals/useGoals';
+import { useProfile } from '../profile';
+import {
+  estimateSportTargetCalories,
+  formatPaceRangeForUnit,
+  formatSportDistanceSummary,
+  getSportTrainingSpec,
+} from '../profile/fitnessLevels';
 import { LivePaceReadout } from './components/LivePaceReadout';
 import {
   EXERCISE_TYPE_META,
-  formatDistanceKm,
+  formatDistanceValue,
   formatDuration,
-  formatPace,
+  formatPaceForUnit,
 } from './exerciseUtils';
 import { ExerciseType } from './types';
 import { useExerciseTracking } from './useExerciseTracking';
@@ -109,6 +118,7 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
   const {
     selectedType,
     setSelectedType,
+    fitnessLevelSpec,
     status,
     elapsedSeconds,
     distanceM,
@@ -125,9 +135,35 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
     finishWorkout,
   } = useExerciseTracking();
 
+  const distanceUnit = useSettingsStore((s) => s.distanceUnit);
+  const { profile } = useProfile();
+  const { list: goalsQuery } = useGoals();
+  const sportSpec = getSportTrainingSpec(selectedType, profile?.fitnessLevel);
+  const activeSportDistanceGoal = goalsQuery.data?.find(
+    (g) => g.enabled && g.type === 'DAILY_DISTANCE' && g.exerciseType === selectedType,
+  );
+  const activeSportCalorieGoal = goalsQuery.data?.find(
+    (g) => g.enabled && g.type === 'DAILY_CALORIES' && g.exerciseType === selectedType,
+  );
+  const targetDistanceLabel = activeSportDistanceGoal
+    ? `${formatDistanceValue(activeSportDistanceGoal.targetValue, distanceUnit)} ${distanceUnit}`
+    : formatSportDistanceSummary(sportSpec, distanceUnit);
+  const targetCaloriesLabel = activeSportCalorieGoal
+    ? Math.round(activeSportCalorieGoal.targetValue)
+    : estimateSportTargetCalories(sportSpec, profile?.weightKg);
+  const targetPaceLabel = formatPaceRangeForUnit(sportSpec, distanceUnit);
+  const [fastPaceBound, slowPaceBound] = sportSpec.targetPaceSecPerKmRange;
+  const livePaceZoneText = !avgPaceSecPerKm
+    ? 'Đang đo pace hiện tại'
+    : avgPaceSecPerKm < fastPaceBound
+      ? 'Nhanh hơn nhịp mục tiêu'
+      : avgPaceSecPerKm <= slowPaceBound
+        ? 'Đúng vùng pace mục tiêu'
+        : 'Chậm hơn nhẹ — giữ đều nhịp';
   const mapRef = useRef<MapView | null>(null);
   const holdAnim = useRef(new Animated.Value(0)).current;
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdCompletedRef = useRef(false);
   const [holdingFinish, setHoldingFinish] = useState(false);
   const [holdWidth, setHoldWidth] = useState(0);
 
@@ -156,7 +192,10 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
   }, [routeCoords]);
 
   const startHoldFinish = () => {
+    if (isSyncing) return;
+    holdCompletedRef.current = false;
     setHoldingFinish(true);
+    holdAnim.stopAnimation();
     holdAnim.setValue(0);
     Animated.timing(holdAnim, {
       toValue: 1,
@@ -165,6 +204,8 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
     }).start();
 
     holdTimerRef.current = setTimeout(() => {
+      holdTimerRef.current = null;
+      holdCompletedRef.current = true;
       setHoldingFinish(false);
       holdAnim.setValue(0);
       finishWorkout();
@@ -177,6 +218,7 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
       holdTimerRef.current = null;
     }
     setHoldingFinish(false);
+    holdAnim.stopAnimation();
     Animated.timing(holdAnim, {
       toValue: 0,
       duration: 150,
@@ -184,6 +226,11 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
     }).start();
   };
   const handleFinishPress = () => {
+    if (holdCompletedRef.current) {
+      holdCompletedRef.current = false;
+      return;
+    }
+    if (isSyncing) return;
     Alert.alert(
       'Kết thúc buổi tập',
       'Bạn có chắc chắn muốn dừng và lưu buổi tập này không?',
@@ -367,6 +414,35 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
           },
         ]}
       >
+        {/* Training Mode & Sport-Specific Target Guide */}
+        <View
+          style={[
+            styles.modeBanner,
+            {
+              backgroundColor: colors.surfaceAlt,
+              borderColor: colors.border,
+              borderRadius: radius.md,
+              paddingHorizontal: spacing.sm,
+              paddingVertical: spacing.xs,
+              marginBottom: spacing.sm,
+            },
+          ]}
+        >
+          <View style={styles.modeBannerTop}>
+            <Text style={[typography.caption, { color: colors.primary, fontWeight: '700' }]}>
+              {sportSpec.label} · {sportSpec.modeTitle}
+            </Text>
+            <Text style={[typography.caption, tabularNums, { color: colors.textMuted }]}>
+              {fitnessLevelSpec.label}
+            </Text>
+          </View>
+          <Text style={[typography.caption, tabularNums, { color: colors.text }]}>
+            {status === 'IDLE'
+              ? `Mục tiêu ${targetDistanceLabel} · ~${targetCaloriesLabel} kcal · ${sportSpec.targetDurationMin}p · Pace ${targetPaceLabel}`
+              : `Mục tiêu ${targetDistanceLabel} · Pace ${targetPaceLabel} · ${livePaceZoneText}`}
+          </Text>
+        </View>
+
         {/* Exercise Type Selector (only when IDLE) */}
         {status === 'IDLE' ? (
           <View
@@ -377,11 +453,14 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
           >
             {(['WALKING', 'RUNNING', 'CYCLING'] as ExerciseType[]).map(t => {
               const meta = EXERCISE_TYPE_META[t];
+              const tSpec = getSportTrainingSpec(t, profile?.fitnessLevel);
+              const tKcal = estimateSportTargetCalories(tSpec, profile?.weightKg);
               const isSelected = selectedType === t;
               return (
                 <Pressable
                   key={t}
                   accessibilityRole="button"
+                  accessibilityLabel={`${meta.label}, mục tiêu ${formatSportDistanceSummary(tSpec, distanceUnit)}, khoảng ${tKcal} kcal`}
                   accessibilityState={{ selected: isSelected }}
                   style={({ pressed }) => [
                     styles.typePill,
@@ -396,17 +475,31 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
                   ]}
                   onPress={() => setSelectedType(t)}
                 >
-                  <Text style={styles.typeIcon}>{meta.icon}</Text>
+                  <View style={styles.typePillHeader}>
+                    <Text style={styles.typeIcon}>{meta.icon}</Text>
+                    <Text
+                      style={[
+                        typography.caption,
+                        {
+                          color: isSelected ? meta.color : colors.text,
+                          fontWeight: '700',
+                        },
+                      ]}
+                    >
+                      {meta.label}
+                    </Text>
+                  </View>
                   <Text
                     style={[
                       typography.caption,
+                      tabularNums,
                       {
                         color: isSelected ? meta.color : colors.textMuted,
-                        fontWeight: '700',
+                        fontSize: 10,
                       },
                     ]}
                   >
-                    {meta.label}
+                    {formatSportDistanceSummary(tSpec, distanceUnit)} · ~{tKcal} kcal
                   </Text>
                 </Pressable>
               );
@@ -569,10 +662,11 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
                         { color: colors.text, fontWeight: '700' },
                       ]}
                     >
-                      {formatDistanceKm(
+                      {formatDistanceValue(
                         finishedSummary.summary.metrics.distanceM,
+                        distanceUnit,
                       )}{' '}
-                      km
+                      {distanceUnit}
                     </Text>
                   </View>
                   <View style={styles.summaryRow}>
@@ -606,10 +700,11 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
                         { color: colors.text, fontWeight: '700' },
                       ]}
                     >
-                      {formatPace(
+                      {formatPaceForUnit(
                         finishedSummary.summary.metrics.avgPaceSecPerKm,
+                        distanceUnit,
                       )}{' '}
-                      /km
+                      /{distanceUnit}
                     </Text>
                   </View>
                   <View style={styles.summaryRow}>
@@ -698,18 +793,33 @@ const styles = StyleSheet.create({
   panel: {
     borderTopWidth: 1,
   },
+  modeBanner: {
+    borderWidth: 1,
+    gap: 2,
+  },
+  modeBannerTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
   typeRow: {
     flexDirection: 'row',
   },
   typePill: {
     flex: 1,
-    minHeight: 44,
-    flexDirection: 'row',
+    minHeight: 54,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 2,
     paddingVertical: 8,
+    paddingHorizontal: 4,
     borderWidth: 1.5,
+  },
+  typePillHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   typeIcon: {
     fontSize: 16,

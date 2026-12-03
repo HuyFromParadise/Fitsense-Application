@@ -5,8 +5,11 @@ import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -223,7 +226,9 @@ export function ChallengesListScreen() {
             />
           </View>
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel="Tạo thử thách mới"
+            hitSlop={4}
             onPress={() => setCreateVisible(true)}
             style={[
               styles.addBtn,
@@ -239,6 +244,10 @@ export function ChallengesListScreen() {
             return (
               <Pressable
                 key={opt.key}
+                accessibilityRole="button"
+                accessibilityLabel={`Lọc thử thách: ${opt.label}`}
+                accessibilityState={{ selected: active }}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 onPress={() => setStatusFilter(opt.key)}
                 style={[
                   styles.chip,
@@ -302,59 +311,72 @@ export function ChallengesListScreen() {
         animationType="slide"
         transparent
         onRequestClose={() => setCreateVisible(false)}>
-        <View style={styles.modalBackdrop}>
-          <View
-            style={[
-              styles.modalSheet,
-              {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-                borderRadius: radius.lg,
-                padding: spacing.lg,
-                gap: spacing.sm,
-              },
-            ]}>
-            <View style={styles.modalHeader}>
-              <Text style={[typography.heading, { color: colors.text }]}>Tạo thử thách mới</Text>
-              <Pressable onPress={() => setCreateVisible(false)} hitSlop={8}>
-                <X size={20} color={colors.textMuted} />
-              </Pressable>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.modalBackdrop}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.modalScrollContent}>
+            <View
+              style={[
+                styles.modalSheet,
+                {
+                  backgroundColor: colors.background,
+                  borderColor: colors.border,
+                  borderRadius: radius.lg,
+                  padding: spacing.lg,
+                  gap: spacing.sm,
+                },
+              ]}>
+              <View style={styles.modalHeader}>
+                <Text style={[typography.heading, { color: colors.text }]}>Tạo thử thách mới</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Đóng hộp thoại tạo thử thách"
+                  onPress={() => setCreateVisible(false)}
+                  hitSlop={8}
+                  style={styles.modalCloseBtn}>
+                  <X size={20} color={colors.textMuted} />
+                </Pressable>
+              </View>
+
+              <Input
+                label="Tên thử thách"
+                value={newTitle}
+                onChangeText={setNewTitle}
+                placeholder="Ví dụ: Tuần lễ 50K bước chân"
+                maxLength={100}
+              />
+              <Input
+                label="Mô tả ngắn"
+                value={newDesc}
+                onChangeText={setNewDesc}
+                placeholder="Cùng đi bộ tối thiểu 7.000 bước mỗi ngày!"
+                maxLength={300}
+              />
+              <Input
+                label="Mục tiêu (bước)"
+                value={newTargetSteps}
+                onChangeText={setNewTargetSteps}
+                keyboardType="numeric"
+              />
+              <Input
+                label="Ngày kết thúc (YYYY-MM-DD)"
+                value={newEndDate}
+                onChangeText={setNewEndDate}
+                placeholder="2026-12-31"
+              />
+
+              <Button
+                title="Tạo & Tham gia ngay"
+                loading={creating}
+                onPress={handleCreateChallenge}
+              />
             </View>
-
-            <Input
-              label="Tên thử thách"
-              value={newTitle}
-              onChangeText={setNewTitle}
-              placeholder="Ví dụ: Tuần lễ 50K bước chân"
-              maxLength={100}
-            />
-            <Input
-              label="Mô tả ngắn"
-              value={newDesc}
-              onChangeText={setNewDesc}
-              placeholder="Cùng đi bộ tối thiểu 7.000 bước mỗi ngày!"
-              maxLength={300}
-            />
-            <Input
-              label="Mục tiêu (bước)"
-              value={newTargetSteps}
-              onChangeText={setNewTargetSteps}
-              keyboardType="numeric"
-            />
-            <Input
-              label="Ngày kết thúc (YYYY-MM-DD)"
-              value={newEndDate}
-              onChangeText={setNewEndDate}
-              placeholder="2026-12-31"
-            />
-
-            <Button
-              title="Tạo & Tham gia ngay"
-              loading={creating}
-              onPress={handleCreateChallenge}
-            />
-          </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
     </SafeAreaView>
   );
@@ -388,6 +410,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   chip: {
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderWidth: 1,
@@ -413,6 +437,9 @@ const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.65)',
+  },
+  modalScrollContent: {
+    flexGrow: 1,
     justifyContent: 'center',
     padding: 20,
   },
@@ -423,5 +450,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  modalCloseBtn: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -1,6 +1,7 @@
 package com.example.fitsense.goal.entity;
 
 import com.example.fitsense.common.base.BaseEntity;
+import com.example.fitsense.exercise.entity.ExerciseType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -32,6 +33,11 @@ public class GoalEntity extends BaseEntity {
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "goal_type", nullable = false, length = 32)
     private GoalType type;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(name = "exercise_type", length = 32)
+    private ExerciseType exerciseType;
 
     @Column(name = "target_value", nullable = false)
     private double targetValue;

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="Segoe UI">
+  <defs>
+    <filter id="dashPhoneShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E1015" />
+  <line id="header-rule" data-pptx-role="decoration" x1="60" y1="150" x2="1220" y2="150" stroke="#2A3140" stroke-width="1" />
+
+  <!-- Page Header -->
+  <g id="p05-header" data-pptx-bounds="56 38 1168 108">
+    <rect x="60" y="44" width="420" height="28" rx="14" fill="#202632" stroke="#2A3140" stroke-width="1" />
+    <circle cx="78" cy="58" r="5" fill="#22C55E" />
+    <text x="92" y="63" font-family="Consolas" font-size="14" font-weight="bold" fill="#22C55E" letter-spacing="0.8">PART 02 · MODULES F5 &amp; F8 — OFFLINE SYNC</text>
+    <text x="60" y="112" font-family="Trebuchet MS" font-size="40" font-weight="bold" fill="#F3F4F6">Offline-First Sync Guarantees Zero Lost Workouts</text>
+    <text x="60" y="140" font-size="18" fill="#9CA3AF">Unified Room storage and idempotent backend reconciliation protect steps and GPS sessions across network drops.</text>
+  </g>
+
+  <!-- 4-Stage Sequential Pipeline Spine -->
+  <g id="p05-stage-spine" data-pptx-bounds="56 158 892 72">
+    <g id="p05-spine-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="homePlate" data-pptx-frame="60 162 214 62" fill="#FF6B00" stroke="none">
+<path d="M 60 162 L 243 162 L 274 193 L 243 224 L 60 224 Z" />
+</g>
+    <text x="150" y="199" font-family="Consolas" font-size="16" font-weight="bold" fill="#0E1015" text-anchor="middle">01 · LOCAL WRITE</text>
+
+    <g id="p05-spine-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="282 162 218 62" fill="#202632" stroke="#FFA94D" stroke-width="1.5">
+<path d="M 282 162 L 469 162 L 500 193 L 469 224 L 282 224 L 313 193 Z" />
+</g>
+    <text x="394" y="199" font-family="Consolas" font-size="16" font-weight="bold" fill="#FFA94D" text-anchor="middle">02 · QUEUE &amp; GATE</text>
+
+    <g id="p05-spine-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="508 162 218 62" fill="#202632" stroke="#38BDF8" stroke-width="1.5">
+<path d="M 508 162 L 695 162 L 726 193 L 695 224 L 508 224 L 539 193 Z" />
+</g>
+    <text x="620" y="199" font-family="Consolas" font-size="16" font-weight="bold" fill="#38BDF8" text-anchor="middle">03 · RECONCILE</text>
+
+    <g id="p05-spine-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="chevron" data-pptx-frame="734 162 210 62" fill="#202632" stroke="#22C55E" stroke-width="1.5">
+<path d="M 734 162 L 913 162 L 944 193 L 913 224 L 734 224 L 765 193 Z" />
+</g>
+    <text x="842" y="199" font-family="Consolas" font-size="16" font-weight="bold" fill="#22C55E" text-anchor="middle">04 · UI FEEDBACK</text>
+  </g>
+
+  <!-- Stage 1 Detail Card -->
+  <g id="p05-stage-1" data-pptx-bounds="56 242 438 158">
+    <rect x="60" y="246" width="430" height="150" rx="16" fill="#181C24" stroke="#FF6B00" stroke-width="1.5" />
+    <use data-icon="tabler-outline/database" x="80" y="264" width="26" height="26" fill="#FF6B00" stroke-width="2" />
+    <text x="116" y="285" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#F3F4F6">1. Immediate Local Write</text>
+    <text x="80" y="316" font-size="16" fill="#F3F4F6">
+      <tspan x="80" dy="0">Steps &amp; GPS workouts commit directly to unified</tspan>
+      <tspan x="80" dy="24">Room DB (<tspan font-family="Consolas" font-size="15" fill="#FFA94D">fitsense.db</tspan>, with legacy migration) so</tspan>
+      <tspan x="80" dy="24" fill="#9CA3AF">screens render in milliseconds while offline.</tspan>
+    </text>
+  </g>
+
+  <!-- Stage 2 Detail Card -->
+  <g id="p05-stage-2" data-pptx-bounds="510 242 438 158">
+    <rect x="514" y="246" width="430" height="150" rx="16" fill="#181C24" stroke="#FFA94D" stroke-width="1.5" />
+    <use data-icon="tabler-outline/refresh" x="534" y="264" width="26" height="26" fill="#FFA94D" stroke-width="2" />
+    <text x="570" y="285" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#F3F4F6">2. Sync Queue &amp; NetInfo Gate</text>
+    <text x="534" y="316" font-size="16" fill="#F3F4F6">
+      <tspan x="534" dy="0"><tspan font-family="Consolas" font-size="15" fill="#FFA94D">SyncGate</tspan> watches network reachability and</tspan>
+      <tspan x="534" dy="24">batches pending daily steps &amp; finished sessions</tspan>
+      <tspan x="534" dy="24" fill="#9CA3AF">using exponential backoff to protect battery.</tspan>
+    </text>
+  </g>
+
+  <!-- Stage 3 Detail Card -->
+  <g id="p05-stage-3" data-pptx-bounds="56 414 438 158">
+    <rect x="60" y="418" width="430" height="150" rx="16" fill="#181C24" stroke="#38BDF8" stroke-width="1.5" />
+    <use data-icon="tabler-outline/cloud-upload" x="80" y="436" width="26" height="26" fill="#38BDF8" stroke-width="2" />
+    <text x="116" y="457" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#F3F4F6">3. Idempotent Server Reconcile</text>
+    <text x="80" y="488" font-size="16" fill="#F3F4F6">
+      <tspan x="80" dy="0"><tspan font-family="Consolas" font-size="14" fill="#38BDF8">POST /api/activities/sync</tspan> &amp; <tspan font-family="Consolas" font-size="14" fill="#38BDF8">/api/sync/reconcile</tspan></tspan>
+      <tspan x="80" dy="24">upsert records by user, date/timezone, and UUID</tspan>
+      <tspan x="80" dy="24" fill="#9CA3AF">so retries never double-count daily totals.</tspan>
+    </text>
+  </g>
+
+  <!-- Stage 4 Detail Card -->
+  <g id="p05-stage-4" data-pptx-bounds="510 414 438 158">
+    <rect x="514" y="418" width="430" height="150" rx="16" fill="#181C24" stroke="#22C55E" stroke-width="1.5" />
+    <use data-icon="tabler-outline/check" x="534" y="436" width="26" height="26" fill="#22C55E" stroke-width="2" />
+    <text x="570" y="457" font-family="Trebuchet MS" font-size="20" font-weight="bold" fill="#F3F4F6">4. Transparent User Feedback</text>
+    <text x="534" y="488" font-size="16" fill="#F3F4F6">
+      <tspan x="534" dy="0"><tspan font-family="Consolas" font-size="15" fill="#22C55E">SyncStatusPill</tspan> on the Today tab surfaces live</tspan>
+      <tspan x="534" dy="24">state (<tspan font-weight="bold" fill="#22C55E">Synced</tspan> vs. pending offline count) right</tspan>
+      <tspan x="534" dy="24" fill="#9CA3AF">above the 8,000-step daily progress ring.</tspan>
+    </text>
+  </g>
+
+  <!-- Bottom Verification Callout -->
+  <g id="p05-reconcile-callout" data-pptx-bounds="56 584 892 72">
+    <rect x="60" y="588" width="884" height="64" rx="14" fill="#202632" stroke="#22C55E" stroke-width="1" />
+    <use data-icon="tabler-outline/shield-check" x="82" y="607" width="26" height="26" fill="#22C55E" stroke-width="2" />
+    <text x="120" y="614" font-size="16" fill="#F3F4F6">
+      <tspan x="120" dy="0"><tspan font-weight="bold" fill="#22C55E">BUG-001 Resolved &amp; Regression-Tested:</tspan> Idempotent upsert by user, timezone,</tspan>
+      <tspan x="120" dy="22" fill="#9CA3AF">and UUID prevents duplicate daily totals across repeated offline sync batches.</tspan>
+    </text>
+  </g>
+
+  <!-- Right Column: Today Dashboard in Light Mode (no-crop 1080x2424 -> 196.04 x 440) -->
+  <g id="p05-phone-light" data-pptx-bounds="964 158 260 496">
+    <rect x="972" y="162" width="244" height="488" rx="26" fill="#181C24" stroke="#22C55E" stroke-width="2" filter="url(#dashPhoneShadow)" />
+    <image href="../images/app_dashboard_light.png" x="995.98" y="174" width="196.04" height="440" preserveAspectRatio="xMidYMid meet" />
+    <text x="1094" y="636" font-family="Consolas" font-size="14" font-weight="bold" fill="#22C55E" text-anchor="middle">Today (Light) · 8,000 Steps</text>
+  </g>
+
+  <!-- Page Footer -->
+  <g id="p05-footer" data-pptx-bounds="56 666 1168 32" fill="#9CA3AF" font-size="15">
+    <text x="60" y="688">Modules F5 &amp; F8 · Live Light-mode capture showing synced indicator, kcal, distance, and active minutes</text>
+    <text x="1220" y="688" font-family="Consolas" text-anchor="end">05 / 11</text>
+  </g>
+</svg>
