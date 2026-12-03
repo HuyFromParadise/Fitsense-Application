@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Activity, BarChart3, Target, User, Zap } from 'lucide-react-native';
 import React, { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../providers/ThemeProvider';
 import { AnalyticsScreen } from '../../features/analytics/screens/AnalyticsScreen';
@@ -51,6 +52,8 @@ const TabBarIcon = memo(function TabBarIcon({
 
 export function MainTabs() {
   const { colors, spacing, typography } = useTheme();
+  const insets = useSafeAreaInsets();
+  const bottomInset = Math.max(insets.bottom, spacing.sm);
 
   return (
     <Tab.Navigator
@@ -69,19 +72,23 @@ export function MainTabs() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           borderTopWidth: StyleSheet.hairlineWidth,
-          minHeight: 68,
+          height: 'auto',
+          minHeight: 62 + bottomInset,
           paddingTop: spacing.xs,
-          paddingBottom: spacing.sm,
+          paddingBottom: bottomInset,
         },
         tabBarItemStyle: {
           minHeight: 48,
           paddingVertical: spacing.xs,
+          paddingHorizontal: 2,
+          justifyContent: 'center',
         },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarLabel: ({ focused, color, children }) => (
           <Text
             adjustsFontSizeToFit
+            maxFontSizeMultiplier={1.45}
             minimumFontScale={0.85}
             numberOfLines={2}
             style={[
@@ -116,6 +123,7 @@ const styles = StyleSheet.create({
   tabLabel: {
     fontSize: 12,
     lineHeight: 15,
+    paddingHorizontal: 2,
     textAlign: 'center',
   },
 });

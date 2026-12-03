@@ -16,6 +16,7 @@ import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Card, EmptyState, ErrorState, Loading } from '../../../components/common';
 import { formatDistanceByUnit, useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
+import { formatCount } from '../../../utils';
 import { useGoals } from '../../goals/useGoals';
 import { getFitnessLevelSpec } from '../../profile/fitnessLevels';
 import { useProfile } from '../../profile/useProfile';
@@ -104,7 +105,7 @@ const StepHistoryRow = memo(function StepHistoryRow({
         <View style={[styles.metricItem, { gap: 4 }]}>
           <Footprints size={14} color={colors.primary} strokeWidth={2} />
           <Text style={[typography.heading, tabularNums, { color: colors.text }]}>
-            {item.steps.toLocaleString('vi-VN')}
+            {formatCount(item.steps)}
           </Text>
           <Text style={[typography.caption, { color: colors.textMuted }]}>bước</Text>
         </View>
@@ -222,7 +223,7 @@ export function StepHistoryScreen() {
             <View>
               <Text style={[typography.caption, { color: colors.textMuted }]}>Tổng bước</Text>
               <Text style={[typography.heading, tabularNums, { color: colors.primary }]}>
-                {summary.steps.toLocaleString('vi-VN')}
+                {formatCount(summary.steps)}
               </Text>
             </View>
             <View>
@@ -234,7 +235,7 @@ export function StepHistoryScreen() {
             <View>
               <Text style={[typography.caption, { color: colors.textMuted }]}>Năng lượng</Text>
               <Text style={[typography.heading, tabularNums, { color: colors.warning }]}>
-                {Math.round(summary.calories).toLocaleString('vi-VN')} kcal
+                {formatCount(summary.calories)} kcal
               </Text>
             </View>
           </View>

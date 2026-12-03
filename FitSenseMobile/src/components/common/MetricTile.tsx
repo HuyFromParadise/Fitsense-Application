@@ -67,7 +67,6 @@ export const MetricTile = memo(function MetricTile({
           </View>
         ) : null}
         <Text
-          numberOfLines={1}
           style={[
             typography.label,
             styles.labelText,
@@ -79,12 +78,14 @@ export const MetricTile = memo(function MetricTile({
 
       <View style={[styles.valueRow, { gap: spacing.xs }]}>
         <Text
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
           numberOfLines={1}
-          style={[typography.title, tabularNums, { color: colors.text }]}>
+          style={[typography.title, tabularNums, styles.valueText, { color: colors.text }]}>
           {value}
         </Text>
         {unit ? (
-          <Text style={[typography.caption, { color: colors.textMuted }]}>
+          <Text style={[typography.caption, styles.unitText, { color: colors.textMuted }]}>
             {unit}
           </Text>
         ) : null}
@@ -107,10 +108,19 @@ const styles = StyleSheet.create({
   },
   labelText: {
     flex: 1,
-    textTransform: 'uppercase',
+    flexShrink: 1,
+    fontSize: 12,
+    lineHeight: 16,
   },
   valueRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
+    flexWrap: 'wrap',
+  },
+  valueText: {
+    flexShrink: 1,
+  },
+  unitText: {
+    flexShrink: 1,
   },
 });

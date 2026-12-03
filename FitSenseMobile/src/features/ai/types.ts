@@ -1,3 +1,4 @@
+import type { ExerciseType } from '../exercise/types';
 import { GoalType } from '../goals/types';
 
 export interface AiChatMessage {
@@ -26,6 +27,7 @@ export interface AiChatResponse {
 
 export interface AiRecommendedGoal {
   type: GoalType;
+  exerciseType?: ExerciseType | null;
   targetValue: number;
   reason: string;
 }

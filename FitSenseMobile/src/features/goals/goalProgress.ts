@@ -3,6 +3,7 @@ import type { TodayActivity } from '../../stores/useTodayActivity';
 import type { LocalExerciseRow } from '../../types/native-interface';
 import { EXERCISE_TYPE_META, formatDistanceValue } from '../exercise/exerciseUtils';
 import type { ExerciseType } from '../exercise/types';
+import { formatCount } from '../../utils';
 import type { Goal } from './types';
 
 export interface SportExerciseTotals {
@@ -154,22 +155,22 @@ export function formatGoalProgress(
 
   switch (goal.type) {
     case 'DAILY_STEPS':
-      return `${Math.round(daily.steps).toLocaleString()} / ${target.toLocaleString()} bước`;
+      return `${formatCount(daily.steps)} / ${formatCount(target)} bước`;
     case 'DAILY_DISTANCE': {
       const distM = sport ? (todaySport?.distanceM ?? 0) : daily.distanceM;
       return `${formatDistanceValue(distM, unit)} / ${formatDistanceValue(target, unit)} ${unit}`;
     }
     case 'DAILY_CALORIES': {
       const cal = sport ? (todaySport?.calories ?? 0) : daily.calories;
-      return `${Math.round(cal)} / ${target.toLocaleString()} kcal`;
+      return `${formatCount(cal)} / ${formatCount(target)} kcal`;
     }
     case 'WEEKLY_EXERCISE_DURATION': {
       const durSec = sport ? (weekSport?.durationSeconds ?? 0) : weekly.durationSeconds;
-      return `${Math.round(durSec / 60)} / ${target.toLocaleString()} phút`;
+      return `${formatCount(durSec / 60)} / ${formatCount(target)} phút`;
     }
     case 'WEEKLY_EXERCISE_COUNT': {
       const count = sport ? (weekSport?.count ?? 0) : weekly.count;
-      return `${count} / ${target.toLocaleString()} buổi`;
+      return `${formatCount(count)} / ${formatCount(target)} buổi`;
     }
   }
 }

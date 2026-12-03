@@ -44,7 +44,7 @@ import {
 import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { useTodayActivity } from '../../../stores/useTodayActivity';
 import { tabularNums } from '../../../theme';
-import { todayIsoDate } from '../../../utils/date';
+import { formatCount, todayIsoDate } from '../../../utils';
 import { EXERCISE_TYPE_META } from '../../exercise/exerciseUtils';
 import type { ExerciseType } from '../../exercise/types';
 import {
@@ -88,7 +88,6 @@ const GOAL_PRESETS: Record<GoalType, string[]> = {
 };
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const countFormatter = new Intl.NumberFormat('vi-VN');
 
 const SPORT_FILTER_OPTIONS: Array<{ key: ExerciseType | null; label: string }> = [
   { key: null, label: 'Tất cả môn' },
@@ -339,7 +338,7 @@ const GoalForm = memo(function GoalForm({
                       fontWeight: active ? '700' : '500',
                     },
                   ]}>
-                  {countFormatter.format(Number(preset))}
+                  {formatCount(Number(preset))}
                 </Text>
               </Pressable>
             );

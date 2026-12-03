@@ -6,7 +6,7 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Alert,
   Pressable,
@@ -26,27 +26,64 @@ import {
   SkeletonLoader,
 } from '../../../components/common';
 import { useAuthStore } from '../../../stores/useAuthStore';
+import { type DistanceUnit, useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
-import { todayIsoDate } from '../../../utils/date';
+import { formatCount, todayIsoDate } from '../../../utils';
+import { EXERCISE_TYPE_META, formatDistanceValue } from '../../exercise/exerciseUtils';
+import type { ExerciseType } from '../../exercise/types';
 import { goalsApi } from '../../goals/goalsApi';
 import type { GoalType } from '../../goals/types';
 import { aiApi } from '../aiApi';
 
-function formatGoalValueLabel(type: GoalType, targetValue: number): string {
-  const num = targetValue.toLocaleString('vi-VN');
+const SPORT_SCOPE_OPTIONS: Array<{ key: ExerciseType | null; label: string }> = [
+  { key: null, label: 'Tất cả môn' },
+  { key: 'WALKING', label: EXERCISE_TYPE_META.WALKING.label },
+  { key: 'RUNNING', label: EXERCISE_TYPE_META.RUNNING.label },
+  { key: 'CYCLING', label: EXERCISE_TYPE_META.CYCLING.label },
+];
+
+function inferSportFromRecommendation(
+  recommended?: { type: GoalType; exerciseType?: ExerciseType | null; reason: string } | null,
+): ExerciseType | null {
+  if (!recommended || recommended.type === 'DAILY_STEPS') return null;
+  if (recommended.exerciseType) return recommended.exerciseType;
+  const lower = recommended.reason.toLowerCase();
+  if (lower.includes('đạp xe')) return 'CYCLING';
+  if (lower.includes('chạy')) return 'RUNNING';
+  if (lower.includes('đi bộ')) return 'WALKING';
+  return null;
+}
+
+function formatGoalValueLabel(
+  type: GoalType,
+  targetValue: number,
+  distanceUnit: DistanceUnit = 'km',
+  exerciseType?: ExerciseType | null,
+): string {
+  const num = formatCount(targetValue);
+  let base: string;
   switch (type) {
     case 'DAILY_DISTANCE':
-      return `${num} m / ngày`;
+      base = `${formatDistanceValue(targetValue, distanceUnit)} ${distanceUnit} / ngày`;
+      break;
     case 'DAILY_CALORIES':
-      return `${num} kcal / ngày`;
+      base = `${num} kcal / ngày`;
+      break;
     case 'WEEKLY_EXERCISE_DURATION':
-      return `${num} phút / tuần`;
+      base = `${num} phút / tuần`;
+      break;
     case 'WEEKLY_EXERCISE_COUNT':
-      return `${num} buổi / tuần`;
+      base = `${num} buổi / tuần`;
+      break;
     case 'DAILY_STEPS':
     default:
-      return `${num} bước / ngày`;
+      base = `${num} bước / ngày`;
+      break;
   }
+  if (exerciseType && type !== 'DAILY_STEPS') {
+    return `${base} · ${EXERCISE_TYPE_META[exerciseType].label}`;
+  }
+  return base;
 }
 
 export function AiInsightsScreen() {
@@ -54,9 +91,11 @@ export function AiInsightsScreen() {
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
   const uid = useAuthStore(state => state.user?.uid ?? 'guest');
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
 
   const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');
   const [applyingGoal, setApplyingGoal] = useState(false);
+  const [selectedSport, setSelectedSport] = useState<ExerciseType | null>(null);
 
   const { data, isLoading, isRefetching, isError, refetch } = useQuery({
     queryKey: ['ai', 'insights', uid, period],
@@ -64,12 +103,20 @@ export function AiInsightsScreen() {
     staleTime: 60_000,
   });
 
+  useEffect(() => {
+    setSelectedSport(inferSportFromRecommendation(data?.recommendedGoal));
+  }, [data?.recommendedGoal]);
+
+  const appliedSport =
+    data?.recommendedGoal?.type === 'DAILY_STEPS' ? null : selectedSport;
+
   const handleApplyGoal = async () => {
     if (!data?.recommendedGoal) return;
     setApplyingGoal(true);
     try {
       await goalsApi.createGoal({
         type: data.recommendedGoal.type,
+        exerciseType: appliedSport,
         targetValue: data.recommendedGoal.targetValue,
         startsOn: todayIsoDate(),
         enabled: true,
@@ -77,7 +124,12 @@ export function AiInsightsScreen() {
       await queryClient.invalidateQueries({ queryKey: ['goals'] });
       Alert.alert(
         'Đã áp dụng mục tiêu AI',
-        `Mục tiêu ${formatGoalValueLabel(data.recommendedGoal.type, data.recommendedGoal.targetValue)} đã được tạo.`,
+        `Mục tiêu ${formatGoalValueLabel(
+          data.recommendedGoal.type,
+          data.recommendedGoal.targetValue,
+          distanceUnit,
+          appliedSport,
+        )} đã được tạo.`,
       );
     } catch (err: any) {
       Alert.alert('Chưa thể tạo mục tiêu', err?.message || 'Vui lòng kiểm tra kết nối và thử lại.');
@@ -163,7 +215,7 @@ export function AiInsightsScreen() {
             <View style={[styles.rowBetween, { gap: spacing.sm }]}>
               <View style={[styles.badgeRow, { gap: spacing.xs }]}>
                 <Brain size={18} color={colors.primary} strokeWidth={2.2} />
-                <Text style={[typography.heading, { color: colors.text }]}>
+                <Text style={[typography.heading, styles.badgeText, { color: colors.text }]}>
                   Dự đoán Hoàn thành Mục tiêu
                 </Text>
               </View>
@@ -187,7 +239,7 @@ export function AiInsightsScreen() {
               </Text>
               <View style={styles.flex}>
                 <Text style={[typography.label, { color: colors.text }]}>
-                  Dự kiến cuối kỳ: {data.projectedTotalSteps.toLocaleString('vi-VN')} bước
+                  Dự kiến cuối kỳ: {formatCount(data.projectedTotalSteps)} bước
                 </Text>
                 <Text style={[typography.caption, { color: colors.textMuted, marginTop: 2 }]}>
                   {data.trendAssessment}
@@ -235,11 +287,55 @@ export function AiInsightsScreen() {
               {formatGoalValueLabel(
                 data.recommendedGoal.type,
                 data.recommendedGoal.targetValue,
+                distanceUnit,
+                appliedSport,
               )}
             </Text>
             <Text style={[typography.caption, { color: colors.textMuted }]}>
               {data.recommendedGoal.reason}
             </Text>
+            {data.recommendedGoal.type !== 'DAILY_STEPS' ? (
+              <View style={{ gap: spacing.xs }}>
+                <Text style={[typography.caption, { color: colors.textMuted }]}>
+                  Áp dụng cho môn tập
+                </Text>
+                <View style={[styles.sportRow, { gap: spacing.xs }]}>
+                  {SPORT_SCOPE_OPTIONS.map(opt => {
+                    const active = selectedSport === opt.key;
+                    return (
+                      <Pressable
+                        key={opt.key ?? 'ALL'}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Áp dụng cho ${opt.label}`}
+                        accessibilityState={{ selected: active }}
+                        onPress={() => setSelectedSport(opt.key)}
+                        style={({ pressed }) => [
+                          styles.sportChip,
+                          {
+                            backgroundColor: active
+                              ? colors.primaryMuted
+                              : colors.surfaceAlt,
+                            borderColor: active ? colors.primary : colors.border,
+                            borderRadius: radius.pill,
+                            opacity: pressed ? 0.85 : 1,
+                          },
+                        ]}>
+                        <Text
+                          style={[
+                            typography.caption,
+                            {
+                              color: active ? colors.primary : colors.textMuted,
+                              fontWeight: active ? '700' : '500',
+                            },
+                          ]}>
+                          {opt.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            ) : null}
             <Button
               title="Áp dụng mục tiêu này"
               loading={applyingGoal}
@@ -286,12 +382,28 @@ const styles = StyleSheet.create({
   },
   rowBetween: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   badgeRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 1,
+  },
+  badgeText: {
+    flexShrink: 1,
+  },
+  sportRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  sportChip: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderWidth: 1,
   },
   sourcePill: {
     paddingHorizontal: 10,

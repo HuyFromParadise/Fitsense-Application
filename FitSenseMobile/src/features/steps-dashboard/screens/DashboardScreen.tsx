@@ -160,37 +160,40 @@ export function DashboardScreen() {
         gap: spacing.lg,
       }}
       style={{ backgroundColor: colors.background }}>
-      <View style={[styles.header, { gap: spacing.sm }]}>
-        <View style={styles.headerText}>
+      <View style={[styles.headerContainer, { gap: spacing.xs }]}>
+        <View style={[styles.headerMetaRow, { gap: spacing.sm }]}>
           <Text
-            numberOfLines={1}
-            style={[typography.title, { color: colors.text }]}>
-            {greeting}
-          </Text>
-          <Text style={[typography.caption, { color: colors.textMuted, textTransform: 'capitalize' }]}>
+            style={[
+              typography.caption,
+              styles.headerDate,
+              { color: colors.textMuted, textTransform: 'capitalize' },
+            ]}>
             {dateLabel}
           </Text>
+          <View style={[styles.headerActions, { gap: spacing.xs }]}>
+            <SyncStatusPill />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Mở hộp thư thông báo"
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+              onPress={() => rootNavigation.navigate('NotificationsInbox')}
+              style={({ pressed }) => [
+                styles.bellButton,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                  borderWidth: 1,
+                  borderRadius: radius.pill,
+                  opacity: pressed ? 0.8 : 1,
+                },
+              ]}>
+              <Bell size={18} color={colors.primary} strokeWidth={2.2} />
+            </Pressable>
+          </View>
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-          <SyncStatusPill />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Mở hộp thư thông báo"
-            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-            onPress={() => rootNavigation.navigate('NotificationsInbox')}
-            style={({ pressed }) => [
-              styles.bellButton,
-              {
-                backgroundColor: colors.surface,
-                borderColor: colors.border,
-                borderWidth: 1,
-                borderRadius: radius.pill,
-                opacity: pressed ? 0.8 : 1,
-              },
-            ]}>
-            <Bell size={18} color={colors.primary} strokeWidth={2.2} />
-          </Pressable>
-        </View>
+        <Text style={[typography.title, { color: colors.text }]}>
+          {greeting}
+        </Text>
       </View>
 
       <SyncErrorBanner />
@@ -272,14 +275,22 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
-  header: {
+  headerContainer: {
+    width: '100%',
+  },
+  headerMetaRow: {
     alignItems: 'center',
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
   },
-  headerText: {
-    flex: 1,
+  headerDate: {
     flexShrink: 1,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexShrink: 0,
   },
   syncError: {
     alignItems: 'center',

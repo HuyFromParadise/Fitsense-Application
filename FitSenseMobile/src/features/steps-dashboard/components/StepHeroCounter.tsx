@@ -19,12 +19,10 @@ import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { useTodayActivity } from '../../../stores/useTodayActivity';
 import { tabularNums } from '../../../theme';
 import type { StepSnapshotRow } from '../../../types/native-interface';
-import { deviceTimeZone } from '../../../utils/date';
+import { deviceTimeZone, formatCount } from '../../../utils';
 import { formatDistanceValue } from '../../exercise/exerciseUtils';
 import { dashboardMetrics } from '../dashboardMetrics';
 import { useStepCounter } from '../useStepCounter';
-
-const stepsFormatter = new Intl.NumberFormat();
 
 const GoalRing = memo(function GoalRing({
   progress,
@@ -85,7 +83,7 @@ const GoalRing = memo(function GoalRing({
             tabularNums,
             { color: colors.text },
           ]}>
-          {stepsFormatter.format(steps)}
+          {formatCount(steps)}
         </Text>
         <Text
           style={[
@@ -93,7 +91,7 @@ const GoalRing = memo(function GoalRing({
             tabularNums,
             { color: colors.textMuted, fontWeight: '600' },
           ]}>
-          / {stepsFormatter.format(goal)} bước
+          / {formatCount(goal)} bước
         </Text>
       </View>
     </View>
@@ -261,7 +259,7 @@ export const StepHeroCounter = memo(function StepHeroCounter({
         <Text style={[typography.caption, tabularNums, { color: colors.textMuted }]}>
           {isCompleted
             ? 'Tuyệt vời! Bạn đã đạt mục tiêu bước chân hôm nay.'
-            : `Còn ${stepsFormatter.format(remainingSteps)} bước nữa để hoàn thành mục tiêu`}
+            : `Còn ${formatCount(remainingSteps)} bước nữa để hoàn thành mục tiêu`}
         </Text>
       </Card>
 
@@ -276,7 +274,7 @@ export const StepHeroCounter = memo(function StepHeroCounter({
         <MetricTile
           icon={<Flame size={14} color={colors.primary} strokeWidth={2} />}
           label="Calo"
-          value={String(Math.round(metrics.calories))}
+          value={formatCount(metrics.calories)}
           unit="kcal"
           style={styles.flex}
         />

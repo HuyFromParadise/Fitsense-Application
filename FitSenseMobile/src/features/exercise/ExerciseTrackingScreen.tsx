@@ -14,6 +14,7 @@ import {
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -272,13 +273,18 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
   });
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: colors.background, paddingTop: insets.top },
+      ]}>
       {/* Live GPS Map */}
       <View style={styles.mapContainer}>
         <MapView
           ref={mapRef}
           style={styles.map}
           initialRegion={DEFAULT_REGION}
+          mapPadding={{ top: 56, right: 0, bottom: 0, left: 0 }}
           customMapStyle={isDark ? DARK_MAP_STYLE : undefined}
           showsUserLocation
           showsMyLocationButton={false}
@@ -330,7 +336,7 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
           style={[
             styles.topOverlay,
             {
-              top: insets.top + spacing.md,
+              top: spacing.md,
               left: spacing.md,
               right: spacing.md,
             },
@@ -408,176 +414,201 @@ export const ExerciseTrackingScreen: React.FC<ExerciseTrackingScreenProps> = ({
             borderColor: colors.border,
             borderTopLeftRadius: radius.xl,
             borderTopRightRadius: radius.xl,
-            paddingHorizontal: spacing.lg,
-            paddingTop: spacing.md,
-            paddingBottom: Math.max(insets.bottom, spacing.md),
           },
         ]}
       >
-        {/* Training Mode & Sport-Specific Target Guide */}
-        <View
-          style={[
-            styles.modeBanner,
-            {
-              backgroundColor: colors.surfaceAlt,
-              borderColor: colors.border,
-              borderRadius: radius.md,
-              paddingHorizontal: spacing.sm,
-              paddingVertical: spacing.xs,
-              marginBottom: spacing.sm,
-            },
-          ]}
-        >
-          <View style={styles.modeBannerTop}>
-            <Text style={[typography.caption, { color: colors.primary, fontWeight: '700' }]}>
-              {sportSpec.label} · {sportSpec.modeTitle}
-            </Text>
-            <Text style={[typography.caption, tabularNums, { color: colors.textMuted }]}>
-              {fitnessLevelSpec.label}
-            </Text>
-          </View>
-          <Text style={[typography.caption, tabularNums, { color: colors.text }]}>
-            {status === 'IDLE'
-              ? `Mục tiêu ${targetDistanceLabel} · ~${targetCaloriesLabel} kcal · ${sportSpec.targetDurationMin}p · Pace ${targetPaceLabel}`
-              : `Mục tiêu ${targetDistanceLabel} · Pace ${targetPaceLabel} · ${livePaceZoneText}`}
-          </Text>
-        </View>
-
-        {/* Exercise Type Selector (only when IDLE) */}
-        {status === 'IDLE' ? (
+        <ScrollView
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{
+            paddingHorizontal: spacing.lg,
+            paddingTop: spacing.md,
+            paddingBottom: Math.max(insets.bottom, spacing.md),
+          }}>
+          {/* Training Mode & Sport-Specific Target Guide */}
           <View
             style={[
-              styles.typeRow,
-              { gap: spacing.sm, marginBottom: spacing.md },
+              styles.modeBanner,
+              {
+                backgroundColor: colors.surfaceAlt,
+                borderColor: colors.border,
+                borderRadius: radius.md,
+                paddingHorizontal: spacing.sm,
+                paddingVertical: spacing.xs,
+                marginBottom: spacing.sm,
+              },
             ]}
           >
-            {(['WALKING', 'RUNNING', 'CYCLING'] as ExerciseType[]).map(t => {
-              const meta = EXERCISE_TYPE_META[t];
-              const tSpec = getSportTrainingSpec(t, profile?.fitnessLevel);
-              const tKcal = estimateSportTargetCalories(tSpec, profile?.weightKg);
-              const isSelected = selectedType === t;
-              return (
-                <Pressable
-                  key={t}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${meta.label}, mục tiêu ${formatSportDistanceSummary(tSpec, distanceUnit)}, khoảng ${tKcal} kcal`}
-                  accessibilityState={{ selected: isSelected }}
-                  style={({ pressed }) => [
-                    styles.typePill,
-                    {
-                      borderColor: isSelected ? meta.color : colors.border,
-                      backgroundColor: isSelected
-                        ? colors.primaryMuted
-                        : colors.surfaceAlt,
-                      borderRadius: radius.md,
-                      opacity: pressed ? 0.85 : 1,
-                    },
-                  ]}
-                  onPress={() => setSelectedType(t)}
-                >
-                  <View style={styles.typePillHeader}>
-                    <Text style={styles.typeIcon}>{meta.icon}</Text>
+            <View style={styles.modeBannerTop}>
+              <Text
+                style={[
+                  typography.caption,
+                  styles.modeBannerTitle,
+                  { color: colors.primary, fontWeight: '700' },
+                ]}>
+                {sportSpec.label} · {sportSpec.modeTitle}
+              </Text>
+              <Text
+                style={[
+                  typography.caption,
+                  tabularNums,
+                  styles.modeBannerLevel,
+                  { color: colors.textMuted },
+                ]}>
+                {fitnessLevelSpec.label}
+              </Text>
+            </View>
+            <Text style={[typography.caption, tabularNums, { color: colors.text }]}>
+              {status === 'IDLE'
+                ? `Mục tiêu ${targetDistanceLabel} · ~${targetCaloriesLabel} kcal · ${sportSpec.targetDurationMin}p · Pace ${targetPaceLabel}`
+                : `Mục tiêu ${targetDistanceLabel} · Pace ${targetPaceLabel} · ${livePaceZoneText}`}
+            </Text>
+          </View>
+
+          {/* Exercise Type Selector (only when IDLE) */}
+          {status === 'IDLE' ? (
+            <View
+              style={[
+                styles.typeRow,
+                { gap: spacing.sm, marginBottom: spacing.md },
+              ]}
+            >
+              {(['WALKING', 'RUNNING', 'CYCLING'] as ExerciseType[]).map(t => {
+                const meta = EXERCISE_TYPE_META[t];
+                const tSpec = getSportTrainingSpec(t, profile?.fitnessLevel);
+                const tKcal = estimateSportTargetCalories(tSpec, profile?.weightKg);
+                const isSelected = selectedType === t;
+                return (
+                  <Pressable
+                    key={t}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${meta.label}, mục tiêu ${formatSportDistanceSummary(tSpec, distanceUnit)}, khoảng ${tKcal} kcal`}
+                    accessibilityState={{ selected: isSelected }}
+                    style={({ pressed }) => [
+                      styles.typePill,
+                      {
+                        borderColor: isSelected ? meta.color : colors.border,
+                        backgroundColor: isSelected
+                          ? colors.primaryMuted
+                          : colors.surfaceAlt,
+                        borderRadius: radius.md,
+                        opacity: pressed ? 0.85 : 1,
+                      },
+                    ]}
+                    onPress={() => setSelectedType(t)}
+                  >
+                    <View style={styles.typePillHeader}>
+                      <Text style={styles.typeIcon}>{meta.icon}</Text>
+                      <Text
+                        style={[
+                          typography.caption,
+                          styles.typePillLabel,
+                          {
+                            color: isSelected ? meta.color : colors.text,
+                            fontWeight: '700',
+                          },
+                        ]}
+                      >
+                        {meta.label}
+                      </Text>
+                    </View>
                     <Text
                       style={[
                         typography.caption,
+                        tabularNums,
+                        styles.typePillSummary,
                         {
-                          color: isSelected ? meta.color : colors.text,
-                          fontWeight: '700',
+                          color: isSelected ? meta.color : colors.textMuted,
+                          fontSize: 10,
                         },
                       ]}
                     >
-                      {meta.label}
+                      {formatSportDistanceSummary(tSpec, distanceUnit)} · ~{tKcal} kcal
                     </Text>
-                  </View>
-                  <Text
-                    style={[
-                      typography.caption,
-                      tabularNums,
-                      {
-                        color: isSelected ? meta.color : colors.textMuted,
-                        fontSize: 10,
-                      },
-                    ]}
-                  >
-                    {formatSportDistanceSummary(tSpec, distanceUnit)} · ~{tKcal} kcal
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        ) : null}
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : null}
 
-        <LivePaceReadout
-          elapsedSeconds={elapsedSeconds}
-          distanceM={distanceM}
-          avgPaceSecPerKm={avgPaceSecPerKm}
-          currentSpeedMps={currentSpeedMps}
-          calories={calories}
-        />
+          <LivePaceReadout
+            elapsedSeconds={elapsedSeconds}
+            distanceM={distanceM}
+            avgPaceSecPerKm={avgPaceSecPerKm}
+            currentSpeedMps={currentSpeedMps}
+            calories={calories}
+          />
 
-        {/* Bottom Thumb-Zone Action Controls (>= 56dp height) */}
-        <View style={styles.controls}>
-          {status === 'IDLE' ? (
-            <Button
-              title={`Bắt đầu ${activeMeta.label}`}
-              onPress={startWorkout}
-              style={styles.thumbControlBtn}
-            />
-          ) : (
-            <View style={[styles.activeControls, { gap: spacing.sm }]}>
+          {/* Bottom Thumb-Zone Action Controls (>= 56dp height) */}
+          <View style={styles.controls}>
+            {status === 'IDLE' ? (
               <Button
-                title={status === 'ACTIVE' ? 'Tạm dừng' : 'Tiếp tục'}
-                variant={status === 'ACTIVE' ? 'secondary' : 'primary'}
-                onPress={status === 'ACTIVE' ? pauseWorkout : resumeWorkout}
-                style={[styles.controlHalf, styles.thumbControlBtn]}
+                title={`Bắt đầu ${activeMeta.label}`}
+                onPress={startWorkout}
+                style={styles.thumbControlBtn}
               />
+            ) : (
+              <View style={[styles.activeControls, { gap: spacing.sm }]}>
+                <Button
+                  title={status === 'ACTIVE' ? 'Tạm dừng' : 'Tiếp tục'}
+                  variant={status === 'ACTIVE' ? 'secondary' : 'primary'}
+                  onPress={status === 'ACTIVE' ? pauseWorkout : resumeWorkout}
+                  style={[styles.controlHalf, styles.thumbControlBtn]}
+                />
 
-              {/* Hold-for-2s Finish Button with single-tap confirmation */}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Giữ 2 giây để kết thúc buổi tập"
-                onPress={handleFinishPress}
-                onPressIn={startHoldFinish}
-                onPressOut={cancelHoldFinish}
-                disabled={isSyncing}
-                onLayout={e => setHoldWidth(e.nativeEvent.layout.width)}
-                style={[
-                  styles.holdFinishBtn,
-                  styles.controlHalf,
-                  {
-                    backgroundColor: colors.danger,
-                    borderColor: colors.danger,
-                    borderRadius: radius.md,
-                    opacity: isSyncing ? 0.5 : 1,
-                  },
-                ]}
-              >
-                <Animated.View
+                {/* Hold-for-2s Finish Button with single-tap confirmation */}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Giữ 2 giây để kết thúc buổi tập"
+                  onPress={handleFinishPress}
+                  onPressIn={startHoldFinish}
+                  onPressOut={cancelHoldFinish}
+                  disabled={isSyncing}
+                  onLayout={e => setHoldWidth(e.nativeEvent.layout.width)}
                   style={[
-                    styles.holdProgressFill,
+                    styles.holdFinishBtn,
+                    styles.controlHalf,
                     {
-                      backgroundColor: colors.primaryPressed,
-                      transform: [
-                        { translateX: holdTranslateX },
-                        { scaleX: holdAnim },
-                      ],
+                      backgroundColor: colors.danger,
+                      borderColor: colors.danger,
+                      borderRadius: radius.md,
+                      opacity: isSyncing ? 0.5 : 1,
                     },
                   ]}
-                />
-                <View style={[styles.holdFinishContent, { gap: spacing.xs }]}>
-                  <Square size={14} color={colors.onDanger} fill={colors.onDanger} />
-                  <Text style={[typography.label, { color: colors.onDanger }]}>
-                    {isSyncing
-                      ? 'Đang lưu...'
-                      : holdingFinish
-                      ? 'Giữ 2s để kết thúc...'
-                      : 'Giữ kết thúc'}
-                  </Text>
-                </View>
-              </Pressable>
-            </View>
-          )}
-        </View>
+                >
+                  <Animated.View
+                    style={[
+                      styles.holdProgressFill,
+                      {
+                        backgroundColor: colors.primaryPressed,
+                        transform: [
+                          { translateX: holdTranslateX },
+                          { scaleX: holdAnim },
+                        ],
+                      },
+                    ]}
+                  />
+                  <View style={[styles.holdFinishContent, { gap: spacing.xs }]}>
+                    <Square size={14} color={colors.onDanger} fill={colors.onDanger} />
+                    <Text
+                      style={[
+                        typography.label,
+                        styles.holdFinishLabel,
+                        { color: colors.onDanger },
+                      ]}>
+                      {isSyncing
+                        ? 'Đang lưu...'
+                        : holdingFinish
+                        ? 'Giữ 2s để kết thúc...'
+                        : 'Giữ kết thúc'}
+                    </Text>
+                  </View>
+                </Pressable>
+              </View>
+            )}
+          </View>
+        </ScrollView>
       </View>
 
       {/* Summary Modal on Finish */}
@@ -755,6 +786,7 @@ const styles = StyleSheet.create({
   },
   mapContainer: {
     flex: 1,
+    minHeight: 160,
     position: 'relative',
   },
   map: {
@@ -792,6 +824,8 @@ const styles = StyleSheet.create({
   },
   panel: {
     borderTopWidth: 1,
+    maxHeight: '66%',
+    overflow: 'hidden',
   },
   modeBanner: {
     borderWidth: 1,
@@ -799,9 +833,17 @@ const styles = StyleSheet.create({
   },
   modeBannerTop: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 8,
+    gap: 6,
+  },
+  modeBannerTitle: {
+    flexShrink: 1,
+    flexGrow: 1,
+  },
+  modeBannerLevel: {
+    flexShrink: 0,
   },
   typeRow: {
     flexDirection: 'row',
@@ -813,13 +855,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 2,
     paddingVertical: 8,
-    paddingHorizontal: 4,
+    paddingHorizontal: 6,
     borderWidth: 1.5,
   },
   typePillHeader: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 4,
+  },
+  typePillLabel: {
+    flexShrink: 1,
+    textAlign: 'center',
+  },
+  typePillSummary: {
+    textAlign: 'center',
   },
   typeIcon: {
     fontSize: 16,
@@ -854,7 +905,12 @@ const styles = StyleSheet.create({
   holdFinishContent: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal: 8,
     zIndex: 1,
+  },
+  holdFinishLabel: {
+    flexShrink: 1,
+    textAlign: 'center',
   },
   modalOverlay: {
     flex: 1,

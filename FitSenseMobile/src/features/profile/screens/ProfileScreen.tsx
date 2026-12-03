@@ -20,6 +20,7 @@ import { Notification } from '../../../services/native';
 import { useAuthStore } from '../../../stores/useAuthStore';
 import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
+import { formatCount } from '../../../utils';
 import { useGoals } from '../../goals/useGoals';
 import {
   estimateSportTargetCalories,
@@ -448,7 +449,7 @@ export function ProfileScreen() {
                 <Text style={[typography.caption, { color: colors.textMuted, fontSize: 11 }]}>Bước/ngày</Text>
               </View>
               <Text style={[typography.label, tabularNums, { color: colors.text }]}>
-                {selectedLevelSpec.dailyStepGoal.toLocaleString('vi-VN')}
+                {formatCount(selectedLevelSpec.dailyStepGoal)}
               </Text>
             </View>
 
@@ -500,7 +501,7 @@ export function ProfileScreen() {
               );
             })}
             <Text style={[typography.caption, { color: colors.primary, fontSize: 11, marginTop: 2 }]}>
-              Khi bấm Lưu thay đổi, mục tiêu bước mỗi ngày (nếu đang bật) sẽ tự cập nhật thành {selectedLevelSpec.dailyStepGoal.toLocaleString('vi-VN')} bước.
+              Khi bấm Lưu thay đổi, mục tiêu bước mỗi ngày (nếu đang bật) sẽ tự cập nhật thành {formatCount(selectedLevelSpec.dailyStepGoal)} bước.
             </Text>
           </View>
         </View>
@@ -566,7 +567,7 @@ export function ProfileScreen() {
       <Card style={{ marginBottom: spacing.md, gap: spacing.sm }}>
         <Button
           title="Cài đặt ứng dụng & Đơn vị đo"
-          variant="primary"
+          variant="secondary"
           onPress={() => rootNavigation.navigate('Settings')}
         />
         <Button
@@ -685,6 +686,7 @@ const styles = StyleSheet.create({
   },
   levelHeaderRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
@@ -707,8 +709,10 @@ const styles = StyleSheet.create({
   },
   sportPlanRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 6,
     paddingHorizontal: 8,
     paddingVertical: 5,
   },

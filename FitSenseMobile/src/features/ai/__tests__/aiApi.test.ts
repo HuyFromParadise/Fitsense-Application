@@ -71,7 +71,7 @@ describe('aiApi', () => {
     const result = await aiApi.chat('Tôi cần đi thêm bao nhiêu bước?');
     expect(result.source).toBe('local-telemetry');
     expect(result.metricsSnapshot.todaySteps).toBe(6400);
-    expect(result.reply).toContain('6.400');
+    expect(result.reply).toContain('6,400');
   });
 
   it('falls back to local-telemetry insights when GET /api/ai/insights fails', async () => {

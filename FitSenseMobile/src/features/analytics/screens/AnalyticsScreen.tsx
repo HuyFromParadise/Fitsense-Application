@@ -39,12 +39,11 @@ import {
 } from '../../../components/common';
 import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
+import { formatCount } from '../../../utils';
 import { formatDistanceValue, formatDuration } from '../../exercise';
 import { useAnalytics } from '../useAnalytics';
 
 type ChartMetric = 'distance' | 'steps' | 'calories';
-
-const numberFormatter = new Intl.NumberFormat('vi-VN');
 
 function formatShortLabel(dateStr: string): string {
   const parts = dateStr.split('-');
@@ -153,6 +152,11 @@ export function AnalyticsScreen() {
         : data.goalCompletionRate,
     );
   }, [data]);
+  const periodDaysCount = data?.dailyBreakdown?.length ?? 0;
+  const daysMetGoal =
+    periodDaysCount > 0
+      ? Math.round((completionPct / 100) * periodDaysCount)
+      : null;
 
   const chartWidth = Math.max(200, width - spacing.lg * 4 - 24);
 
@@ -351,8 +355,8 @@ export function AnalyticsScreen() {
             <MetricTile
               icon={<Footprints size={14} color={colors.primary} strokeWidth={2} />}
               label="Tổng bước"
-              value={numberFormatter.format(data.totalSteps)}
-              unit={`TB ${numberFormatter.format(Math.round(data.averageStepsPerDay))}/ngày`}
+              value={formatCount(data.totalSteps)}
+              unit={`TB ${formatCount(data.averageStepsPerDay)}/ngày`}
               style={styles.kpiCard}
             />
             <MetricTile
@@ -364,8 +368,13 @@ export function AnalyticsScreen() {
             />
             <MetricTile
               icon={<Target size={14} color={colors.primary} strokeWidth={2} />}
-              label="Đạt mục tiêu"
+              label="Ngày đạt mục tiêu"
               value={`${completionPct}%`}
+              unit={
+                daysMetGoal !== null
+                  ? `${daysMetGoal}/${periodDaysCount} ngày`
+                  : 'Trong kỳ'
+              }
               style={styles.kpiCard}
             />
           </View>
@@ -373,7 +382,7 @@ export function AnalyticsScreen() {
           {/* Activity Trend Chart */}
           <Card style={{ gap: spacing.md }}>
             <View style={[styles.chartHeader, { gap: spacing.sm }]}>
-              <View style={styles.flex}>
+              <View style={styles.chartTitleCol}>
                 <Text style={[typography.heading, { color: colors.text }]}>
                   Xu hướng {mode === 'weekly' ? 'tuần' : 'tháng'} ({chartUnitLabel})
                 </Text>
@@ -498,14 +507,14 @@ export function AnalyticsScreen() {
             <MetricTile
               icon={<Flame size={14} color={colors.warning} strokeWidth={2} />}
               label="Năng lượng tiêu hao"
-              value={numberFormatter.format(Math.round(data.totalCalories))}
+              value={formatCount(data.totalCalories)}
               unit="kcal"
               style={styles.flex}
             />
             <MetricTile
               icon={<Timer size={14} color={colors.primary} strokeWidth={2} />}
               label="Vận động tích cực"
-              value={numberFormatter.format(data.totalActiveMinutes)}
+              value={formatCount(data.totalActiveMinutes)}
               unit="phút"
               style={styles.flex}
             />
@@ -638,8 +647,14 @@ const styles = StyleSheet.create({
   },
   chartHeader: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  chartTitleCol: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 150,
   },
   bestDayRow: {
     flexDirection: 'row',
@@ -648,6 +663,7 @@ const styles = StyleSheet.create({
   },
   metricChips: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
   },
   metricChip: {
     minHeight: 44,
@@ -656,8 +672,8 @@ const styles = StyleSheet.create({
   },
   chartWrapper: {
     alignItems: 'center',
-    overflow: 'hidden',
-    paddingVertical: 4,
+    paddingTop: 4,
+    paddingBottom: 14,
   },
   highlightRow: {
     flexDirection: 'row',

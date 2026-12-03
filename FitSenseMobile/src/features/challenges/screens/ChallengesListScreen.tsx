@@ -20,7 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Button, Card, EmptyState, Input, Loading } from '../../../components/common';
 import { tabularNums } from '../../../theme';
-import { todayIsoDate } from '../../../utils/date';
+import { formatCount, todayIsoDate } from '../../../utils';
 import { challengesApi } from '../challengesApi';
 import type { ChallengeItem, ChallengeStatusFilter } from '../types';
 
@@ -81,7 +81,7 @@ const ChallengeCard = memo(function ChallengeCard({
         <View style={[styles.metaRow, { marginTop: spacing.sm, gap: spacing.md }]}>
           <View style={[styles.rowGap, { gap: 4 }]}>
             <Text style={[typography.label, tabularNums, { color: colors.primary }]}>
-              Mục tiêu {item.targetSteps.toLocaleString('vi-VN')} bước
+              Mục tiêu {formatCount(item.targetSteps)} bước
             </Text>
           </View>
           <View style={[styles.rowGap, { gap: 4 }]}>
