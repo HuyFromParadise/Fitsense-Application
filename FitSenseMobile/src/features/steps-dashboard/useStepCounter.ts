@@ -13,16 +13,26 @@ export function useStepCounter() {
   const [permission, setPermission] = useState<PermissionStatus>('NOT_DETERMINED');
   const [isListening, setIsListening] = useState(false);
 
-  const start = useCallback(async () => {
+  const startTracking = useCallback(async (isActive: () => boolean) => {
     try {
-      const current = await StepCounter.getTodaySteps();
-      setSnapshot(current);
       await StepCounter.start();
+      if (!isActive()) return;
       setIsListening(true);
     } catch {
-      setIsListening(false);
+      if (isActive()) setIsListening(false);
+      return;
+    }
+
+    try {
+      const current = await StepCounter.getTodaySteps();
+      if (isActive()) setSnapshot(current);
+    } catch {
+      // Stationary devices may not emit an initial TYPE_STEP_COUNTER event within the read timeout;
+      // the native listener is already registered and will emit STEP_UPDATE on the first step.
     }
   }, []);
+
+  const start = useCallback(() => startTracking(() => true), [startTracking]);
 
   useEffect(() => {
     let active = true;
@@ -41,15 +51,7 @@ export function useStepCounter() {
       }
 
       if (nextStatus === 'AVAILABLE') {
-        try {
-          const current = await StepCounter.getTodaySteps();
-          if (!active) return;
-          setSnapshot(current);
-          await StepCounter.start();
-          if (active) setIsListening(true);
-        } catch {
-          if (active) setIsListening(false);
-        }
+        await startTracking(() => active);
       }
     })();
 
@@ -58,7 +60,7 @@ export function useStepCounter() {
       unsubscribe();
       StepCounter.stop().catch(() => {});
     };
-  }, []);
+  }, [startTracking]);
 
   const requestPermission = useCallback(async () => {
     const result = await StepCounter.requestPermission();
