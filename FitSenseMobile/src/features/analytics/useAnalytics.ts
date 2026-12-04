@@ -36,6 +36,8 @@ export const useAnalytics = () => {
   const [mode, setMode] = useState<AnalyticsPeriodMode>('weekly');
   const [offset, setOffset] = useState<number>(0);
   const [offlineData, setOfflineData] = useState<PeriodAnalytics | null>(null);
+  const [offlineLoading, setOfflineLoading] = useState<boolean>(false);
+  const [offlineError, setOfflineError] = useState<boolean>(false);
 
   const bounds = useMemo(() => {
     if (mode === 'weekly') {
@@ -67,7 +69,16 @@ export const useAnalytics = () => {
 
   // Offline Room/SQLite fallback computation when server is unreachable
   useEffect(() => {
-    if (!query.isError) return;
+    setOfflineData(null);
+    setOfflineError(false);
+
+    if (!query.isError) {
+      setOfflineLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setOfflineLoading(true);
 
     const buildOfflineAnalytics = async () => {
       try {
@@ -137,6 +148,7 @@ export const useAnalytics = () => {
         }
 
         const daysCount = Math.max(1, breakdown.length);
+        if (cancelled) return;
         setOfflineData({
           periodStart: toIsoDate(bounds.start),
           periodEnd: toIsoDate(bounds.end),
@@ -154,11 +166,23 @@ export const useAnalytics = () => {
         });
       } catch (err) {
         console.warn('Error computing offline analytics:', err);
+        if (!cancelled) {
+          setOfflineError(true);
+        }
+      } finally {
+        if (!cancelled) {
+          setOfflineLoading(false);
+        }
       }
     };
 
     buildOfflineAnalytics();
+    return () => {
+      cancelled = true;
+    };
   }, [query.isError, bounds]);
+
+  const resolvedData = query.data ?? (query.isError ? offlineData : null);
 
   return {
     mode,
@@ -170,8 +194,9 @@ export const useAnalytics = () => {
     goPrev: () => setOffset((o) => o - 1),
     goNext: () => setOffset((o) => Math.min(0, o + 1)),
     canGoNext: offset < 0,
-    data: query.data ?? (query.isError ? offlineData : null),
-    isLoading: query.isLoading,
+    data: resolvedData,
+    isLoading: query.isLoading || (query.isError && offlineLoading && !resolvedData),
+    isError: query.isError && !resolvedData && !offlineLoading && (offlineError || !offlineData),
     isRefetching: query.isRefetching,
     isOfflineFallback: query.isError && Boolean(offlineData),
     refetch: query.refetch,

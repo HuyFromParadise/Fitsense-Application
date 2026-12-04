@@ -1,0 +1,796 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "e1564912f6f989675cb5a00fc24b18fa3e16f0067f67e9fa8eda2bbb377b237f",
+    "file_count": 11,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "15e4c182b0a98f98b5dd3c77adffed91c2a5f611ae01ceab31aca25f215bb6da"
+      },
+      {
+        "file": "02_problem_and_upgrade_scope.svg",
+        "sha256": "c5446bd61d552429af02d5234cc7c92c094f08777ae94efd69bc77ba8a9ac171"
+      },
+      {
+        "file": "03_system_architecture.svg",
+        "sha256": "da386dd363384e504cb7cf37652dc1863e64df62853c67320649f9cba9afac37"
+      },
+      {
+        "file": "04_calorie_parity_fix.svg",
+        "sha256": "5170e9c771bd378831844b97c449c5691b1708b823d833caa46456884fe866c6"
+      },
+      {
+        "file": "05_gemini_ai_personalization.svg",
+        "sha256": "fafc169ac6c2853bcb13964dcbf35214fd9a21780eea8a83f73ba17092ea30c7"
+      },
+      {
+        "file": "06_step_history_live_sync.svg",
+        "sha256": "d68ccf2588816ea829d3e563c7226242b51a7ce4b577eaf7dc15762a4d6ec58f"
+      },
+      {
+        "file": "07_new_screens_and_ux.svg",
+        "sha256": "dc168da11486d1ae484c6d59ed60f85805047cfd206148a8e422ba9dce82e107"
+      },
+      {
+        "file": "08_cloud_security_dx.svg",
+        "sha256": "be29238ed69e4496817cffdaa57639364e9d53527735afca9b512f0fcf75eae3"
+      },
+      {
+        "file": "09_quality_verification.svg",
+        "sha256": "7ed5656630f9870941921a173463b899ca20859a6a8727cb4cd0dba643b5511e"
+      },
+      {
+        "file": "10_production_roadmap.svg",
+        "sha256": "6c59900f2278c5f11a5c8743fc3b123a8744704c6f5c2e69df72f91eb328a3f8"
+      },
+      {
+        "file": "11_closing_takeaway.svg",
+        "sha256": "5cc95a3c89a8b979da9bd8b3442e11de64a65ef985c57cf7c6cc0780cd1bea64"
+      }
+    ]
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 0,
+      "issues": []
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 11,
+    "totals": {
+      "text_elements": 150,
+      "image_placements": 5,
+      "icons": 18,
+      "svg_geometry_elements": 103,
+      "preset_shapes": 0,
+      "page_frame_elements": 16,
+      "marker_uses": 2,
+      "inline_emphasis_runs": 10,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 4,
+      "icons": 5,
+      "presets": 0,
+      "charts": 1,
+      "tables": 2,
+      "formulas": 0,
+      "inline_emphasis_runs": 4,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 8,
+    "geometry_elements": {
+      "circle": 0,
+      "ellipse": 0,
+      "line": 55,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 48
+    },
+    "preset_names": {},
+    "native_objects": {
+      "chart": 1,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 2
+    },
+    "image_page_max_frame_share_range": [
+      0.0954,
+      0.1288
+    ]
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 8,
+          "images": {
+            "placements": 2,
+            "files": [
+              "app_dashboard_light.png",
+              "fitsense_app_icon.jpeg"
+            ],
+            "max_frame_share": 0.1288
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 6,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 8,
+        "tspan_elements": 1
+      },
+      "passed": true,
+      "source_sha256": "15e4c182b0a98f98b5dd3c77adffed91c2a5f611ae01ceab31aca25f215bb6da"
+    },
+    {
+      "file": "02_problem_and_upgrade_scope.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\02_problem_and_upgrade_scope.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 6
+      },
+      "passed": true,
+      "source_sha256": "c5446bd61d552429af02d5234cc7c92c094f08777ae94efd69bc77ba8a9ac171"
+    },
+    {
+      "file": "03_system_architecture.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\03_system_architecture.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 7,
+          "effects": {
+            "inline_emphasis_runs": 1,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 8,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 2
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 13
+      },
+      "passed": true,
+      "source_sha256": "da386dd363384e504cb7cf37652dc1863e64df62853c67320649f9cba9afac37"
+    },
+    {
+      "file": "04_calorie_parity_fix.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\04_calorie_parity_fix.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 22,
+          "images": {
+            "placements": 1,
+            "files": [
+              "app_gps_workout_dark.png"
+            ],
+            "max_frame_share": 0.0954
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 3,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 7,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 7,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 22,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "5170e9c771bd378831844b97c449c5691b1708b823d833caa46456884fe866c6"
+    },
+    {
+      "file": "05_gemini_ai_personalization.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\05_gemini_ai_personalization.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 8,
+          "images": {
+            "placements": 1,
+            "files": [
+              "app_profile_theme_dark.png"
+            ],
+            "max_frame_share": 0.0954
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 8,
+        "tspan_elements": 6
+      },
+      "passed": true,
+      "source_sha256": "fafc169ac6c2853bcb13964dcbf35214fd9a21780eea8a83f73ba17092ea30c7"
+    },
+    {
+      "file": "06_step_history_live_sync.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\06_step_history_live_sync.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 9,
+          "images": {
+            "placements": 1,
+            "files": [
+              "app_step_history_dark.png"
+            ],
+            "max_frame_share": 0.0954
+          },
+          "icons": 2,
+          "effects": {
+            "inline_emphasis_runs": 5,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 9,
+        "tspan_elements": 9
+      },
+      "passed": true,
+      "source_sha256": "d68ccf2588816ea829d3e563c7226242b51a7ce4b577eaf7dc15762a4d6ec58f"
+    },
+    {
+      "file": "07_new_screens_and_ux.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\07_new_screens_and_ux.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 4,
+          "effects": {
+            "inline_emphasis_runs": 1,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 6,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 5,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 9
+      },
+      "passed": true,
+      "source_sha256": "dc168da11486d1ae484c6d59ed60f85805047cfd206148a8e422ba9dce82e107"
+    },
+    {
+      "file": "08_cloud_security_dx.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\08_cloud_security_dx.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 12,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 2,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 12,
+        "tspan_elements": 12
+      },
+      "passed": true,
+      "source_sha256": "be29238ed69e4496817cffdaa57639364e9d53527735afca9b512f0fcf75eae3"
+    },
+    {
+      "file": "09_quality_verification.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\09_quality_verification.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 10,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 1,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 4
+      },
+      "passed": true,
+      "source_sha256": "7ed5656630f9870941921a173463b899ca20859a6a8727cb4cd0dba643b5511e"
+    },
+    {
+      "file": "10_production_roadmap.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\10_production_roadmap.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 7,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "6c59900f2278c5f11a5c8743fc3b123a8744704c6f5c2e69df72f91eb328a3f8"
+    },
+    {
+      "file": "11_closing_takeaway.svg",
+      "path": "E:\\Fitsense-Application\\presentation\\fitsense_minimal_20261203\\svg_output\\11_closing_takeaway.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 8,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 4,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI"
+        ],
+        "text_elements": 8,
+        "tspan_elements": 8
+      },
+      "passed": true,
+      "source_sha256": "5cc95a3c89a8b979da9bd8b3442e11de64a65ef985c57cf7c6cc0780cd1bea64"
+    }
+  ]
+}

@@ -48,13 +48,35 @@ export function calculateCalories(
   let factorPerKgKm = 0.65;
   switch (type) {
     case 'WALKING':
-      factorPerKgKm = 0.65;
+      if (avgSpeedMps < 1.2) {
+        factorPerKgKm = 0.55;
+      } else if (avgSpeedMps < 1.65) {
+        factorPerKgKm = 0.65;
+      } else {
+        factorPerKgKm = 0.78;
+      }
       break;
     case 'RUNNING':
-      factorPerKgKm = avgSpeedMps >= 1.8 ? 1.036 : 0.65;
+      if (avgSpeedMps < 1.8) {
+        factorPerKgKm = 0.65;
+      } else if (avgSpeedMps < 3.0) {
+        factorPerKgKm = 1.0;
+      } else if (avgSpeedMps < 3.8) {
+        factorPerKgKm = 1.08;
+      } else {
+        factorPerKgKm = 1.16;
+      }
       break;
     case 'CYCLING':
-      factorPerKgKm = 0.45;
+      if (avgSpeedMps < 4.5) {
+        factorPerKgKm = 0.38;
+      } else if (avgSpeedMps < 6.5) {
+        factorPerKgKm = 0.48;
+      } else if (avgSpeedMps < 8.5) {
+        factorPerKgKm = 0.58;
+      } else {
+        factorPerKgKm = 0.68;
+      }
       break;
   }
 
@@ -78,6 +100,12 @@ export function formatDistanceKm(meters: number): string {
   return (meters / 1000).toFixed(2);
 }
 
+export function formatDistanceValue(meters: number, unit: 'km' | 'mi' = 'km'): string {
+  if (!isFinite(meters) || meters < 0) return '0.00';
+  const divisor = unit === 'mi' ? 1609.344 : 1000;
+  return (meters / divisor).toFixed(2);
+}
+
 export function formatPace(secPerKm: number | null | undefined): string {
   if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0 || secPerKm > 3600) {
     return "--'--\"";
@@ -87,9 +115,29 @@ export function formatPace(secPerKm: number | null | undefined): string {
   return `${mins}'${String(secs).padStart(2, '0')}"`;
 }
 
+export function formatPaceForUnit(
+  secPerKm: number | null | undefined,
+  unit: 'km' | 'mi' = 'km',
+): string {
+  if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0) {
+    return "--'--\"";
+  }
+  const converted = unit === 'mi' ? secPerKm * 1.609344 : secPerKm;
+  return formatPace(converted);
+}
+
 export function formatSpeedKmh(mps: number | null | undefined): string {
   if (!mps || !isFinite(mps) || mps < 0) return '0.0';
   return (mps * 3.6).toFixed(1);
+}
+
+export function formatSpeedForUnit(
+  mps: number | null | undefined,
+  unit: 'km' | 'mi' = 'km',
+): string {
+  if (!mps || !isFinite(mps) || mps < 0) return '0.0';
+  const factor = unit === 'mi' ? 2.236936 : 3.6;
+  return (mps * factor).toFixed(1);
 }
 
 export function formatDateTime(isoString: string): string {

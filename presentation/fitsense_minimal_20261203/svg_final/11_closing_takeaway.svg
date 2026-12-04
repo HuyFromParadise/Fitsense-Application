@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="ending">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <rect id="top-accent" data-pptx-role="decoration" x="0" y="0" width="1280" height="4" fill="#EA580C" />
+
+  <g id="closing-headline" data-pptx-bounds="64 80 1152 190" font-weight="bold">
+    <text x="64" y="106" font-size="18" fill="#EA580C">11  ·  SUMMARY &amp; TEAM</text>
+    <text font-size="56" fill="#111827" x="64" y="176">Ready for Outdoor Field Validation</text><text font-size="56" fill="#111827" x="64" y="238">and Cloud Production Rollout</text></g>
+
+  <line id="closing-rule" data-pptx-role="decoration" x1="64" y1="286" x2="1216" y2="286" stroke="#E5E7EB" stroke-width="1.5" />
+  <rect id="closing-rule-accent" data-pptx-role="decoration" x="64" y="285" width="72" height="3" fill="#EA580C" />
+
+  <g id="closing-pillars" data-pptx-bounds="64 316 1152 184">
+    <text font-size="56" font-weight="bold" fill="#EA580C" x="64" y="376">&lt; 10m = 0</text><text font-size="32" font-weight="bold" fill="#111827" x="64" y="422">Zero Calorie Drift</text><text font-size="24" font-weight="normal" fill="#475569" x="64" y="458">TS, Kotlin &amp; Java parity</text><line x1="432" y1="324" x2="432" y2="482" stroke="#E5E7EB" stroke-width="1" />
+
+    <text font-size="56" font-weight="bold" fill="#111827" x="468" y="376">Gemini 3.5</text><text font-size="32" font-weight="bold" fill="#111827" x="468" y="422">Telemetry Grounded</text><text font-size="24" font-weight="normal" fill="#475569" x="468" y="458">BMI, goals &amp; 5 GPS runs</text><line x1="836" y1="324" x2="836" y2="482" stroke="#E5E7EB" stroke-width="1" />
+
+    <text font-size="56" font-weight="bold" fill="#15803D" x="872" y="376">161 / 161</text><text font-size="32" font-weight="bold" fill="#111827" x="872" y="422">All Suites Pass</text><text font-size="24" font-weight="normal" fill="#475569" x="872" y="458">74 Maven · 69 Jest · 18 Kotlin</text></g>
+
+  <g id="closing-team" data-pptx-bounds="64 528 1152 124">
+    <rect x="64" y="528" width="1152" height="124" rx="4" fill="#F4F6F8" stroke="#E5E7EB" stroke-width="1" />
+    <text font-size="32" font-weight="bold" fill="#111827" x="96" y="578">Phạm Văn Huy  &amp;  Hoàng Anh Kiệt</text><text font-size="24" font-weight="normal" fill="#475569" x="96" y="618">2-Member Team  ·  Branch feature/weekend-upgrade (bab8b26)</text><text x="1184" y="598" font-size="24" font-weight="bold" text-anchor="end" fill="#EA580C">Questions &amp; Live Demo</text>
+  </g>
+
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">11 / 11</text>
+</svg>

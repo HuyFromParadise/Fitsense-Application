@@ -1,5 +1,5 @@
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
-import { Moon, Smartphone, Sun } from 'lucide-react-native';
+import { Activity, Flame, Footprints, Moon, Smartphone, Sun } from 'lucide-react-native';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -16,19 +16,32 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import type { RootStackParamList } from '../../../app/navigation/types';
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Button, Input, Card, Loading } from '../../../components/common';
+import { Notification } from '../../../services/native';
 import { useAuthStore } from '../../../stores/useAuthStore';
+import { useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
+import { formatCount } from '../../../utils';
+import { useGoals } from '../../goals/useGoals';
+import {
+  estimateSportTargetCalories,
+  FITNESS_LEVEL_ORDER,
+  FITNESS_LEVEL_SPECS,
+  formatPaceRangeForUnit,
+  formatSportDistanceSummary,
+  getFitnessLevelSpec,
+  type FitnessLevel,
+} from '../fitnessLevels';
 import { useProfile } from '../useProfile';
-import { NotificationSettingsScreen } from '../../notifications/screens/NotificationSettingsScreen';
 
 export function ProfileScreen() {
   const { colors, spacing, radius, typography, themeMode, setThemeMode } = useTheme();
   const rootNavigation = useNavigation<NavigationProp<RootStackParamList>>();
   const insets = useSafeAreaInsets();
   const signOut = useAuthStore(state => state.signOut);
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
   const { profile, loading: profileLoading, refresh, updateProfile, deleteAccount } = useProfile();
+  const { list: goalsQuery, update: updateGoal } = useGoals();
 
-  const [showNotifications, setShowNotifications] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [birthDate, setBirthDate] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -36,9 +49,11 @@ export function ProfileScreen() {
   const [heightCm, setHeightCm] = useState('');
   const [weightKg, setWeightKg] = useState('');
   const [gender, setGender] = useState<'male' | 'female' | 'other' | 'prefer_not_to_say'>('male');
-  const [fitnessLevel, setFitnessLevel] = useState<'beginner' | 'intermediate' | 'advanced'>('intermediate');
+  const [fitnessLevel, setFitnessLevel] = useState<FitnessLevel>('intermediate');
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+
+  const selectedLevelSpec = getFitnessLevelSpec(fitnessLevel);
 
   useEffect(() => {
     if (profile) {
@@ -113,17 +128,51 @@ export function ProfileScreen() {
 
     setSaving(true);
     try {
+      const targetLevelSpec = getFitnessLevelSpec(fitnessLevel);
       await updateProfile({
         displayName: displayName.trim(),
         birthDate: cleanBirthDate || undefined,
         heightCm: cleanH ? h : undefined,
         weightKg: cleanW ? w : undefined,
         gender,
-        fitnessLevel,
+        fitnessLevel: targetLevelSpec.key,
         avatarUrl: cleanAvatarUrl || undefined,
       });
+
+      const activeDailyStepGoal = goalsQuery.data?.find(
+        g => g.type === 'DAILY_STEPS' && g.enabled,
+      );
+      let stepGoalSynced = false;
+      if (
+        activeDailyStepGoal &&
+        Math.round(activeDailyStepGoal.targetValue) !== targetLevelSpec.dailyStepGoal
+      ) {
+        try {
+          await updateGoal.mutateAsync({
+            id: activeDailyStepGoal.id,
+            request: {
+              type: activeDailyStepGoal.type,
+              targetValue: targetLevelSpec.dailyStepGoal,
+              startsOn: activeDailyStepGoal.startsOn,
+              endsOn: activeDailyStepGoal.endsOn,
+              enabled: true,
+            },
+          });
+          stepGoalSynced = true;
+        } catch (goalErr) {
+          console.warn('Could not sync active step goal with fitness level:', goalErr);
+        }
+      }
+
+      Notification.setDailyStepGoal?.(targetLevelSpec.dailyStepGoal).catch(() => {});
       await refresh();
-      Alert.alert('Thành công', 'Đã lưu thông tin hồ sơ của bạn.');
+
+      Alert.alert(
+        'Thành công',
+        stepGoalSynced
+          ? `Đã lưu mức "${targetLevelSpec.label}" (${targetLevelSpec.tierBadge}) và tự động cập nhật mục tiêu bước ngày thành ${targetLevelSpec.dailyStepGoal.toLocaleString('vi-VN')} bước.`
+          : `Đã lưu thông tin hồ sơ (${targetLevelSpec.tierBadge} – ${targetLevelSpec.label}).`,
+      );
     } catch (err: any) {
       Alert.alert('Lỗi', err.message || 'Không thể lưu hồ sơ.');
     } finally {
@@ -155,10 +204,6 @@ export function ProfileScreen() {
       ]
     );
   };
-
-  if (showNotifications) {
-    return <NotificationSettingsScreen onBack={() => setShowNotifications(false)} />;
-  }
 
   if (profileLoading && !profile) {
     return <Loading message="Đang tải thông tin hồ sơ..." />;
@@ -307,34 +352,158 @@ export function ProfileScreen() {
         </View>
 
         {/* Fitness Level */}
-        <Text style={[typography.label, { color: colors.textMuted, marginTop: spacing.xs }]}>Mức độ vận động</Text>
+        <Text style={[typography.label, { color: colors.textMuted, marginTop: spacing.xs }]}>
+          Mức độ vận động &amp; chế độ tập
+        </Text>
         <View style={[styles.pillRow, { gap: spacing.sm }]}>
-          {(['beginner', 'intermediate', 'advanced'] as const).map((lvl) => (
-            <Pressable
-              key={lvl}
-              accessibilityRole="button"
-              accessibilityState={{ selected: fitnessLevel === lvl }}
-              style={({ pressed }) => [
-                styles.pill,
+          {FITNESS_LEVEL_ORDER.map((lvl) => {
+            const spec = FITNESS_LEVEL_SPECS[lvl];
+            const selected = fitnessLevel === lvl;
+            return (
+              <Pressable
+                key={lvl}
+                accessibilityRole="button"
+                accessibilityLabel={`${spec.tierBadge}: ${spec.label}`}
+                accessibilityState={{ selected }}
+                hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }}
+                style={({ pressed }) => [
+                  styles.levelPill,
+                  {
+                    borderRadius: radius.md,
+                    borderColor: selected ? colors.primary : colors.border,
+                    backgroundColor: selected ? colors.primaryMuted : colors.surface,
+                    opacity: pressed ? 0.85 : 1,
+                  },
+                ]}
+                onPress={() => setFitnessLevel(lvl)}
+              >
+                <Text
+                  style={[
+                    typography.caption,
+                    {
+                      color: selected ? colors.primary : colors.textMuted,
+                      fontWeight: '700',
+                      fontSize: 11,
+                    },
+                  ]}
+                >
+                  Cấp {spec.tierNumber}
+                </Text>
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    typography.caption,
+                    {
+                      color: selected ? colors.primary : colors.text,
+                      fontWeight: selected ? '700' : '500',
+                    },
+                  ]}
+                >
+                  {spec.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {/* Live Fitness Tier Breakdown Card */}
+        <View
+          style={[
+            styles.levelPreviewBox,
+            {
+              backgroundColor: colors.surfaceAlt,
+              borderColor: colors.primary,
+              borderRadius: radius.md,
+              padding: spacing.sm,
+              gap: spacing.xs,
+            },
+          ]}
+        >
+          <View style={styles.levelHeaderRow}>
+            <Text style={[typography.label, { color: colors.primary }]}>
+              {selectedLevelSpec.tierBadge}
+            </Text>
+            <View
+              style={[
+                styles.intensityBadge,
                 {
-                  borderRadius: radius.md,
-                  borderColor: fitnessLevel === lvl ? colors.primary : colors.border,
-                  backgroundColor: fitnessLevel === lvl ? colors.primaryMuted : colors.surface,
-                  opacity: pressed ? 0.85 : 1,
+                  backgroundColor: colors.primaryMuted,
+                  borderRadius: radius.pill,
                 },
               ]}
-              onPress={() => setFitnessLevel(lvl)}
             >
-              <Text
-                style={[
-                  typography.caption,
-                  { color: fitnessLevel === lvl ? colors.primary : colors.text, fontWeight: fitnessLevel === lvl ? '700' : '400' },
-                ]}
-              >
-                {lvl === 'beginner' ? 'Mới bắt đầu' : lvl === 'intermediate' ? 'Trung bình' : 'Nâng cao'}
+              <Text style={[typography.caption, { color: colors.primary, fontWeight: '700', fontSize: 11 }]}>
+                {selectedLevelSpec.intensityLabel}
               </Text>
-            </Pressable>
-          ))}
+            </View>
+          </View>
+
+          <Text style={[typography.caption, { color: colors.textMuted }]}>
+            {selectedLevelSpec.description}
+          </Text>
+
+          <View style={[styles.levelMetricsGrid, { gap: spacing.xs, marginTop: 2 }]}>
+            <View style={[styles.levelMetricBox, { backgroundColor: colors.surface, borderRadius: radius.sm, padding: spacing.xs }]}>
+              <View style={styles.levelMetricTitleRow}>
+                <Footprints size={12} color={colors.primary} strokeWidth={2} />
+                <Text style={[typography.caption, { color: colors.textMuted, fontSize: 11 }]}>Bước/ngày</Text>
+              </View>
+              <Text style={[typography.label, tabularNums, { color: colors.text }]}>
+                {formatCount(selectedLevelSpec.dailyStepGoal)}
+              </Text>
+            </View>
+
+            <View style={[styles.levelMetricBox, { backgroundColor: colors.surface, borderRadius: radius.sm, padding: spacing.xs }]}>
+              <View style={styles.levelMetricTitleRow}>
+                <Flame size={12} color={colors.warning} strokeWidth={2} />
+                <Text style={[typography.caption, { color: colors.textMuted, fontSize: 11 }]}>Calo/ngày</Text>
+              </View>
+              <Text style={[typography.label, tabularNums, { color: colors.text }]}>
+                ~{selectedLevelSpec.dailyCaloriesHint} kcal
+              </Text>
+            </View>
+
+            <View style={[styles.levelMetricBox, { backgroundColor: colors.surface, borderRadius: radius.sm, padding: spacing.xs }]}>
+              <View style={styles.levelMetricTitleRow}>
+                <Activity size={12} color={colors.primary} strokeWidth={2} />
+                <Text style={[typography.caption, { color: colors.textMuted, fontSize: 11 }]}>Mỗi tuần</Text>
+              </View>
+              <Text style={[typography.label, tabularNums, { color: colors.text }]}>
+                {selectedLevelSpec.weeklySessions} buổi · {selectedLevelSpec.recommendedDurationMin}p
+              </Text>
+            </View>
+          </View>
+
+          <View style={{ marginTop: 4, gap: 4 }}>
+            <Text style={[typography.caption, { color: colors.text, fontWeight: '600' }]}>
+              Chỉ tiêu từng môn ở {selectedLevelSpec.label}:
+            </Text>
+            {(['WALKING', 'RUNNING', 'CYCLING'] as const).map(sport => {
+              const plan = selectedLevelSpec.sportPlans[sport];
+              const parsedWeight = parseFloat(normalizeNumber(weightKg));
+              const estWeight = Number.isFinite(parsedWeight) && parsedWeight > 20 ? parsedWeight : profile?.weightKg;
+              const estKcal = estimateSportTargetCalories(plan, estWeight);
+              return (
+                <View
+                  key={sport}
+                  style={[
+                    styles.sportPlanRow,
+                    { backgroundColor: colors.surface, borderRadius: radius.sm },
+                  ]}
+                >
+                  <Text style={[typography.caption, { color: colors.primary, fontWeight: '700' }]}>
+                    {plan.label}
+                  </Text>
+                  <Text style={[typography.caption, tabularNums, { color: colors.textMuted }]}>
+                    {formatSportDistanceSummary(plan, distanceUnit)} · ~{estKcal} kcal · {plan.targetDurationMin}p
+                  </Text>
+                </View>
+              );
+            })}
+            <Text style={[typography.caption, { color: colors.primary, fontSize: 11, marginTop: 2 }]}>
+              Khi bấm Lưu thay đổi, mục tiêu bước mỗi ngày (nếu đang bật) sẽ tự cập nhật thành {formatCount(selectedLevelSpec.dailyStepGoal)} bước.
+            </Text>
+          </View>
         </View>
 
         <Button
@@ -398,7 +567,7 @@ export function ProfileScreen() {
       <Card style={{ marginBottom: spacing.md, gap: spacing.sm }}>
         <Button
           title="Cài đặt ứng dụng & Đơn vị đo"
-          variant="primary"
+          variant="secondary"
           onPress={() => rootNavigation.navigate('Settings')}
         />
         <Button
@@ -409,7 +578,7 @@ export function ProfileScreen() {
         <Button
           title="Cài đặt thông báo & Nhắc nhở"
           variant="secondary"
-          onPress={() => setShowNotifications(true)}
+          onPress={() => rootNavigation.navigate('NotificationSettings')}
         />
         <Button
           title="Quản trị hệ thống (Admin)"
@@ -501,5 +670,50 @@ const styles = StyleSheet.create({
   },
   themePill: {
     flexDirection: 'row',
+  },
+  levelPill: {
+    flex: 1,
+    minHeight: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 6,
+    borderWidth: 1,
+    gap: 2,
+  },
+  levelPreviewBox: {
+    borderWidth: 1,
+  },
+  levelHeaderRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  intensityBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  levelMetricsGrid: {
+    flexDirection: 'row',
+  },
+  levelMetricBox: {
+    flex: 1,
+    gap: 2,
+  },
+  levelMetricTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  sportPlanRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
   },
 });

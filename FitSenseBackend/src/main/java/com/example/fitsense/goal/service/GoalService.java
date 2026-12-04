@@ -3,9 +3,11 @@ package com.example.fitsense.goal.service;
 import com.example.fitsense.common.exception.ApiException;
 import com.example.fitsense.common.exception.ErrorCode;
 import com.example.fitsense.common.security.CurrentUser;
+import com.example.fitsense.exercise.entity.ExerciseType;
 import com.example.fitsense.goal.dto.GoalResponse;
 import com.example.fitsense.goal.dto.GoalUpsertRequest;
 import com.example.fitsense.goal.entity.GoalEntity;
+import com.example.fitsense.goal.entity.GoalType;
 import com.example.fitsense.goal.repository.GoalRepository;
 import com.example.fitsense.user.service.UserService;
 import java.time.Clock;
@@ -32,10 +34,12 @@ public class GoalService {
         LocalDate today = LocalDate.now(clock);
         LocalDate startsOn = request.startsOn() != null ? request.startsOn() : today;
         validateRange(startsOn, request.endsOn());
+        ExerciseType exerciseType = resolveGoalExerciseType(request.type(), request.exerciseType());
 
         GoalEntity goal = GoalEntity.builder()
                 .userId(userId)
                 .type(request.type())
+                .exerciseType(exerciseType)
                 .targetValue(request.targetValue())
                 .startsOn(startsOn)
                 .endsOn(request.endsOn())
@@ -63,8 +67,10 @@ public class GoalService {
 
         LocalDate startsOn = request.startsOn() != null ? request.startsOn() : goal.getStartsOn();
         validateRange(startsOn, request.endsOn());
+        ExerciseType exerciseType = resolveGoalExerciseType(request.type(), request.exerciseType());
 
         goal.setType(request.type());
+        goal.setExerciseType(exerciseType);
         goal.setTargetValue(request.targetValue());
         goal.setStartsOn(startsOn);
         goal.setEndsOn(request.endsOn());
@@ -90,9 +96,26 @@ public class GoalService {
         return goal;
     }
 
+    private ExerciseType resolveGoalExerciseType(GoalType type, ExerciseType exerciseType) {
+        if (type == GoalType.DAILY_STEPS && exerciseType != null) {
+            throw new ApiException(ErrorCode.VALIDATION_ERROR, "DAILY_STEPS goal does not support sport filtering");
+        }
+        return exerciseType;
+    }
+
     private void validateRange(LocalDate startsOn, LocalDate endsOn) {
         if (endsOn != null && endsOn.isBefore(startsOn)) {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "endsOn must not be before startsOn");
         }
+    }
+
+    private ExerciseType normalizeExerciseType(GoalType type, ExerciseType exerciseType) {
+        if (type == GoalType.DAILY_STEPS) {
+            if (exerciseType == ExerciseType.CYCLING) {
+                throw new ApiException(ErrorCode.VALIDATION_ERROR, "Steps goal does not support CYCLING");
+            }
+            return null;
+        }
+        return exerciseType;
     }
 }

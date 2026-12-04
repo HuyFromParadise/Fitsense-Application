@@ -14,8 +14,10 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Card } from '../../../components/common';
+import { formatDistanceByUnit, useSettingsStore } from '../../../stores/useSettingsStore';
 import { useAuthStore } from '../../../stores/useAuthStore';
 import { tabularNums } from '../../../theme';
+import { formatCount } from '../../../utils';
 import { aiApi } from '../aiApi';
 import type { AiChatMessage, AiMetricsSnapshot } from '../types';
 
@@ -103,6 +105,7 @@ export function AiCoachChatScreen() {
   const { colors, radius, spacing, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const user = useAuthStore(state => state.user);
+  const distanceUnit = useSettingsStore(state => state.distanceUnit);
 
   const [messages, setMessages] = useState<AiChatMessage[]>([WELCOME_MSG]);
   const [input, setInput] = useState('');
@@ -197,7 +200,7 @@ export function AiCoachChatScreen() {
             <Sparkles size={16} color={colors.primary} strokeWidth={2.2} />
             <Text style={[typography.caption, tabularNums, { color: colors.text }]}>
               {snapshot
-                ? `Hôm nay: ${snapshot.todaySteps.toLocaleString('vi-VN')} bước · ${snapshot.todayDistanceKm} km · ${snapshot.todayCalories} kcal`
+                ? `Hôm nay: ${formatCount(snapshot.todaySteps)} bước · ${formatDistanceByUnit(snapshot.todayDistanceKm * 1000, distanceUnit)} · ${formatCount(snapshot.todayCalories)} kcal`
                 : 'Trợ lý AI kết nối trực tiếp dữ liệu sức khỏe & Firestore Realtime'}
             </Text>
           </View>

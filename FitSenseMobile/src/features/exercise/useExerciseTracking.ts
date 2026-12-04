@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
-import { useProfile } from '../profile';
+import { getFitnessLevelSpec, useProfile } from '../profile';
 import { syncManager } from '../../services/sync';
 import { toExerciseCreatePayload } from '../../services/sync/exerciseSync';
 import { exerciseApi } from './exerciseApi';
@@ -24,9 +24,18 @@ export const useExerciseTracking = () => {
   const queryClient = useQueryClient();
   const { profile } = useProfile();
   const weightKg = profile?.weightKg ?? 70;
+  const fitnessLevelSpec = getFitnessLevelSpec(profile?.fitnessLevel);
 
-  const [selectedType, setSelectedType] = useState<ExerciseType>('RUNNING');
+  const [selectedType, setSelectedTypeState] = useState<ExerciseType>(
+    fitnessLevelSpec.recommendedExerciseType,
+  );
+  const hasManualTypeRef = useRef(false);
   const [status, setStatus] = useState<ExerciseStatus>('IDLE');
+
+  const setSelectedType = useCallback((type: ExerciseType) => {
+    hasManualTypeRef.current = true;
+    setSelectedTypeState(type);
+  }, []);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [startedAtMs, setStartedAtMs] = useState<number | null>(null);
   const [pausedTotalMs, setPausedTotalMs] = useState<number>(0);
@@ -47,6 +56,12 @@ export const useExerciseTracking = () => {
   const recoveryCheckedRef = useRef(false);
   const lastPointAtRef = useRef<number>(0);
   const lastPointRef = useRef<NativeExercisePoint | null>(null);
+
+  useEffect(() => {
+    if (status === 'IDLE' && !hasManualTypeRef.current) {
+      setSelectedTypeState(fitnessLevelSpec.recommendedExerciseType);
+    }
+  }, [fitnessLevelSpec.recommendedExerciseType, status]);
 
   const uploadSessionToServer = useCallback(
     async (
@@ -341,6 +356,7 @@ export const useExerciseTracking = () => {
   };
 
   const finishWorkout = async () => {
+    if (isSyncing) return;
     setIsSyncing(true);
     try {
       let currentSessionId = sessionId;
@@ -416,6 +432,7 @@ export const useExerciseTracking = () => {
       setSessionId(null);
       setStartedAtMs(null);
       setPauseStartMs(null);
+      queryClient.invalidateQueries({ queryKey: ['goals'] }).catch(() => {});
     } catch (err: any) {
       Alert.alert('Lỗi kết thúc buổi tập', err.message || 'Không thể dừng buổi tập');
     } finally {
@@ -435,6 +452,7 @@ export const useExerciseTracking = () => {
   return {
     selectedType,
     setSelectedType,
+    fitnessLevelSpec,
     status,
     elapsedSeconds,
     distanceM,

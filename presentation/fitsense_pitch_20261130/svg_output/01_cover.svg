@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="cover" font-family="Segoe UI">
+  <defs>
+    <linearGradient id="coverScrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#090B10" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#090B10" stop-opacity="0.80"/>
+      <stop offset="82%" stop-color="#0E1015" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0E1015" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090B10" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#090B10" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="pulseRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6B00"/>
+      <stop offset="65%" stop-color="#FFA94D"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="heroGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feFlood flood-color="#FF6B00" flood-opacity="0.38" result="c"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E1015"/>
+  <image id="hero-backdrop" data-pptx-role="background" href="../images/hero_cover_bg.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+  <rect id="scrim-left" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#coverScrim)"/>
+  <rect id="scrim-bottom" data-pptx-role="decoration" x="0" y="380" width="1280" height="340" fill="url(#bottomFade)"/>
+
+  <!-- Top-left Brand Emblem & Course Kicker -->
+  <g id="p01-brand-header" data-pptx-bounds="56 54 680 92">
+    <rect x="58" y="58" width="80" height="80" rx="16" fill="#181C24" stroke="#FF6B00" stroke-width="2"/>
+    <image href="../images/fitsense_logo.jpg" x="60" y="60" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="156" y="66" width="520" height="32" rx="16" fill="#202632" fill-opacity="0.90" stroke="#2A3140" stroke-width="1"/>
+    <circle cx="176" cy="82" r="5" fill="#FF6B00"/>
+    <text x="192" y="88" font-family="Consolas" font-size="15" font-weight="bold" fill="#FFA94D" letter-spacing="0.8">SOFTWARE ENGINEERING &amp; MOBILE APP PROJECT</text>
+    <text x="158" y="126" font-size="18" fill="#9CA3AF">Android Native Telemetry · Offline-First Architecture · Cloud Sync</text>
+  </g>
+
+  <!-- Main Cover Headline & Core Promise -->
+  <g id="p01-hero-copy" data-pptx-bounds="56 160 720 310">
+    <text x="60" y="226" font-size="58" font-weight="bold" fill="#F3F4F6" filter="url(#heroGlow)">FitSense</text>
+    <rect x="60" y="244" width="380" height="4" rx="2" fill="url(#pulseRule)"/>
+    <text x="60" y="294" font-family="Trebuchet MS" font-size="32" font-weight="bold" fill="#FF6B00">Move Better. Live Healthier.
+      <tspan x="60" dy="40" fill="#F3F4F6">Offline-First Mobile Fitness Tracking</tspan>
+    </text>
+    <text x="60" y="384" font-size="24" fill="#F3F4F6">
+      <tspan x="60" dy="0">An Android fitness platform uniting <tspan fill="#FFA94D" font-weight="bold">native Kotlin sensors</tspan>,</tspan>
+      <tspan x="60" dy="34">live GPS workouts, and <tspan fill="#38BDF8" font-weight="bold">idempotent cloud analytics</tspan>.</tspan>
+    </text>
+  </g>
+
+  <!-- Pillar 1: Mobile & Native Sensors -->
+  <g id="p01-pillar-mobile" data-pptx-bounds="56 488 376 126">
+    <g id="p01-pillar-shape-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snipRoundRect" data-pptx-frame="60 492 368 118" fill="#181C24" stroke="#FF6B00" fill-opacity="0.92" stroke-width="1.5">
+<path d="M 79.67 492 L 408.33 492 L 428 511.67 L 428 610 L 60 610 L 60 511.67 A 19.67 19.67 0 0 1 79.67 492 Z"/>
+</g>
+    <use data-icon="simple-icons/react" x="80" y="512" width="28" height="28" fill="#38BDF8"/>
+    <use data-icon="simple-icons/kotlin" x="118" y="512" width="26" height="26" fill="#FF6B00"/>
+    <text x="158" y="532" font-family="Consolas" font-size="15" font-weight="bold" fill="#FFA94D">ON-DEVICE CLIENT</text>
+    <text x="80" y="564" font-size="19" font-weight="bold" fill="#F3F4F6">React Native 0.87 + Kotlin</text>
+    <text x="80" y="590" font-size="15" fill="#9CA3AF">TypeScript · Hermes · 6 Native Sensor Packages</text>
+  </g>
+
+  <!-- Pillar 2: Spring Boot & MySQL Backend -->
+  <g id="p01-pillar-backend" data-pptx-bounds="452 488 376 126">
+    <g id="p01-pillar-shape-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snipRoundRect" data-pptx-frame="456 492 368 118" fill="#181C24" stroke="#2A3140" fill-opacity="0.92" stroke-width="1.5">
+<path d="M 475.67 492 L 804.33 492 L 824 511.67 L 824 610 L 456 610 L 456 511.67 A 19.67 19.67 0 0 1 475.67 492 Z"/>
+</g>
+    <use data-icon="simple-icons/springboot" x="476" y="512" width="28" height="28" fill="#22C55E"/>
+    <use data-icon="simple-icons/mysql" x="514" y="512" width="28" height="28" fill="#38BDF8"/>
+    <text x="554" y="532" font-family="Consolas" font-size="15" font-weight="bold" fill="#22C55E">RELATIONAL BACKEND</text>
+    <text x="476" y="564" font-size="19" font-weight="bold" fill="#F3F4F6">Spring Boot 4.1.2 + MySQL 8.4</text>
+    <text x="476" y="590" font-size="15" fill="#9CA3AF">Java 21 · Flyway V1–V3 · Render Docker Cloud</text>
+  </g>
+
+  <!-- Pillar 3: Offline Sync & Firebase -->
+  <g id="p01-pillar-sync" data-pptx-bounds="848 488 376 126">
+    <g id="p01-pillar-shape-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snipRoundRect" data-pptx-frame="852 492 368 118" fill="#181C24" stroke="#38BDF8" fill-opacity="0.92" stroke-width="1.5">
+<path d="M 871.67 492 L 1200.33 492 L 1220 511.67 L 1220 610 L 852 610 L 852 511.67 A 19.67 19.67 0 0 1 871.67 492 Z"/>
+</g>
+    <use data-icon="tabler-outline/database" x="872" y="512" width="28" height="28" fill="#FFA94D" stroke-width="2"/>
+    <use data-icon="simple-icons/firebase" x="910" y="512" width="26" height="26" fill="#FF6B00"/>
+    <text x="948" y="532" font-family="Consolas" font-size="15" font-weight="bold" fill="#38BDF8">RESILIENT SYNC &amp; CLOUD</text>
+    <text x="872" y="564" font-size="19" font-weight="bold" fill="#F3F4F6">Room DB + Firebase Auth &amp; FCM</text>
+    <text x="872" y="590" font-size="14" fill="#9CA3AF">fitsense.db Queue · ID-Token Auth · Push</text>
+  </g>
+
+  <!-- Bottom Verified Scope Strip -->
+  <g id="p01-scope-strip" data-pptx-bounds="56 626 1168 50">
+    <rect x="60" y="630" width="1160" height="42" rx="12" fill="#181C24" fill-opacity="0.88" stroke="#2A3140" stroke-width="1"/>
+    <use data-icon="tabler-outline/check" x="80" y="640" width="22" height="22" fill="#22C55E" stroke-width="2"/>
+    <text x="112" y="657" font-size="17" fill="#F3F4F6">
+      <tspan font-weight="bold" fill="#FF6B00">9 Feature Modules (F1–F9)</tspan>   ·   <tspan font-weight="bold" fill="#38BDF8">8 REST API Controllers</tspan>   ·   <tspan font-weight="bold" fill="#22C55E">134 Passing Automated Unit &amp; Integration Checks</tspan>
+    </text>
+    <text x="1200" y="657" font-family="Consolas" font-size="15" fill="#9CA3AF" text-anchor="end">01 / 11</text>
+  </g>
+</svg>

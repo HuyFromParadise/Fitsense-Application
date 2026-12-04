@@ -1,0 +1,21 @@
+{
+  "stage": "stage1",
+  "lang": "en",
+  "primary_language": "en-US",
+  "revision": 1,
+  "recommend": { "canvas": "ppt169" },
+  "audience": { "value": "Lecturers / evaluation panel and classmates of a mobile & software engineering course; they know basic app development but have not seen FitSense or its codebase" },
+  "communication_intent": { "value": "First introduce the problem and the FitSense app clearly; then explain how it is built (mobile + native Android + backend + cloud) and what each core feature does; finally prove it works with real screens and verified test results, and close with honest limitations and next steps" },
+  "audience_outcome": { "value": "The panel can describe what FitSense does, recognise its offline-first architecture and main features, trust that it was engineered and tested properly, and ask informed questions during Q&A" },
+  "core_message": { "value": "FitSense is a working, offline-first fitness tracking app — React Native + native Kotlin on the phone, Spring Boot + MySQL + Firebase behind it — with 9 feature modules and automated tests that pass" },
+  "delivery_context": { "value": "Primary: presenter-led live talk of about 10–15 minutes on a projector, optionally followed by a short app demo and Q&A. Secondary: the file is shared afterwards so readers can review it alone" },
+  "artifact_afterlife": { "value": "Submitted as the project presentation for grading and kept as a project archive / portfolio piece" },
+  "content_divergence": { "value": "" },
+  "template_options": {
+    "schema_version": 1,
+    "phase": "template",
+    "lang": "en",
+    "default_mode": "free_design",
+    "explicit_workspace_roots": []
+  }
+}

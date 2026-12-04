@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+  <text id="eyebrow" data-pptx-role="header" x="64" y="50" font-size="18" font-weight="bold" fill="#EA580C">07  ·  MOBILE FEATURE EXPANSION</text>
+
+  <g id="slide-title" data-pptx-bounds="64 64 1152 72">
+    <text x="64" y="112" font-size="44" font-weight="bold" fill="#111827">Nine New Screens Complete Core User Flows</text>
+    <line x1="64" y1="132" x2="1216" y2="132" stroke="#E5E7EB" stroke-width="1.5" />
+  </g>
+
+  <g id="pillar-ai" data-pptx-bounds="64 156 556 196">
+    <rect x="64" y="156" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+    
+  <g transform="translate(86, 176) scale(1.16667)" fill="none" stroke="#EA580C" stroke-width="2">
+    <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" />
+  </g>
+    <text x="126" y="198" font-size="24" font-weight="bold" fill="#111827">AI Coaching &amp; Insights (2)</text>
+    <line x1="86" y1="220" x2="598" y2="220" stroke="#E5E7EB" stroke-width="1" />
+    <text font-size="24" fill="#1F2937" x="86" y="256">• AiCoachChatScreen: telemetry Q&amp;A</text><text font-size="24" fill="#1F2937" x="86" y="294">• AiInsightsScreen: per-uid cards</text><text font-size="24" fill="#475569" x="86" y="332">• Built-in km/mi display formatting</text></g>
+
+  <g id="pillar-social" data-pptx-bounds="660 156 556 196">
+    <rect x="660" y="156" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+    
+  <g transform="translate(682, 176) scale(1.16667)" fill="none" stroke="#EA580C" stroke-width="2">
+    <path d="M8 21l8 0" />
+    <path d="M12 17l0 4" />
+    <path d="M7 4l10 0" />
+    <path d="M17 4v8a5 5 0 0 1 -10 0v-8" />
+    <path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  </g>
+    <text x="722" y="198" font-size="24" font-weight="bold" fill="#111827">Realtime Social &amp; Inbox (3)</text>
+    <line x1="682" y1="220" x2="1194" y2="220" stroke="#E5E7EB" stroke-width="1" />
+    <text font-size="24" fill="#1F2937" x="682" y="256">• ChallengesList &amp; ChallengeDetail</text><text font-size="24" fill="#1F2937" x="682" y="294">• Live Firestore leaderboard updates</text><text font-size="24" fill="#475569" x="682" y="332">• NotificationsInbox cursor pagination</text></g>
+
+  <g id="pillar-discovery" data-pptx-bounds="64 372 556 196">
+    <rect x="64" y="372" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+    
+  <g transform="translate(86, 392) scale(1.16667)" fill="none" stroke="#111827" stroke-width="2">
+    <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" />
+    <path d="M9 4v13" />
+    <path d="M15 7v13" />
+  </g>
+    <text x="126" y="414" font-size="24" font-weight="bold" fill="#111827">History &amp; Workout Filters (1+)</text>
+    <line x1="86" y1="436" x2="598" y2="436" stroke="#E5E7EB" stroke-width="1" />
+    <text font-size="24" fill="#1F2937" x="86" y="472">• StepHistoryScreen (7d / 30d / All)</text><text font-size="24" fill="#1F2937" x="86" y="510">• Exercise search &amp; ≥1/3/5 km chips</text><text font-size="24" fill="#475569" x="86" y="548">• useInfiniteQuery scroll pagination</text></g>
+
+  <g id="pillar-system" data-pptx-bounds="660 372 556 196">
+    <rect x="660" y="372" width="556" height="196" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+    
+  <g transform="translate(682, 392) scale(1.16667)" fill="none" stroke="#111827" stroke-width="2">
+    <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" />
+    <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+  </g>
+    <text x="722" y="414" font-size="24" font-weight="bold" fill="#111827">Settings, Admin &amp; Intro (3+)</text>
+    <line x1="682" y1="436" x2="1194" y2="436" stroke="#E5E7EB" stroke-width="1" />
+    <text font-size="24" fill="#1F2937" x="682" y="472">• Settings (theme, units, DEV API)</text><text font-size="24" fill="#1F2937" x="682" y="510">• AdminPanel (X-Admin-Key) &amp; Help</text><text font-size="24" fill="#475569" x="682" y="548">• 4.8s unauthenticated intro video</text></g>
+
+  <g id="nav-summary" data-pptx-bounds="64 588 1152 68">
+    <rect x="64" y="588" width="1152" height="68" rx="4" fill="#F4F6F8" stroke="#E5E7EB" stroke-width="1" />
+    <text x="88" y="630" font-size="24" fill="#111827"><tspan font-weight="bold" fill="#EA580C">22 Feature Screens:</tspan> 3 Auth + 5 Tabs (+ Exercise Stack) + 11 Stack (+ 2 Splash).</text>
+  </g>
+
+  <text id="footer-team" data-pptx-role="footer" x="64" y="690" font-size="18" fill="#6B7280">FitSense  ·  Phạm Văn Huy &amp; Hoàng Anh Kiệt</text>
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">07 / 11</text>
+</svg>

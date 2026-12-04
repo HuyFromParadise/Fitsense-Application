@@ -1,3 +1,5 @@
+import type { ExerciseType } from '../exercise/types';
+
 export type GoalType =
   | 'DAILY_STEPS'
   | 'DAILY_DISTANCE'
@@ -8,6 +10,7 @@ export type GoalType =
 export interface Goal {
   id: string;
   type: GoalType;
+  exerciseType?: ExerciseType | null;
   targetValue: number;
   startsOn: string;
   endsOn: string | null;
@@ -17,6 +20,7 @@ export interface Goal {
 
 export interface GoalUpsertRequest {
   type: GoalType;
+  exerciseType?: ExerciseType | null;
   targetValue: number;
   startsOn?: string;
   endsOn?: string | null;

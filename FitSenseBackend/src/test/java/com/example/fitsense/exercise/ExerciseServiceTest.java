@@ -192,7 +192,15 @@ class ExerciseServiceTest {
     @Test
     void computeCalories_distinguishesStillVsActiveRun() {
         assertThat(ExerciseService.computeCalories(ExerciseType.RUNNING, 900, 0.0, 70.0)).isZero();
-        assertThat(ExerciseService.computeCalories(ExerciseType.RUNNING, 1500, 5000.0, 70.0)).isEqualTo(362.6);
-        assertThat(ExerciseService.computeCalories(ExerciseType.WALKING, 1800, 2000.0, 70.0)).isEqualTo(91.0);
+        // 5km in 25 min (3.33 m/s -> 1.08 kcal/kg/km): 5 * 70 * 1.08 = 378.0
+        assertThat(ExerciseService.computeCalories(ExerciseType.RUNNING, 1500, 5000.0, 70.0)).isEqualTo(378.0);
+        // 5km fast tempo in 20 min (4.17 m/s -> 1.16 kcal/kg/km): 5 * 70 * 1.16 = 406.0
+        assertThat(ExerciseService.computeCalories(ExerciseType.RUNNING, 1200, 5000.0, 70.0)).isEqualTo(406.0);
+        // 2km walking in 30 min (1.11 m/s -> 0.55 kcal/kg/km): 2 * 70 * 0.55 = 77.0
+        assertThat(ExerciseService.computeCalories(ExerciseType.WALKING, 1800, 2000.0, 70.0)).isEqualTo(77.0);
+        // 2km brisk walking in 20 min (1.67 m/s -> 0.78 kcal/kg/km): 2 * 70 * 0.78 = 109.2
+        assertThat(ExerciseService.computeCalories(ExerciseType.WALKING, 1200, 2000.0, 70.0)).isEqualTo(109.2);
+        // 15km fast cycling in 30 min (8.33 m/s -> 0.58 kcal/kg/km): 15 * 70 * 0.58 = 609.0
+        assertThat(ExerciseService.computeCalories(ExerciseType.CYCLING, 1800, 15000.0, 70.0)).isEqualTo(609.0);
     }
 }

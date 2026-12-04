@@ -1,0 +1,130 @@
+{
+  "stage": "stage2",
+  "lang": "en",
+  "selection_sha256": "648ac8e3eab3326639720c173d7fad15e04bc6940651ed9937eec70e63edd394",
+  "recommend": {
+    "delivery_purpose": "balanced",
+    "mode": "custom",
+    "visual_style": "custom",
+    "image_strategy": "custom",
+    "image_usage": ["provided", "ai"],
+    "image_ai_path": "auto",
+    "generation_mode": "continuous"
+  },
+  "page_count": { "value": "10-12" },
+  "image_notes": {
+    "value": "Use real FitSense mobile screenshots and brand marks (fitsense_logo.jpg, intro_turtle_mascot.png, app_login_dark.png, app_dashboard_light.png, app_gps_workout_dark.png, app_goals_dark.png, app_profile_theme_dark.png) as authoritative product evidence on feature and UX pages; generate custom AI visuals for the cover hero backdrop (P01) and the offline-first sync / cloud architecture illustration."
+  },
+  "proactive_speaker_notes": { "value": true },
+  "proactive_custom_animations": { "value": false },
+  "proactive_narration_audio": { "value": false },
+  "refine_spec": { "value": false },
+  "design_spec_depth": { "value": "brief" },
+  "design_directions": {
+    "selected": 0,
+    "candidates": [
+      {
+        "id": "athletic-dark-showcase",
+        "name": "FitSense Obsidian & Orange Showcase",
+        "note": "Matches FitSense's signature Black–Orange mobile UI: deep obsidian backdrop, vibrant orange focal metrics, rounded product cards, and high-impact app screen showcases.",
+        "mode": "custom",
+        "mode_behavior": "Combines showcase for visual-led product reveals on cover, mascot intro, and mobile UI walkthroughs with pyramid conclusion-first assertions on architecture, offline sync, and automated test verification pages so technical claims land with immediate clarity.",
+        "visual_style": "custom",
+        "visual_style_behavior": "Uses dark-tech for a deep obsidian field, thin luminous rules, telemetry tags, and high-contrast focal metrics, paired with soft-rounded card containers and pill badges that mirror FitSense's actual mobile interface without visual clutter.",
+        "icons": "tabler-outline",
+        "color": {
+          "name": "FitSense Obsidian & Pulse Orange",
+          "palette": {
+            "background": "#0E1015",
+            "secondary_bg": "#181C24",
+            "primary": "#FF6B00",
+            "accent": "#FFA94D",
+            "secondary_accent": "#38BDF8",
+            "body_text": "#F3F4F6"
+          }
+        },
+        "typography": {
+          "name": "Trebuchet MS + Segoe UI",
+          "heading": { "primary": "Trebuchet MS", "css": "sans-serif" },
+          "body": { "primary": "Segoe UI", "css": "sans-serif" },
+          "body_size": 24
+        },
+        "image_strategy": {
+          "name": "3D Tech & Athletic UI",
+          "rendering": "custom",
+          "visual": "Isometric 3D layered tech forms and sleek dark dashboard surfaces lit with warm orange highlights",
+          "mood": "Energetic, modern, and product-fluent — like a flagship fitness wearable keynote",
+          "behavior": "Combines 3d-isometric modular 30-degree layered blocks for system and sync visuals with digital-dashboard crisp dark rounded surfaces and subtle orange rim accents; clean flat tonal shading, no embedded text, anchored to the deck's obsidian and orange roles."
+        }
+      },
+      {
+        "id": "systems-blueprint",
+        "name": "Engineering Blueprint",
+        "note": "Technical dark-slate schematic layout emphasizing system architecture, Room-to-MySQL sync pipelines, and test verification.",
+        "mode": "custom",
+        "mode_behavior": "Applies pyramid assertion-first structure across every section: each slide title states the engineering design decision or verified outcome up front, followed by structured subsystem evidence and interface boundaries.",
+        "visual_style": "custom",
+        "visual_style_behavior": "Follows blueprint schematic precision on a dark slate field: thin single-weight outlined frames, orthogonal leader connectors, faint background coordinate gridlines, and monospaced module and endpoint annotations with one high-contrast orange callout path.",
+        "icons": "tabler-outline",
+        "color": {
+          "name": "Slate Schematic & Signal Orange",
+          "palette": {
+            "background": "#0B1220",
+            "secondary_bg": "#131E32",
+            "primary": "#38BDF8",
+            "accent": "#FF6B00",
+            "secondary_accent": "#34D399",
+            "body_text": "#E2E8F0"
+          }
+        },
+        "typography": {
+          "name": "Segoe UI Technical Concord",
+          "heading": { "primary": "Segoe UI", "css": "sans-serif" },
+          "body": { "primary": "Segoe UI", "css": "sans-serif" },
+          "body_size": 24
+        },
+        "image_strategy": {
+          "name": "Schematic System Diagrams",
+          "rendering": "custom",
+          "visual": "Clean orthogonal line-art schematics and modular nodes over a subtle technical grid",
+          "mood": "Analytical, precise, and trustworthy — like an engineering architecture review board",
+          "behavior": "Uses blueprint uniform 1.5px technical strokes, right-angle connectors, subtle gridlines, and flat dark slate surfaces with cyan structure lines and single orange focus highlights; zero painterly texture and no embedded text."
+        }
+      },
+      {
+        "id": "academic-editorial-light",
+        "name": "Clean Academic Editorial",
+        "note": "High-contrast daylight layout for bright lecture-hall projectors, framing dark-mode app screens on crisp white columns.",
+        "mode": "custom",
+        "mode_behavior": "Blends narrative problem-to-solution framing in the opening and closing beats with briefing's even, scannable module coverage across the feature and API catalog slides so evaluators can audit completeness effortlessly.",
+        "visual_style": "custom",
+        "visual_style_behavior": "Pairs swiss-minimal modular column alignment and generous daylight whitespace with editorial hairline rules, crisp section kickers, and structured sidebars that frame FitSense's dark mobile screenshots as high-contrast visual specimens.",
+        "icons": "phosphor-duotone",
+        "color": {
+          "name": "Daylight Paper & FitSense Orange",
+          "palette": {
+            "background": "#FFFFFF",
+            "secondary_bg": "#F4F5F7",
+            "primary": "#111827",
+            "accent": "#EA580C",
+            "secondary_accent": "#0284C7",
+            "body_text": "#1F2937"
+          }
+        },
+        "typography": {
+          "name": "Cambria + Calibri",
+          "heading": { "primary": "Cambria", "css": "serif" },
+          "body": { "primary": "Calibri", "css": "sans-serif" },
+          "body_size": 24
+        },
+        "image_strategy": {
+          "name": "Flat Editorial Vector",
+          "rendering": "custom",
+          "visual": "Crisp flat geometric vector illustrations with bold solid color blocks and generous negative space",
+          "mood": "Clear, approachable, and academic — like an illustrated technology journal feature",
+          "behavior": "Follows vector-illustration clean 2px outlines, flat solid color blocks, zero gradients, and calm negative space tuned to crisp charcoal, warm orange, and pale neutral zones without any embedded text."
+        }
+      }
+    ]
+  }
+}

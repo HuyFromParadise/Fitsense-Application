@@ -16,8 +16,9 @@ import { apiClient } from '../../services/api/client';
 import type { ApiResponse } from '../../services/api/types';
 import { LocalDb } from '../../services/native';
 import { traceAsync } from '../../services/perf';
+import { formatDistanceByUnit, useSettingsStore } from '../../stores/useSettingsStore';
 import { useTodayActivity } from '../../stores/useTodayActivity';
-import { deviceTimeZone } from '../../utils/date';
+import { deviceTimeZone, formatCount } from '../../utils';
 import { analyticsApi } from '../analytics/analyticsApi';
 import { exerciseNative } from '../exercise/exerciseNative';
 import type { AiChatMessage, AiChatResponse, AiInsightsResponse } from './types';
@@ -31,9 +32,12 @@ function toMillis(raw: any): number {
 
 async function buildLocalChatFallback(message: string): Promise<AiChatResponse> {
   const stored = useTodayActivity.getState();
+  const distanceUnit = useSettingsStore.getState().distanceUnit;
   const roomToday = await LocalDb.getTodayActivity().catch(() => null);
   const steps = roomToday?.steps ?? stored.steps ?? 0;
-  const distanceKm = Number(((roomToday?.distanceM ?? stored.distanceM ?? 0) / 1000).toFixed(2));
+  const distanceM = roomToday?.distanceM ?? stored.distanceM ?? 0;
+  const distanceKm = Number((distanceM / 1000).toFixed(2));
+  const distanceLabel = formatDistanceByUnit(distanceM, distanceUnit);
   const calories = Math.round(roomToday?.calories ?? stored.calories ?? 0);
   const target = 8000;
   const remaining = Math.max(0, target - steps);
@@ -41,12 +45,12 @@ async function buildLocalChatFallback(message: string): Promise<AiChatResponse> 
 
   let reply: string;
   if (lower.includes('bmi')) {
-    reply = `Hôm nay bạn đã ghi nhận ${steps.toLocaleString('vi-VN')} bước (${distanceKm} km). Hãy cập nhật chiều cao & cân nặng ở tab Cá nhân để đồng bộ tư vấn BMI chuẩn hơn.`;
+    reply = `Hôm nay bạn đã ghi nhận ${formatCount(steps)} bước (${distanceLabel}). Hãy cập nhật chiều cao & cân nặng ở tab Cá nhân để đồng bộ tư vấn BMI chuẩn hơn.`;
   } else if (remaining === 0) {
-    reply = `Xuất sắc! Bạn đã hoàn thành ${steps.toLocaleString('vi-VN')} bước hôm nay (${calories} kcal). Hãy giãn cơ nhẹ 10 phút và bổ sung nước nhé.`;
+    reply = `Xuất sắc! Bạn đã hoàn thành ${formatCount(steps)} bước hôm nay (${formatCount(calories)} kcal). Hãy giãn cơ nhẹ 10 phút và bổ sung nước nhé.`;
   } else {
     const mins = Math.max(5, Math.ceil(remaining / 100));
-    reply = `Dữ liệu cục bộ ghi nhận ${steps.toLocaleString('vi-VN')} / ${target.toLocaleString('vi-VN')} bước hôm nay (${distanceKm} km, ${calories} kcal). Bạn chỉ cần khoảng ${remaining.toLocaleString('vi-VN')} bước (~${mins} phút đi bộ nhanh) để đạt mục tiêu!`;
+    reply = `Dữ liệu cục bộ ghi nhận ${formatCount(steps)} / ${formatCount(target)} bước hôm nay (${distanceLabel}, ${formatCount(calories)} kcal). Bạn chỉ cần khoảng ${formatCount(remaining)} bước (~${mins} phút đi bộ nhanh) để đạt mục tiêu!`;
   }
 
   return {
@@ -95,6 +99,7 @@ async function buildLocalInsightsFallback(period: 'weekly' | 'monthly'): Promise
     exerciseCount = exercises.filter(e => e.status === 'FINISHED').length;
   }
 
+  const distanceUnit = useSettingsStore.getState().distanceUnit;
   const periodDays = period === 'monthly' ? 30 : 7;
   const elapsedDays = period === 'monthly' ? Math.max(1, new Date().getDate()) : Math.max(1, new Date().getDay() || 7);
   const dailyPace = totalSteps / elapsedDays;
@@ -105,7 +110,7 @@ async function buildLocalInsightsFallback(period: 'weekly' | 'monthly'): Promise
 
   return {
     period,
-    summary: `Tổng hợp trên thiết bị ghi nhận ${totalSteps.toLocaleString('vi-VN')} bước (${(totalDistanceM / 1000).toFixed(2)} km, ${Math.round(totalCalories)} kcal) cùng ${exerciseCount} buổi tập. Theo nhịp hiện tại, dự đoán hoàn thành ${goalPredictionPercent}% mục tiêu.`,
+    summary: `Tổng hợp trên thiết bị ghi nhận ${formatCount(totalSteps)} bước (${formatDistanceByUnit(totalDistanceM, distanceUnit)}, ${formatCount(totalCalories)} kcal) cùng ${exerciseCount} buổi tập. Theo nhịp hiện tại, dự đoán hoàn thành ${goalPredictionPercent}% mục tiêu.`,
     trendAssessment:
       goalPredictionPercent >= 80
         ? 'Nhịp vận động ổn định — bạn đang đi đúng hướng để đạt mục tiêu kỳ này.'
@@ -115,10 +120,10 @@ async function buildLocalInsightsFallback(period: 'weekly' | 'monthly'): Promise
     recommendedGoal: {
       type: 'DAILY_STEPS',
       targetValue: recTarget,
-      reason: `Mục tiêu ${recTarget.toLocaleString('vi-VN')} bước/ngày cân bằng theo nhịp vận động thực tế hiện tại.`,
+      reason: `Mục tiêu ${formatCount(recTarget)} bước/ngày cân bằng theo nhịp vận động thực tế hiện tại.`,
     },
     actionTips: [
-      'Đi bộ nhanh 15 phút sau bữa trưa giúp tăng đều 1.500–2.000 bước.',
+      'Đi bộ nhanh 15 phút sau bữa trưa giúp tăng đều 1,500–2,000 bước.',
       'Kết hợp 2–3 buổi GPS Tracking mỗi tuần ở tab Tập luyện.',
       'Bật nhắc nhở ít vận động ở Cài đặt thông báo.',
     ],

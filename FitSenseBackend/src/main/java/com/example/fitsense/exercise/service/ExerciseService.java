@@ -203,28 +203,50 @@ public class ExerciseService {
                     sessionRepository.findByUserIdAndStatusAndStartedAtGreaterThanEqualAndStartedAtLessThan(
                             userId, ExerciseStatus.FINISHED, from, to);
 
-            int totalCount = finishedThisWeek.size();
+            int allCount = finishedThisWeek.size();
             boolean savedIncluded = finishedThisWeek.stream()
                     .anyMatch(s -> finishedSession.getId().equals(s.getId()));
             if (!savedIncluded) {
-                totalCount += 1;
+                allCount += 1;
             }
 
-            int totalSeconds = finishedThisWeek.stream()
+            int allSeconds = finishedThisWeek.stream()
                     .mapToInt(s -> s.getMetrics() != null ? s.getMetrics().getDurationSeconds() : 0)
                     .sum();
             int currentSessionSeconds = finishedSession.getMetrics() != null
                     ? finishedSession.getMetrics().getDurationSeconds()
                     : 0;
             if (!savedIncluded) {
-                totalSeconds += currentSessionSeconds;
+                allSeconds += currentSessionSeconds;
             }
 
-            int prevCount = Math.max(0, totalCount - 1);
-            double prevMinutes = Math.max(0, totalSeconds - currentSessionSeconds) / 60.0;
-            double currMinutes = totalSeconds / 60.0;
-
             for (GoalEntity goal : goals) {
+                ExerciseType scopedSport = goal.getExerciseType();
+                if (scopedSport != null && scopedSport != finishedSession.getExerciseType()) {
+                    continue;
+                }
+
+                int totalCount;
+                int totalSeconds;
+                if (scopedSport == null) {
+                    totalCount = allCount;
+                    totalSeconds = allSeconds;
+                } else {
+                    List<ExerciseSessionEntity> sportSessions = finishedThisWeek.stream()
+                            .filter(s -> s.getExerciseType() == scopedSport)
+                            .toList();
+                    boolean sportSavedIncluded = sportSessions.stream()
+                            .anyMatch(s -> finishedSession.getId().equals(s.getId()));
+                    totalCount = sportSessions.size() + (sportSavedIncluded ? 0 : 1);
+                    totalSeconds = sportSessions.stream()
+                            .mapToInt(s -> s.getMetrics() != null ? s.getMetrics().getDurationSeconds() : 0)
+                            .sum() + (sportSavedIncluded ? 0 : currentSessionSeconds);
+                }
+
+                int prevCount = Math.max(0, totalCount - 1);
+                double prevMinutes = Math.max(0, totalSeconds - currentSessionSeconds) / 60.0;
+                double currMinutes = totalSeconds / 60.0;
+
                 double target = goal.getTargetValue();
                 boolean crossed = switch (goal.getType()) {
                     case WEEKLY_EXERCISE_COUNT -> prevCount < target && totalCount >= target;
@@ -310,9 +332,39 @@ public class ExerciseService {
         double safeWeight = userWeightKg > 20.0 ? userWeightKg : 70.0;
         double avgSpeedMps = distanceM / durationSec;
         double factor = switch (type) {
-            case WALKING -> 0.65;
-            case RUNNING -> avgSpeedMps >= 1.8 ? 1.036 : 0.65;
-            case CYCLING -> 0.45;
+            case WALKING -> {
+                if (avgSpeedMps < 1.2) {
+                    yield 0.55;
+                }
+                if (avgSpeedMps < 1.65) {
+                    yield 0.65;
+                }
+                yield 0.78;
+            }
+            case RUNNING -> {
+                if (avgSpeedMps < 1.8) {
+                    yield 0.65;
+                }
+                if (avgSpeedMps < 3.0) {
+                    yield 1.00;
+                }
+                if (avgSpeedMps < 3.8) {
+                    yield 1.08;
+                }
+                yield 1.16;
+            }
+            case CYCLING -> {
+                if (avgSpeedMps < 4.5) {
+                    yield 0.38;
+                }
+                if (avgSpeedMps < 6.5) {
+                    yield 0.48;
+                }
+                if (avgSpeedMps < 8.5) {
+                    yield 0.58;
+                }
+                yield 0.68;
+            }
         };
         double calories = (distanceM / 1000.0) * safeWeight * factor;
         return Math.round(calories * 10.0) / 10.0;

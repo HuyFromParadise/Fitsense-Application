@@ -68,7 +68,7 @@ export function HelpAboutScreen() {
             • Mobile: React Native 0.87, TypeScript, Native Kotlin Sensors + Room + WorkManager
           </Text>
           <Text style={[typography.body, { color: colors.textMuted }]}>
-            • Backend: Spring Boot 4.1.2 (Java 21), PostgreSQL, Flyway Migrations, Gemini AI Proxy
+            • Backend: Spring Boot 4.1.2 (Java 21), MySQL 8.4, Flyway Migrations, Gemini AI Proxy
           </Text>
           <Text style={[typography.body, { color: colors.textMuted }]}>
             • Cloud & Realtime: Firebase Auth, Cloud Firestore, FCM Push, Performance Monitoring
@@ -89,6 +89,8 @@ export function HelpAboutScreen() {
                 key={item.id}
                 style={[styles.faqItem, { borderColor: colors.border, paddingTop: spacing.sm }]}>
                 <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded }}
                   onPress={() => setOpenId(expanded ? null : item.id)}
                   style={styles.faqQuestionRow}>
                   <Text style={[typography.label, { color: colors.text, flex: 1, paddingRight: 8 }]}>
@@ -137,6 +139,7 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   faqQuestionRow: {
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

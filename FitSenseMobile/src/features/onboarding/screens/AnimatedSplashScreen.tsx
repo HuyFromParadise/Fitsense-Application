@@ -157,6 +157,7 @@ export function AnimatedSplashScreen({
         accessibilityRole="button"
         accessibilityLabel="Bỏ qua video giới thiệu"
         activeOpacity={0.8}
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         onPress={finishOnce}
         style={[
           styles.skipButton,
@@ -216,14 +217,17 @@ const styles = StyleSheet.create({
   },
   skipButton: {
     position: 'absolute',
-    paddingHorizontal: 14,
-    paddingVertical: 6,
+    minHeight: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
     backgroundColor: 'rgba(11, 18, 32, 0.65)',
     borderWidth: 1,
   },
   skipButtonText: {
     color: '#FFFFFF',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
   },
 });

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <text id="eyebrow" data-pptx-role="header" x="64" y="50" font-size="18" font-weight="bold" fill="#EA580C">08  ·  SECURITY &amp; DEVELOPER WORKFLOW</text>
+
+  <g id="slide-title" data-pptx-bounds="64 64 1152 72">
+    <text x="64" y="112" font-size="44" font-weight="bold" fill="#111827">Hardened Firestore Rules and Safe Dev Config</text>
+    <line x1="64" y1="132" x2="1216" y2="132" stroke="#E5E7EB" stroke-width="1.5"/>
+  </g>
+
+  <g id="security-col" data-pptx-bounds="64 166 544 484">
+    <use data-icon="tabler-outline/shield" x="64" y="172" width="32" height="32" fill="#EA580C" stroke-width="2"/>
+    <text x="110" y="196" font-size="32" font-weight="bold" fill="#111827">Cloud Security (fir-eius4)</text>
+    <line x1="64" y1="222" x2="608" y2="222" stroke="#E5E7EB" stroke-width="1.5"/>
+
+    <text x="64" y="272" font-size="24" font-weight="bold" fill="#111827">352-Line Deployed firestore.rules<tspan x="64" dy="36" font-weight="normal" fill="#475569">Owns ai_chats, notifications, challenges</tspan><tspan x="64" dy="32" font-weight="normal" fill="#475569">&amp; participants with strict default deny.</tspan></text>
+
+    <text x="64" y="394" font-size="24" font-weight="bold" fill="#111827">3 Composite Firestore Indexes<tspan x="64" dy="36" font-weight="normal" fill="#475569">Deployed in firestore.indexes.json for</tspan><tspan x="64" dy="32" font-weight="normal" fill="#475569">startAfter inbox &amp; live leaderboard queries.</tspan></text>
+
+    <text x="64" y="516" font-size="24" font-weight="bold" fill="#111827">Telemetry &amp; Admin Key Guards<tspan x="64" dy="36" font-weight="normal" fill="#475569">@react-native-firebase/perf traceAsync +</tspan><tspan x="64" dy="32" font-weight="normal" fill="#475569">X-Admin-Key gate on /api/admin/overview.</tspan></text>
+  </g>
+
+  <line id="col-divider" data-pptx-role="decoration" x1="640" y1="166" x2="640" y2="646" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <g id="dx-col" data-pptx-bounds="672 166 544 484">
+    <use data-icon="tabler-outline/git-branch" x="672" y="172" width="32" height="32" fill="#111827" stroke-width="2"/>
+    <text x="718" y="196" font-size="32" font-weight="bold" fill="#111827">Safe Local DX (abd2e41)</text>
+    <line x1="672" y1="222" x2="1216" y2="222" stroke="#E5E7EB" stroke-width="1.5"/>
+
+    <text x="672" y="272" font-size="24" font-weight="bold" fill="#111827">Zero-Leak .env Auto-Loader<tspan x="672" dy="36" font-weight="normal" fill="#475569">FitSenseBackend reads local .env and</tspan><tspan x="672" dy="32" font-weight="normal" fill="#475569">gitignored secrets/ credentials safely.</tspan></text>
+
+    <text x="672" y="394" font-size="24" font-weight="bold" fill="#111827">__DEV__ Emulator Auto-Routing<tspan x="672" dy="36" font-weight="normal" fill="#475569">useSettingsStore selects 10.0.2.2:8080</tspan><tspan x="672" dy="32" font-weight="normal" fill="#475569">automatically on Android emulator builds.</tspan></text>
+
+    <text x="672" y="516" font-size="24" font-weight="bold" fill="#111827">Seeded Emulator Dataset<tspan x="672" dy="36" font-weight="normal" fill="#475569">14 daily rows, GPS workouts &amp; 3 active</tspan><tspan x="672" dy="32" font-weight="normal" fill="#475569">goals synced across MySQL &amp; Firestore.</tspan></text>
+  </g>
+
+  <text id="footer-team" data-pptx-role="footer" x="64" y="690" font-size="18" fill="#6B7280">FitSense  ·  Phạm Văn Huy &amp; Hoàng Anh Kiệt</text>
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">08 / 11</text>
+</svg>

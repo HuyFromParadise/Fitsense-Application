@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <text id="eyebrow" data-pptx-role="header" x="64" y="50" font-size="18" font-weight="bold" fill="#EA580C">06  ·  LIVE SYNC SHOWCASE</text>
+
+  <g id="slide-title" data-pptx-bounds="64 64 1152 72">
+    <text x="64" y="112" font-size="44" font-weight="bold" fill="#111827">Offline-Safe Step Sync Populates 30-Day Progress</text>
+    <line x1="64" y1="132" x2="1216" y2="132" stroke="#E5E7EB" stroke-width="1.5"/>
+  </g>
+
+  <g id="step-history-shot" data-pptx-bounds="64 154 306 502">
+    <rect x="64" y="154" width="306" height="502" rx="6" fill="#F4F6F8" stroke="#E5E7EB" stroke-width="1"/>
+    <image href="../images/app_step_history_dark.png" x="118" y="172" width="198" height="444" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="118" y="172" width="198" height="444" rx="2" fill="none" stroke="#475569" stroke-width="1"/>
+    <text x="217" y="642" font-size="18" text-anchor="middle" fill="#6B7280">Emulator Seeded Live UI</text>
+  </g>
+
+  <g id="sync-kpi-hero" data-pptx-bounds="416 162 800 148">
+    <text x="416" y="216" font-size="44" font-weight="bold" fill="#EA580C">114,770 <tspan font-size="24" font-weight="normal" fill="#6B7280">steps</tspan>   <tspan fill="#111827">82.88</tspan> <tspan font-size="24" font-weight="normal" fill="#6B7280">km</tspan>   <tspan fill="#111827">3,149</tspan> <tspan font-size="24" font-weight="normal" fill="#6B7280">kcal</tspan></text>
+    <text x="416" y="266" font-size="24" fill="#475569">Live 30-day totals synced from seeded MySQL onto Pixel_9.</text>
+    <line x1="416" y1="298" x2="1216" y2="298" stroke="#E5E7EB" stroke-width="1"/>
+  </g>
+
+  <g id="sync-today-pull" data-pptx-bounds="416 326 800 148">
+    <use data-icon="tabler-outline/activity" x="416" y="340" width="32" height="32" fill="#EA580C" stroke-width="2"/>
+    <text x="466" y="364" font-size="32" font-weight="bold" fill="#111827">Today-Step Server Fallback (abd2e41)<tspan x="466" dy="40" font-size="24" font-weight="normal" fill="#1F2937">useTodayActivity pulls daily steps from Spring Boot</tspan><tspan x="466" dy="34" font-size="24" font-weight="normal" fill="#475569">whenever local Android Room DB initializes at 0.</tspan></text>
+    <line x1="416" y1="464" x2="1216" y2="464" stroke="#E5E7EB" stroke-width="1"/>
+  </g>
+
+  <g id="sync-hardware-notes" data-pptx-bounds="416 490 800 164">
+    <use data-icon="tabler-outline/clock" x="416" y="504" width="32" height="32" fill="#111827" stroke-width="2"/>
+    <text x="466" y="528" font-size="32" font-weight="bold" fill="#111827">Hardware Calibration &amp; Goal Progress<tspan x="466" dy="40" font-size="24" font-weight="normal" fill="#1F2937">StepBaselineCalculator &amp; MovementClassifier track hardware</tspan><tspan x="466" dy="34" font-size="24" font-weight="normal" fill="#475569">steps accurately across 7-day, 30-day &amp; All-time filters.</tspan></text>
+    <line x1="416" y1="638" x2="1216" y2="638" stroke="#E5E7EB" stroke-width="1"/>
+  </g>
+
+  <text id="footer-team" data-pptx-role="footer" x="64" y="690" font-size="18" fill="#6B7280">FitSense  ·  Phạm Văn Huy &amp; Hoàng Anh Kiệt</text>
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">06 / 11</text>
+</svg>

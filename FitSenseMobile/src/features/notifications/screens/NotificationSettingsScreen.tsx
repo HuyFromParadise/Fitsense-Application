@@ -225,26 +225,32 @@ export function NotificationSettingsScreen({ onBack }: NotificationSettingsScree
   return (
     <ScrollView
       style={[styles.container, { backgroundColor: colors.background }]}
-      contentContainerStyle={[styles.content, { padding: spacing.md, paddingTop: insets.top + spacing.md }]}
+      contentContainerStyle={[
+        styles.content,
+        { padding: spacing.md, paddingTop: onBack ? insets.top + spacing.md : spacing.md },
+      ]}
     >
       {onBack ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Quay lại trang cá nhân"
-          onPress={onBack}
-          style={({ pressed }) => [
-            styles.backButton,
-            { marginBottom: spacing.sm, opacity: pressed ? 0.7 : 1, gap: spacing.xs },
-          ]}
-        >
-          <ChevronLeft size={18} color={colors.primary} strokeWidth={2.2} />
-          <Text style={[styles.backText, { color: colors.primary }]}>Quay lại trang cá nhân</Text>
-        </Pressable>
+        <>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Quay lại trang cá nhân"
+            onPress={onBack}
+            style={({ pressed }) => [
+              styles.backButton,
+              { marginBottom: spacing.sm, opacity: pressed ? 0.7 : 1, gap: spacing.xs },
+            ]}
+          >
+            <ChevronLeft size={18} color={colors.primary} strokeWidth={2.2} />
+            <Text style={[styles.backText, { color: colors.primary }]}>Quay lại trang cá nhân</Text>
+          </Pressable>
+
+          <Text style={[styles.headerTitle, { color: colors.text, ...typography.title }]}>
+            Cài đặt thông báo
+          </Text>
+        </>
       ) : null}
 
-      <Text style={[styles.headerTitle, { color: colors.text, ...typography.title }]}>
-        Cài đặt thông báo
-      </Text>
       <Text style={[styles.headerSubtitle, { color: colors.textMuted, marginBottom: spacing.md, ...typography.body }]}>
         Tùy chỉnh thông báo đẩy (FCM) và nhắc nhở cục bộ (WorkManager) hoạt động thể chất.
       </Text>
@@ -391,6 +397,7 @@ export function NotificationSettingsScreen({ onBack }: NotificationSettingsScree
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel="Giảm giờ bắt đầu"
+                    hitSlop={4}
                     onPress={() => adjustStartHour(-1)}
                     style={[
                       styles.timeAdjustButton,
@@ -406,6 +413,7 @@ export function NotificationSettingsScreen({ onBack }: NotificationSettingsScree
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel="Tăng giờ bắt đầu"
+                    hitSlop={4}
                     onPress={() => adjustStartHour(1)}
                     style={[
                       styles.timeAdjustButton,
@@ -425,6 +433,7 @@ export function NotificationSettingsScreen({ onBack }: NotificationSettingsScree
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel="Giảm giờ kết thúc"
+                    hitSlop={4}
                     onPress={() => adjustEndHour(-1)}
                     style={[
                       styles.timeAdjustButton,
@@ -440,6 +449,7 @@ export function NotificationSettingsScreen({ onBack }: NotificationSettingsScree
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel="Tăng giờ kết thúc"
+                    hitSlop={4}
                     onPress={() => adjustEndHour(1)}
                     style={[
                       styles.timeAdjustButton,
@@ -562,9 +572,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   timeAdjustButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

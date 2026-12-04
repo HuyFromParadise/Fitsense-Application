@@ -16,6 +16,10 @@ import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Card, EmptyState, ErrorState, Loading } from '../../../components/common';
 import { formatDistanceByUnit, useSettingsStore } from '../../../stores/useSettingsStore';
 import { tabularNums } from '../../../theme';
+import { formatCount } from '../../../utils';
+import { useGoals } from '../../goals/useGoals';
+import { getFitnessLevelSpec } from '../../profile/fitnessLevels';
+import { useProfile } from '../../profile/useProfile';
 import {
   activityHistoryApi,
   type DailyActivityRecord,
@@ -33,13 +37,16 @@ const RANGE_OPTIONS: Array<{ key: StepHistoryRange; label: string }> = [
 const StepHistoryRow = memo(function StepHistoryRow({
   item,
   distanceUnit,
+  dailyStepGoal,
 }: {
   item: DailyActivityRecord;
   distanceUnit: 'km' | 'mi';
+  dailyStepGoal: number;
 }) {
   const { colors, radius, spacing, typography } = useTheme();
-  const pct = Math.min(100, Math.round((item.steps / DEFAULT_DAILY_STEP_GOAL) * 100));
-  const goalMet = item.steps >= DEFAULT_DAILY_STEP_GOAL;
+  const safeGoal = dailyStepGoal > 0 ? dailyStepGoal : DEFAULT_DAILY_STEP_GOAL;
+  const pct = Math.min(100, Math.round((item.steps / safeGoal) * 100));
+  const goalMet = item.steps >= safeGoal;
 
   return (
     <Card style={{ marginBottom: spacing.sm }}>
@@ -98,7 +105,7 @@ const StepHistoryRow = memo(function StepHistoryRow({
         <View style={[styles.metricItem, { gap: 4 }]}>
           <Footprints size={14} color={colors.primary} strokeWidth={2} />
           <Text style={[typography.heading, tabularNums, { color: colors.text }]}>
-            {item.steps.toLocaleString('vi-VN')}
+            {formatCount(item.steps)}
           </Text>
           <Text style={[typography.caption, { color: colors.textMuted }]}>bước</Text>
         </View>
@@ -124,6 +131,15 @@ const StepHistoryRow = memo(function StepHistoryRow({
 export function StepHistoryScreen() {
   const { colors, radius, spacing, typography } = useTheme();
   const distanceUnit = useSettingsStore(state => state.distanceUnit);
+  const { profile } = useProfile();
+  const { list: goalsQuery } = useGoals();
+  const levelStepFallback = getFitnessLevelSpec(profile?.fitnessLevel).dailyStepGoal;
+  const dailyStepGoal = useMemo(() => {
+    const activeDaily = goalsQuery.data?.find(g => g.type === 'DAILY_STEPS' && g.enabled);
+    return activeDaily && activeDaily.targetValue > 0
+      ? activeDaily.targetValue
+      : levelStepFallback;
+  }, [goalsQuery.data, levelStepFallback]);
   const [range, setRange] = useState<StepHistoryRange>('30d');
 
   const queryResult = useInfiniteQuery({
@@ -177,6 +193,10 @@ export function StepHistoryScreen() {
             return (
               <Pressable
                 key={opt.key}
+                accessibilityRole="button"
+                accessibilityLabel={`Xem lịch sử ${opt.label}`}
+                accessibilityState={{ selected: active }}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 onPress={() => setRange(opt.key)}
                 style={[
                   styles.filterChip,
@@ -203,7 +223,7 @@ export function StepHistoryScreen() {
             <View>
               <Text style={[typography.caption, { color: colors.textMuted }]}>Tổng bước</Text>
               <Text style={[typography.heading, tabularNums, { color: colors.primary }]}>
-                {summary.steps.toLocaleString('vi-VN')}
+                {formatCount(summary.steps)}
               </Text>
             </View>
             <View>
@@ -215,7 +235,7 @@ export function StepHistoryScreen() {
             <View>
               <Text style={[typography.caption, { color: colors.textMuted }]}>Năng lượng</Text>
               <Text style={[typography.heading, tabularNums, { color: colors.warning }]}>
-                {Math.round(summary.calories).toLocaleString('vi-VN')} kcal
+                {formatCount(summary.calories)} kcal
               </Text>
             </View>
           </View>
@@ -224,12 +244,19 @@ export function StepHistoryScreen() {
 
       <FlashList
         data={items}
+        extraData={`${distanceUnit}-${dailyStepGoal}`}
         keyExtractor={item => item.activityDate}
         contentContainerStyle={{
           paddingHorizontal: spacing.md,
           paddingBottom: spacing.xl,
         }}
-        renderItem={({ item }) => <StepHistoryRow item={item} distanceUnit={distanceUnit} />}
+        renderItem={({ item }) => (
+          <StepHistoryRow
+            item={item}
+            distanceUnit={distanceUnit}
+            dailyStepGoal={dailyStepGoal}
+          />
+        )}
         onEndReached={handleEndReached}
         onEndReachedThreshold={0.4}
         refreshControl={
@@ -270,6 +297,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   filterChip: {
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderWidth: 1,

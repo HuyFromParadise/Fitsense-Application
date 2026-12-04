@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <text id="eyebrow" data-pptx-role="header" x="64" y="50" font-size="18" font-weight="bold" fill="#EA580C">04  ·  CROSS-LAYER FIX (eac5995)</text>
+
+  <g id="slide-title" data-pptx-bounds="64 64 1152 72">
+    <text x="64" y="112" font-size="44" font-weight="bold" fill="#111827">10m Distance Gate Stops Stationary Calorie Burn</text>
+    <line x1="64" y1="132" x2="1216" y2="132" stroke="#E5E7EB" stroke-width="1.5"/>
+  </g>
+
+  <g id="calorie-parity-matrix" data-pptx-bounds="64 158 812 380" data-pptx-replace-with="table" data-pptx-fallback-sha256="a00ad8abe44d91582a683bec2c87c8671fa5471c1f886bf33ac890ca5427bf70">
+    <metadata type="application/json">
+      {
+        "schema": "ppt-master.semantic-table.v2",
+        "name": "calorie-parity-matrix",
+        "x": 64,
+        "y": 158,
+        "width": 812,
+        "height": 380,
+        "strict_grid": true,
+        "column_widths": [210, 270, 332],
+        "row_heights": [64, 79, 79, 79, 79],
+        "style": {
+          "font_family": "Segoe UI",
+          "font_size": 24,
+          "header_font_size": 18,
+          "header_fill": "#F4F6F8",
+          "header_text": "#111827",
+          "body_fill": "#FFFFFF",
+          "body_text": "#1F2937",
+          "band_row": false,
+          "border_color": "#E5E7EB",
+          "border_width": 1,
+          "padding": {"left": 14, "right": 14, "top": 8, "bottom": 8},
+          "valign": "middle"
+        },
+        "columns": [
+          {"text": "LAYER", "align": "l", "bold": true},
+          {"text": "BEFORE FIX", "align": "l", "bold": true},
+          {"text": "AFTER FIX (eac5995)", "align": "l", "bold": true, "color": "#EA580C"}
+        ],
+        "rows": [
+          [
+            {"text": "Distance Gate", "align": "l", "bold": true, "color": "#111827"},
+            {"text": "Time MET when idle", "align": "l", "color": "#DC2626"},
+            {"text": "&lt; 10m returns 0.0 kcal", "align": "l", "bold": true, "color": "#15803D"}
+          ],
+          [
+            {"text": "Mobile TS", "align": "l", "bold": true, "color": "#111827"},
+            {"text": "Duration-based drift", "align": "l", "color": "#6B7280"},
+            {"text": "exerciseUtils + hook", "align": "l", "color": "#1F2937"}
+          ],
+          [
+            {"text": "Android Kotlin", "align": "l", "bold": true, "color": "#111827"},
+            {"text": "Time-based fallback", "align": "l", "color": "#6B7280"},
+            {"text": "LocationService parity", "align": "l", "color": "#1F2937"}
+          ],
+          [
+            {"text": "Java Backend", "align": "l", "bold": true, "color": "#111827"},
+            {"text": "Unclamped save DTO", "align": "l", "color": "#6B7280"},
+            {"text": "ExerciseService + clamp", "align": "l", "color": "#1F2937"}
+          ]
+        ]
+      }
+    </metadata>
+
+    <rect x="64" y="158" width="812" height="64" fill="#F4F6F8"/>
+    <rect x="64" y="222" width="812" height="316" fill="#FFFFFF"/>
+    <rect x="64" y="158" width="812" height="380" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+    <line x1="274" y1="158" x2="274" y2="538" stroke="#E5E7EB" stroke-width="1"/>
+    <line x1="544" y1="158" x2="544" y2="538" stroke="#E5E7EB" stroke-width="1"/>
+    <line x1="64" y1="222" x2="876" y2="222" stroke="#E5E7EB" stroke-width="1"/>
+    <line x1="64" y1="301" x2="876" y2="301" stroke="#E5E7EB" stroke-width="1"/>
+    <line x1="64" y1="380" x2="876" y2="380" stroke="#E5E7EB" stroke-width="1"/>
+    <line x1="64" y1="459" x2="876" y2="459" stroke="#E5E7EB" stroke-width="1"/>
+
+    <text x="78" y="196" font-size="18" font-weight="bold" fill="#111827">LAYER</text>
+    <text x="288" y="196" font-size="18" font-weight="bold" fill="#111827">BEFORE FIX</text>
+    <text x="558" y="196" font-size="18" font-weight="bold" fill="#EA580C">AFTER FIX (eac5995)</text>
+
+    <text x="78" y="269" font-size="24" font-weight="bold" fill="#111827">Distance Gate</text>
+    <text x="288" y="269" font-size="24" fill="#DC2626">Time MET when idle</text>
+    <text x="558" y="269" font-size="24" font-weight="bold" fill="#15803D">&lt; 10m returns 0.0 kcal</text>
+
+    <text x="78" y="348" font-size="24" font-weight="bold" fill="#111827">Mobile TS</text>
+    <text x="288" y="348" font-size="24" fill="#6B7280">Duration-based drift</text>
+    <text x="558" y="348" font-size="24" fill="#1F2937">exerciseUtils + hook</text>
+
+    <text x="78" y="427" font-size="24" font-weight="bold" fill="#111827">Android Kotlin</text>
+    <text x="288" y="427" font-size="24" fill="#6B7280">Time-based fallback</text>
+    <text x="558" y="427" font-size="24" fill="#1F2937">LocationService parity</text>
+
+    <text x="78" y="506" font-size="24" font-weight="bold" fill="#111827">Java Backend</text>
+    <text x="288" y="506" font-size="24" fill="#6B7280">Unclamped save DTO</text>
+    <text x="558" y="506" font-size="24" fill="#1F2937">ExerciseService + clamp</text>
+  </g>
+
+  <g id="met-formula-bar" data-pptx-bounds="64 560 812 96">
+    <rect x="64" y="560" width="812" height="96" rx="4" fill="#F4F6F8" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="86" y="598" font-size="24" font-weight="bold" fill="#111827">Unified Formula (kcal/kg/km when distance ≥ 10m)</text>
+    <text x="86" y="636" font-size="24" fill="#475569">Walking: <tspan font-weight="bold" fill="#111827">0.65</tspan>  ·  Running: <tspan font-weight="bold" fill="#EA580C">1.036</tspan> (≥ 1.8 m/s, else 0.65)  ·  Cycling: <tspan font-weight="bold" fill="#111827">0.45</tspan></text>
+  </g>
+
+  <g id="gps-workout-shot" data-pptx-bounds="910 154 306 502">
+    <rect x="910" y="154" width="306" height="502" rx="6" fill="#F4F6F8" stroke="#E5E7EB" stroke-width="1"/>
+    <image href="../images/app_gps_workout_dark.png" x="964" y="172" width="198" height="444" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="964" y="172" width="198" height="444" rx="2" fill="none" stroke="#475569" stroke-width="1"/>
+    <text x="1063" y="642" font-size="18" text-anchor="middle" fill="#6B7280">0.00 km → 0 kcal Live Proof</text>
+  </g>
+
+  <text id="footer-team" data-pptx-role="footer" x="64" y="690" font-size="18" fill="#6B7280">FitSense  ·  Phạm Văn Huy &amp; Hoàng Anh Kiệt</text>
+  <text id="page-num" data-pptx-role="page-number" x="1216" y="690" font-size="18" text-anchor="end" fill="#6B7280">04 / 11</text>
+</svg>

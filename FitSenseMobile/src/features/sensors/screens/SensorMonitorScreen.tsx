@@ -18,10 +18,6 @@ export function SensorMonitorScreen() {
         gap: spacing.lg,
       }}
       style={{ backgroundColor: colors.background }}>
-      <Text style={[typography.heading, { color: colors.text }]}>
-        Sensor Monitor
-      </Text>
-
       <MotionSensorTelemetry />
 
       <SensorStepCard />
