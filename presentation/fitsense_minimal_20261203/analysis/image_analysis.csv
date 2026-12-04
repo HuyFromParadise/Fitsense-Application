@@ -1,6 +1,0 @@
-No,Filename,Width,Height,AspectRatio,PixelAspectRatio,SourceDisplayRatio,RatioSource,Format,HasTransparentPixels,UsageCount,DisplayRatioVariants,AssetKind,SvgRenderable,PptxNativeSupported,SizeKB,Category
-1,app_dashboard_light.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,185.4,Portrait
-2,app_gps_workout_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,596.0,Portrait
-3,app_profile_theme_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,198.7,Portrait
-4,app_step_history_dark.png,1080,2424,0.45,0.45,,native,PNG,False,1,,bitmap,True,True,317.5,Portrait
-5,fitsense_app_icon.jpeg,1024,1024,1.00,1.00,,native,JPEG,False,1,,bitmap,True,True,198.4,Near square

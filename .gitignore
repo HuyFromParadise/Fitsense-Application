@@ -52,3 +52,8 @@ docs
 fitsense-documentation
 secrets
 opencode.json
+
+# Logs & local-only presentation/report assets
+*.log
+presentation/
+reports/
