@@ -1,7 +1,10 @@
+import { useHeaderHeight } from '@react-navigation/elements';
 import { FlashList } from '@shopify/flash-list';
+import type { FlashListRef } from '@shopify/flash-list';
 import { Bot, Send, Sparkles, Trash2, User } from 'lucide-react-native';
-import React, { memo, useCallback, useEffect, useState } from 'react';
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -10,7 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Card } from '../../../components/common';
@@ -103,15 +106,26 @@ const ChatBubble = memo(function ChatBubble({ item }: { item: AiChatMessage }) {
 
 export function AiCoachChatScreen() {
   const { colors, radius, spacing, typography } = useTheme();
-  const insets = useSafeAreaInsets();
+  const headerHeight = useHeaderHeight();
   const user = useAuthStore(state => state.user);
   const distanceUnit = useSettingsStore(state => state.distanceUnit);
+
+  const listRef = useRef<FlashListRef<AiChatMessage>>(null);
 
   const [messages, setMessages] = useState<AiChatMessage[]>([WELCOME_MSG]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [suggestions, setSuggestions] = useState<string[]>(DEFAULT_SUGGESTIONS);
   const [snapshot, setSnapshot] = useState<AiMetricsSnapshot | null>(null);
+
+  // Wait for FlashList to measure the newly appended row before scrolling.
+  const scrollToBottom = useCallback((animated: boolean) => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        listRef.current?.scrollToEnd({ animated });
+      });
+    });
+  }, []);
 
   useEffect(() => {
     if (!user?.uid) return;
@@ -121,6 +135,30 @@ export function AiCoachChatScreen() {
       }
     });
   }, [user?.uid]);
+
+  const lastMessageId = messages[messages.length - 1]?.id;
+
+  useEffect(() => {
+    if (messages.length <= 1) return;
+    scrollToBottom(messages.length > 2);
+  }, [lastMessageId, messages.length, scrollToBottom]);
+
+  // Keep the latest message visible when the keyboard opens and resizes the list.
+  useEffect(() => {
+    const eventName = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const subscription = Keyboard.addListener(eventName, () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(
+        () => scrollToBottom(true),
+        Platform.OS === 'ios' ? 280 : 60,
+      );
+    });
+    return () => {
+      if (timer) clearTimeout(timer);
+      subscription.remove();
+    };
+  }, [scrollToBottom]);
 
   const sendMessage = useCallback(
     async (textToSend?: string) => {
@@ -183,8 +221,8 @@ export function AiCoachChatScreen() {
       style={[styles.container, { backgroundColor: colors.background }]}>
       <KeyboardAvoidingView
         style={styles.container}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
+        behavior="padding"
+        keyboardVerticalOffset={headerHeight}>
         {/* Live Metrics Context Strip */}
         <View
           style={[
@@ -215,9 +253,13 @@ export function AiCoachChatScreen() {
 
         <View style={styles.listWrap}>
           <FlashList
+            ref={listRef}
             data={messages}
             keyExtractor={item => item.id}
             renderItem={({ item }) => <ChatBubble item={item} />}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+            onLoad={() => scrollToBottom(false)}
             contentContainerStyle={{
               padding: spacing.md,
               paddingBottom: spacing.lg,
@@ -261,7 +303,7 @@ export function AiCoachChatScreen() {
             styles.composerCard,
             {
               marginHorizontal: spacing.md,
-              marginBottom: Math.max(insets.bottom, spacing.sm),
+              marginBottom: spacing.sm,
               padding: spacing.xs,
               gap: spacing.xs,
             },
