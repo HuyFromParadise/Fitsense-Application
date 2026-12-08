@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -40,19 +41,9 @@ public class NotificationController {
     @Value("${fitsense.notifications.admin-trigger-key:}")
     private String adminTriggerKey;
 
-    @PostMapping("/devices")
-    @Operation(summary = "Đăng ký thiết bị và FCM token nhận thông báo")
+    @RequestMapping(value = "/devices", method = {RequestMethod.POST, RequestMethod.PUT})
+    @Operation(summary = "Đăng ký hoặc cập nhật thiết bị và FCM token nhận thông báo")
     public ResponseEntity<Void> registerDevice(
-            @AuthenticatedUser CurrentUser authUser,
-            @Valid @RequestBody DeviceRegistrationRequest request
-    ) {
-        notificationService.registerDevice(authUser, request);
-        return ResponseEntity.noContent().build();
-    }
-
-    @PutMapping("/devices")
-    @Operation(summary = "Cập nhật thiết bị và FCM token nhận thông báo")
-    public ResponseEntity<Void> updateDevice(
             @AuthenticatedUser CurrentUser authUser,
             @Valid @RequestBody DeviceRegistrationRequest request
     ) {

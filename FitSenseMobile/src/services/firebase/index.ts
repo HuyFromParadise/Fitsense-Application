@@ -12,10 +12,6 @@ import {
 } from '@react-native-firebase/messaging';
 
 /** Khung Firebase (SDK v27 modular): F1 (A) dùng auth, B dùng messaging + Firestore profile. */
-export function firebaseAuth() {
-  return getAuth();
-}
-
 export function firestore() {
   return getFirestore();
 }

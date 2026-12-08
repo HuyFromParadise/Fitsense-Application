@@ -3,7 +3,6 @@ import { DeviceEventEmitter, NativeModules, Platform } from 'react-native';
 import type {
   ExerciseModule,
   ExercisePoint,
-  FitSenseNative,
   LocalDbModule,
   MotionSensorModule,
   NativeEventMap,
@@ -55,15 +54,5 @@ export function addNativeListener<K extends NativeEventName>(
   const subscription = DeviceEventEmitter.addListener(event, listener);
   return () => subscription.remove();
 }
-
-export const fitSenseNative: FitSenseNative = {
-  StepCounter,
-  MotionSensor,
-  Exercise,
-  LocalDb,
-  Notification,
-  Sync,
-  addListener: addNativeListener,
-};
 
 export type { ExercisePoint };

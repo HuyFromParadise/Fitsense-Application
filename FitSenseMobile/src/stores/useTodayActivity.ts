@@ -15,9 +15,12 @@ export interface TodayActivity {
 }
 
 interface TodayActivityState extends TodayActivity {
+  ownerUid: string | null;
+  isHydrated: boolean;
   isLoading: boolean;
   error: string | null;
   setActivity: (activity: TodayActivity) => void;
+  reset: () => void;
   refresh: () => Promise<void>;
 }
 
@@ -29,17 +32,41 @@ const initial: TodayActivity = {
   activeMinutes: 0,
 };
 
-export const useTodayActivity = create<TodayActivityState>(set => ({
+export const useTodayActivity = create<TodayActivityState>((set, get) => ({
   ...initial,
+  ownerUid: null,
+  isHydrated: false,
   isLoading: false,
   error: null,
-  setActivity: activity => set({ ...activity, error: null }),
+  setActivity: activity => set({ ...activity, isHydrated: true, error: null }),
+  reset: () =>
+    set({
+      ...initial,
+      ownerUid: null,
+      isHydrated: false,
+      isLoading: false,
+      error: null,
+    }),
   refresh: async () => {
-    set({ isLoading: true, error: null });
+    const auth = useAuthStore.getState();
+    const currentUid = auth.user?.uid ?? null;
+    if (get().ownerUid !== currentUid) {
+      set({
+        ...initial,
+        ownerUid: currentUid,
+        isHydrated: false,
+        isLoading: true,
+        error: null,
+      });
+    } else {
+      set({ isLoading: true, error: null });
+    }
+
     try {
       const row = await LocalDb.getTodayActivity();
       if (row && row.steps > 0) {
         set({
+          ownerUid: currentUid,
           isLoading: false,
           date: row.date,
           steps: row.steps,
@@ -47,10 +74,9 @@ export const useTodayActivity = create<TodayActivityState>(set => ({
           calories: row.calories,
           activeMinutes: row.activeMinutes,
         });
-        return;
       }
 
-      if (useAuthStore.getState().isAuthenticated) {
+      if (auth.isAuthenticated) {
         const tz = deviceTimeZone();
         const today = todayIsoDate();
         const remote = await apiClient
@@ -68,8 +94,11 @@ export const useTodayActivity = create<TodayActivityState>(set => ({
           .then(res => res.data?.data)
           .catch(() => null);
 
-        if (remote && remote.steps > 0) {
+        const localSteps = row?.steps ?? 0;
+        if (remote && remote.steps > localSteps) {
           set({
+            ownerUid: currentUid,
+            isHydrated: true,
             isLoading: false,
             date: remote.activityDate,
             steps: remote.steps,
@@ -91,7 +120,14 @@ export const useTodayActivity = create<TodayActivityState>(set => ({
         }
       }
 
+      if (row && row.steps > 0) {
+        set({ ownerUid: currentUid, isHydrated: true, isLoading: false });
+        return;
+      }
+
       set({
+        ownerUid: currentUid,
+        isHydrated: true,
         isLoading: false,
         ...(row
           ? {
@@ -105,6 +141,7 @@ export const useTodayActivity = create<TodayActivityState>(set => ({
       });
     } catch (error) {
       set({
+        isHydrated: true,
         isLoading: false,
         error: error instanceof Error ? error.message : String(error),
       });

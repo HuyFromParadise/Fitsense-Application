@@ -90,11 +90,11 @@ public class ActivityService {
     private SyncItemResult merge(
             UUID userId, String clientId, DailyActivityEntity existing, DailyActivityUpsert item) {
         int order = item.updatedAt().compareTo(existing.getClientUpdatedAt());
-        if (order < 0) {
+        if (order < 0 || item.steps() < existing.getSteps()) {
             return SyncItemResult.conflict(
                     SyncEntityType.DAILY_ACTIVITY, clientId, DailyActivityResponse.fromEntity(existing));
         }
-        if (order == 0) {
+        if (order == 0 && item.steps() == existing.getSteps()) {
             return SyncItemResult.of(
                     SyncEntityType.DAILY_ACTIVITY, clientId, SyncStatus.DUPLICATE, "Already up to date");
         }

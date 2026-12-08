@@ -1,17 +1,13 @@
 import { useNavigation } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  Bell,
-  HelpCircle,
   Moon,
-  RefreshCw,
   Ruler,
   Server,
   Shield,
   SlidersHorizontal,
   Smartphone,
   Sun,
-  Trash2,
 } from 'lucide-react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -350,8 +346,6 @@ export function SettingsScreen() {
     </SafeAreaView>
   );
 }
-
-export const settingsScreenIcons = { Bell, HelpCircle, RefreshCw, Trash2 };
 
 const styles = StyleSheet.create({
   root: {

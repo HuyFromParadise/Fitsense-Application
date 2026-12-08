@@ -108,14 +108,4 @@ public class GoalService {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "endsOn must not be before startsOn");
         }
     }
-
-    private ExerciseType normalizeExerciseType(GoalType type, ExerciseType exerciseType) {
-        if (type == GoalType.DAILY_STEPS) {
-            if (exerciseType == ExerciseType.CYCLING) {
-                throw new ApiException(ErrorCode.VALIDATION_ERROR, "Steps goal does not support CYCLING");
-            }
-            return null;
-        }
-        return exerciseType;
-    }
 }

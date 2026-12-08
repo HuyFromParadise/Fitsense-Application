@@ -1,4 +1,4 @@
-import { Activity, KeyRound, Send, Server, ShieldCheck } from 'lucide-react-native';
+import { KeyRound, Server, ShieldCheck } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -199,8 +199,6 @@ export function AdminPanelScreen() {
     </SafeAreaView>
   );
 }
-
-export const adminIcons = { Activity, Send };
 
 const styles = StyleSheet.create({
   root: {

@@ -21,20 +21,13 @@ import { LocalDb } from '../../services/native';
 import { traceAsync } from '../../services/perf';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useTodayActivity } from '../../stores/useTodayActivity';
-import { todayIsoDate } from '../../utils/date';
+import { todayIsoDate, toMillis } from '../../utils/date';
 import type {
   ChallengeItem,
   ChallengeParticipant,
   ChallengeStatusFilter,
   CreateChallengeInput,
 } from './types';
-
-function toMillis(raw: any): number {
-  if (!raw) return Date.now();
-  if (typeof raw?.toMillis === 'function') return raw.toMillis();
-  if (typeof raw === 'number') return raw;
-  return Date.now();
-}
 
 function mapChallengeDoc(d: any): ChallengeItem {
   const data = typeof d.data === 'function' ? d.data() : d.data || {};
