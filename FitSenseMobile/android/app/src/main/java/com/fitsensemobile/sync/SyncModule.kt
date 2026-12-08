@@ -1,5 +1,6 @@
 package com.fitsensemobile.sync
 
+import android.provider.Settings
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
@@ -29,6 +30,18 @@ class SyncModule(private val context: ReactApplicationContext) :
     private val executor = Executors.newSingleThreadExecutor()
 
     override fun getName(): String = "Sync"
+
+    override fun getConstants(): Map<String, Any> {
+        val androidId = Settings.Secure.getString(
+            context.contentResolver,
+            Settings.Secure.ANDROID_ID,
+        )
+        return if (!androidId.isNullOrBlank()) {
+            mapOf("deviceId" to "android-$androidId")
+        } else {
+            emptyMap()
+        }
+    }
 
     @ReactMethod
     fun enqueue(entityType: String, clientId: String, payload: ReadableMap, promise: Promise) {
