@@ -17,8 +17,10 @@ import type { RootStackParamList } from '../../../app/navigation/types';
 import { useTheme } from '../../../app/providers/ThemeProvider';
 import { Button, Input, Card, Loading } from '../../../components/common';
 import { Notification } from '../../../services/native';
+import { syncManager } from '../../../services/sync';
 import { useAuthStore } from '../../../stores/useAuthStore';
 import { useSettingsStore } from '../../../stores/useSettingsStore';
+import { useTodayActivity } from '../../../stores/useTodayActivity';
 import { tabularNums } from '../../../theme';
 import { formatCount } from '../../../utils';
 import { useGoals } from '../../goals/useGoals';
@@ -597,7 +599,11 @@ export function ProfileScreen() {
         <Button
           title="Đăng xuất"
           variant="secondary"
-          onPress={signOut}
+          onPress={async () => {
+            await syncManager.syncNow().catch(() => {});
+            useTodayActivity.getState().reset();
+            await signOut();
+          }}
         />
 
         <Button

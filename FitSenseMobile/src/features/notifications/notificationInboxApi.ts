@@ -15,6 +15,7 @@ import {
 } from '@react-native-firebase/firestore';
 
 import { traceAsync } from '../../services/perf';
+import { toMillis } from '../../utils/date';
 
 export interface NotificationInboxItem {
   id: string;
@@ -27,13 +28,6 @@ export interface NotificationInboxItem {
 }
 
 export type InboxFilter = 'all' | 'unread';
-
-function toMillis(raw: any): number {
-  if (!raw) return Date.now();
-  if (typeof raw?.toMillis === 'function') return raw.toMillis();
-  if (typeof raw === 'number') return raw;
-  return Date.now();
-}
 
 function mapDoc(d: any): NotificationInboxItem {
   const data = typeof d.data === 'function' ? d.data() : d.data || {};

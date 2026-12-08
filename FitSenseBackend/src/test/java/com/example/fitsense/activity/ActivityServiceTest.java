@@ -241,6 +241,23 @@ class ActivityServiceTest {
     }
 
     @Test
+    void syncProtectsHigherServerStepsWhenNewerClientSendsResetCount() {
+        DailyActivityUpsert resetItem = item(Instant.parse("2026-11-12T05:00:00Z"), 1);
+        DailyActivityEntity existing = entity(Instant.parse("2026-11-12T03:00:00Z"), 5000);
+        when(activityRepository.findByUserIdAndActivityDate(userId, resetItem.activityDate()))
+                .thenReturn(Optional.of(existing));
+
+        List<SyncItemResult> results = activityService.sync(authUser, request(resetItem));
+
+        assertThat(results.get(0).status()).isEqualTo(SyncStatus.CONFLICT);
+        assertThat(results.get(0).serverVersion()).isInstanceOf(DailyActivityResponse.class);
+        DailyActivityResponse preserved = (DailyActivityResponse) results.get(0).serverVersion();
+        assertThat(preserved.steps()).isEqualTo(5000);
+        assertThat(existing.getSteps()).isEqualTo(5000);
+        verify(activityRepository, never()).save(any());
+    }
+
+    @Test
     void syncRejectsUnknownTimezone() {
         DailyActivityUpsert item = new DailyActivityUpsert(
                 LocalDate.of(2026, 11, 12), "Mars/Olympus", 1, 1.0, 1.0, 1, Instant.parse("2026-11-12T03:00:00Z"));

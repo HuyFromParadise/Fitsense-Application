@@ -117,15 +117,42 @@ export const StepHeroCounter = memo(function StepHeroCounter({
 
   const { snapshot, status, permission, requestPermission, isListening } = useStepCounter();
   const storedSteps = useTodayActivity(state => state.steps);
+  const storedDate = useTodayActivity(state => state.date);
+  const isHydrated = useTodayActivity(state => state.isHydrated);
   const refreshActivity = useTodayActivity(state => state.refresh);
 
   useEffect(() => {
     if (!isFocused) return;
-    // Read persisted Room DB activity immediately so offline/cold-start UI renders without waiting for native ticks.
+    // Read persisted Room DB + Server activity immediately so offline/cold-start UI renders without waiting for native ticks.
     refreshActivity().catch(() => {});
   }, [isFocused, refreshActivity]);
 
-  const steps = snapshot?.stepsToday ?? storedSteps;
+  const carryOffsetRef = useRef<{ date: string; offset: number }>({
+    date: '',
+    offset: 0,
+  });
+
+  const effectiveStoredSteps =
+    !snapshot || !storedDate || storedDate === snapshot.date ? storedSteps : 0;
+
+  const steps = useMemo(() => {
+    if (!snapshot) {
+      return effectiveStoredSteps;
+    }
+    if (carryOffsetRef.current.date !== snapshot.date) {
+      carryOffsetRef.current = {
+        date: snapshot.date,
+        offset: Math.max(0, effectiveStoredSteps - snapshot.stepsToday),
+      };
+    } else if (effectiveStoredSteps > snapshot.stepsToday + carryOffsetRef.current.offset) {
+      carryOffsetRef.current = {
+        date: snapshot.date,
+        offset: effectiveStoredSteps - snapshot.stepsToday,
+      };
+    }
+    return Math.max(effectiveStoredSteps, snapshot.stepsToday + carryOffsetRef.current.offset);
+  }, [snapshot, effectiveStoredSteps]);
+
   const metrics = useMemo(
     () => dashboardMetrics(steps, profile, dailyGoalSteps),
     [steps, profile, dailyGoalSteps],
@@ -135,7 +162,11 @@ export const StepHeroCounter = memo(function StepHeroCounter({
   snapshotRef.current = snapshot;
   const metricsRef = useRef(metrics);
   metricsRef.current = metrics;
+  const isHydratedRef = useRef(isHydrated);
+  isHydratedRef.current = isHydrated;
+  const lastPersistedStepsRef = useRef(0);
   const lastWriteRef = useRef(0);
+  const trailingPersistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const persist = useCallback(
     async (row: StepSnapshotRow) => {
@@ -147,27 +178,61 @@ export const StepHeroCounter = memo(function StepHeroCounter({
   );
 
   useEffect(() => {
-    if (!snapshot) return;
-    const now = Date.now();
-    if (now - lastWriteRef.current < 10_000) return;
-    lastWriteRef.current = now;
-    persist({
-      date: snapshot.date,
-      timezoneId: deviceTimeZone(),
-      steps: metrics.steps,
-      distanceM: metrics.distanceM,
-      calories: metrics.calories,
-      activeMinutes: metrics.activeMinutes,
-      updatedAtMs: Date.now(),
-      syncState: 'PENDING',
-    }).catch(() => {});
-  }, [snapshot, metrics, persist]);
+    if (!isHydrated || !snapshot) return;
+    if (metrics.steps <= 0) return;
+    if (metrics.steps <= effectiveStoredSteps && lastPersistedStepsRef.current === 0) {
+      lastPersistedStepsRef.current = metrics.steps;
+      return;
+    }
+    if (metrics.steps === lastPersistedStepsRef.current) return;
+
+    const flushLatest = () => {
+      const latestSnap = snapshotRef.current;
+      const latestMetrics = metricsRef.current;
+      if (!latestSnap || latestMetrics.steps <= 0) return;
+      if (latestMetrics.steps === lastPersistedStepsRef.current) return;
+      lastWriteRef.current = Date.now();
+      lastPersistedStepsRef.current = latestMetrics.steps;
+      persist({
+        date: latestSnap.date,
+        timezoneId: deviceTimeZone(),
+        steps: latestMetrics.steps,
+        distanceM: latestMetrics.distanceM,
+        calories: latestMetrics.calories,
+        activeMinutes: latestMetrics.activeMinutes,
+        updatedAtMs: Date.now(),
+        syncState: 'PENDING',
+      }).catch(() => {});
+    };
+
+    const elapsed = Date.now() - lastWriteRef.current;
+    if (elapsed >= 2_500) {
+      if (trailingPersistTimerRef.current) {
+        clearTimeout(trailingPersistTimerRef.current);
+        trailingPersistTimerRef.current = null;
+      }
+      flushLatest();
+      return;
+    }
+
+    if (!trailingPersistTimerRef.current) {
+      trailingPersistTimerRef.current = setTimeout(() => {
+        trailingPersistTimerRef.current = null;
+        flushLatest();
+      }, 2_500 - elapsed);
+    }
+  }, [isHydrated, snapshot, metrics, effectiveStoredSteps, persist]);
 
   useEffect(
     () => () => {
+      if (trailingPersistTimerRef.current) {
+        clearTimeout(trailingPersistTimerRef.current);
+        trailingPersistTimerRef.current = null;
+      }
       const latest = snapshotRef.current;
-      if (!latest) return;
       const current = metricsRef.current;
+      if (!isHydratedRef.current || !latest || current.steps <= 0) return;
+      if (current.steps === lastPersistedStepsRef.current) return;
       const row = {
         date: latest.date,
         timezoneId: deviceTimeZone(),

@@ -9,3 +9,10 @@ export function todayIsoDate(date: Date = new Date()): string {
 export function deviceTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 }
+
+export function toMillis(raw: any): number {
+  if (!raw) return Date.now();
+  if (typeof raw?.toMillis === 'function') return raw.toMillis();
+  if (typeof raw === 'number') return raw;
+  return Date.now();
+}

@@ -18,17 +18,10 @@ import { LocalDb } from '../../services/native';
 import { traceAsync } from '../../services/perf';
 import { formatDistanceByUnit, useSettingsStore } from '../../stores/useSettingsStore';
 import { useTodayActivity } from '../../stores/useTodayActivity';
-import { deviceTimeZone, formatCount } from '../../utils';
+import { deviceTimeZone, formatCount, toMillis } from '../../utils';
 import { analyticsApi } from '../analytics/analyticsApi';
 import { exerciseNative } from '../exercise/exerciseNative';
 import type { AiChatMessage, AiChatResponse, AiInsightsResponse } from './types';
-
-function toMillis(raw: any): number {
-  if (!raw) return Date.now();
-  if (typeof raw?.toMillis === 'function') return raw.toMillis();
-  if (typeof raw === 'number') return raw;
-  return Date.now();
-}
 
 async function buildLocalChatFallback(message: string): Promise<AiChatResponse> {
   const stored = useTodayActivity.getState();
